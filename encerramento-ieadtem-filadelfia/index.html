@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Encerramento — IEADTEM · Filadélfia</title>
+<style>
+@font-face{font-family:"Inter Display";font-weight:900;src:url(fonts/InterDisplay-Black.otf)}
+@font-face{font-family:"Inter Display";font-weight:600;src:url(fonts/InterDisplay-SemiBold.otf)}
+@font-face{font-family:"Inter Display";font-weight:500;src:url(fonts/InterDisplay-Medium.otf)}
+html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:transparent}
+body.preview{background:#00ff00}
+canvas{position:absolute;left:0;top:0}
+#content{position:absolute;inset:0}
+#logoWrap{position:absolute;left:401px;top:244px;width:319px;height:431px;perspective:1400px}
+#logo{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+#logo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#sweep{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#sweep i{position:absolute;top:-40%;height:180%;width:120px;left:-200px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,240,.42) 50%,rgba(255,255,255,0));transform:rotate(18deg)}
+#divider{position:absolute;left:490px;top:718px;width:140px;height:2px;background:linear-gradient(90deg,rgba(240,205,90,0),#f3d673 25%,#fff1b0 50%,#f3d673 75%,rgba(240,205,90,0));transform-origin:50% 50%}
+#dotL,#dotR{position:absolute;top:715px;width:8px;height:8px;border-radius:50%;background:#f3d673;transform:rotate(45deg);border-radius:1px}
+#wm{position:absolute;left:325px;top:757px;width:470px;height:79px}
+#wm img{width:100%;height:100%;display:block}
+#wmSweep{position:absolute;inset:0;overflow:hidden;-webkit-mask:url(filadelfia.png) center/100% 100% no-repeat;mask:url(filadelfia.png) center/100% 100% no-repeat}
+#wmSweep i{position:absolute;top:-20%;height:140%;width:90px;left:-120px;background:linear-gradient(90deg,rgba(255,226,140,0),rgba(255,226,140,1) 50%,rgba(255,226,140,0));transform:skewX(-20deg)}
+#ghost{position:absolute;left:1180px;top:170px;width:760px;opacity:0}
+</style>
+</head>
+<body>
+<canvas id="bg" width="1920" height="1080"></canvas>
+<div id="content">
+  <img id="ghost" src="dove_full.png" alt="">
+  <div id="logoWrap"><div id="logo">
+    <svg viewBox="0 0 270 365" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="yel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff45a"/><stop offset=".55" stop-color="#feef14"/><stop offset="1" stop-color="#f3d900"/></linearGradient>
+        <linearGradient id="grn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#087236"/><stop offset="1" stop-color="#055a2b"/></linearGradient>
+        <radialGradient id="fireGlow" cx="135" cy="268" r="120" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset=".5" stop-color="#ff7a1a" stop-opacity=".18"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+        <clipPath id="boxClip"><rect x="12" y="62" width="246" height="241"/></clipPath>
+        <clipPath id="bannerReveal"><rect id="bannerRect" x="12" y="17" width="0" height="39"/></clipPath>
+        <clipPath id="boxReveal"><rect id="boxRect" x="12" y="62" width="246" height="0"/></clipPath>
+        <clipPath id="t1Reveal"><rect id="t1Rect" x="0" y="300" width="0" height="34"/></clipPath>
+        <clipPath id="t2Reveal"><rect id="t2Rect" x="0" y="330" width="0" height="30"/></clipPath>
+        <clipPath id="iedReveal"><rect id="iedRect" x="0" y="17" width="270" height="39"/></clipPath>
+      </defs>
+      <g id="card">
+        <rect id="frame" x="0" y="0" width="270" height="365" fill="url(#yel)"/>
+        <rect x="0.5" y="0.5" width="269" height="364" fill="none" stroke="#fff9b0" stroke-opacity=".55" stroke-width="1"/>
+        <g clip-path="url(#bannerReveal)"><rect x="12" y="17" width="246" height="39" fill="url(#grn)"/></g>
+        <g clip-path="url(#boxReveal)">
+          <rect x="12" y="62" width="246" height="241" fill="url(#grn)"/>
+          <g clip-path="url(#boxClip)"><ellipse id="glow" cx="135" cy="268" rx="130" ry="70" fill="url(#fireGlow)"/></g>
+        </g>
+        <g clip-path="url(#iedReveal)"><text id="ied" x="135" y="50" text-anchor="middle" textLength="214" lengthAdjust="spacingAndGlyphs" font-family="Inter Display" font-weight="900" font-size="37" fill="#fff">IEADTEM</text></g>
+        <g id="flamesG" transform-origin="135 297"><image id="flames" href="flames_full.png" x="19" y="211" width="232" height="86"/></g>
+        <g id="doveG"><image id="dove" href="dove_full.png" x="2" y="51" width="260" height="196"/></g>
+        <g clip-path="url(#t1Reveal)"><text x="135" y="329" text-anchor="middle" textLength="212" lengthAdjust="spacingAndGlyphs" font-family="Inter Display" font-weight="600" font-size="19.4" fill="#0e3b20">PRESENÇA ETERNA</text></g>
+        <g clip-path="url(#t2Reveal)"><text x="134" y="353" text-anchor="middle" textLength="226" lengthAdjust="spacingAndGlyphs" font-family="Inter Display" font-weight="600" font-size="19.4" fill="#0e3b20">DO ESPÍRITO SANTO</text></g>
+      </g>
+    </svg>
+    <div id="sweep"><i></i></div>
+  </div></div>
+  <div id="divider"></div>
+  <div id="dotL"></div><div id="dotR"></div>
+  <div id="wm"><img src="filadelfia.png" alt=""><div id="wmSweep"><i></i></div></div>
+</div>
+<canvas id="fx" width="1920" height="1080"></canvas>
+<script src="ec.js"></script>
+</body>
+</html>
