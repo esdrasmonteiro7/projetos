@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Lower Third — Paulo Monteiro</title>
+<style>
+@font-face{font-family:"Playfair";font-weight:600;src:url(fonts/playfair-display-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair";font-weight:700;src:url(fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Display";font-weight:500;src:url(fonts/InterDisplay-Medium.otf)}
+@font-face{font-family:"Inter Display";font-weight:600;src:url(fonts/InterDisplay-SemiBold.otf)}
+html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:transparent}
+body.preview{background:#3a4a5c}
+#root{position:absolute;inset:0}
+.abs{position:absolute}
+/* name plate */
+#plate{top:800px;height:88px;background:linear-gradient(180deg,#1b212c 0%,#10141b 55%,#0a0d12 100%);border-radius:0 14px 14px 0;overflow:hidden}
+#plate .hl{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.16) 30%,rgba(255,255,255,.06))}
+#plate .shine{position:absolute;top:-30px;bottom:-30px;width:180px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,248,220,.16) 50%,rgba(255,255,255,0));transform:skewX(-22deg)}
+#name{top:800px;height:88px;display:flex;align-items:center;font-family:"Playfair";font-weight:600;font-size:60px;letter-spacing:.004em;color:#fff;white-space:nowrap}
+#name .m{display:inline-block;overflow:hidden;padding:6px 0 10px;margin:-6px 0 -10px}
+#name .c{display:inline-block;will-change:transform}
+#edge{top:800px;height:88px;width:5px;background:linear-gradient(180deg,#fff3b0,#e8bd45 50%,#b98a1c)}
+#divider{top:818px;height:52px;width:2px;background:linear-gradient(180deg,rgba(246,226,122,0),#f1d16a 25%,#d9a93a 75%,rgba(217,169,58,0));transform-origin:50% 50%}
+#wordmark{top:820px;height:48px}
+#wordmark img{height:48px;display:block}
+/* gold line + subtitle bar */
+#hair{top:888px;height:4px;background:linear-gradient(90deg,#b98a1c,#f6e27a 35%,#e2b443 70%,#b98a1c);transform-origin:0 50%}
+#bar{top:892px;height:50px;background:linear-gradient(100deg,#f7e48a 0%,#ecc955 30%,#d4a334 62%,#efcf63 100%);border-radius:0 10px 10px 0;overflow:hidden}
+#bar .shine{position:absolute;top:-20px;bottom:-20px;width:140px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55) 50%,rgba(255,255,255,0));transform:skewX(-22deg)}
+#sub{top:892px;height:50px;display:flex;align-items:center;font-family:"Inter Display";font-weight:600;font-size:21px;letter-spacing:.2em;color:#1a1408;white-space:nowrap}
+#sub .c{display:inline-block;white-space:pre}
+/* emblem */
+#emblem{left:190px;top:788px;width:168px;height:168px}
+#emblem .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 38%,#232a37 0%,#121620 55%,#07090d 100%)}
+#emblem svg{position:absolute;inset:0;overflow:visible}
+#dove{position:absolute;width:98px;left:36px;top:27px}
+#flames{position:absolute;width:90px;left:39px;top:100px;transform-origin:50% 100%}
+</style>
+</head>
+<body>
+<div id="root">
+  <div id="plate" class="abs"><div class="hl"></div><div class="shine"></div></div>
+  <div id="edge" class="abs"></div>
+  <div id="name" class="abs"></div>
+  <div id="divider" class="abs"></div>
+  <div id="wordmark" class="abs"><img src="filadelfia.png" alt=""></div>
+  <div id="bar" class="abs"><div class="shine"></div></div>
+  <div id="hair" class="abs"></div>
+  <div id="sub" class="abs"></div>
+  <div id="emblem" class="abs">
+    <div class="disc"></div>
+    <img id="flames" src="flames.png" alt="">
+    <img id="dove" src="dove.png" alt="">
+    <svg viewBox="0 0 168 168">
+      <defs>
+        <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="168" y2="168">
+          <stop offset="0" stop-color="#fff4b8"/><stop offset=".3" stop-color="#f0cb52"/>
+          <stop offset=".6" stop-color="#b5851a"/><stop offset=".85" stop-color="#f6df7a"/><stop offset="1" stop-color="#c9971f"/>
+        </linearGradient>
+      </defs>
+      <circle id="ring" cx="84" cy="84" r="79.5" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" transform="rotate(-90 84 84)"/>
+      <circle id="ring2" cx="84" cy="84" r="71.5" fill="none" stroke="url(#gold)" stroke-opacity=".55" stroke-width="1.5" transform="rotate(90 84 84)"/>
+    </svg>
+  </div>
+</div>
+<script src="lt.js"></script>
+</body>
+</html>
