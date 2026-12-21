@@ -191,11 +191,11 @@ export function RetroMac() {
   const base = new THREE.Mesh(new RoundedBoxGeometry(2.24, 0.5, 2.04, 4, 0.1), plastic);
   base.position.y = -1.28; g.add(base);
   // moldura da tela (rebaixada)
-  const bezel = new THREE.Mesh(new RoundedBoxGeometry(1.7, 1.28, 0.1, 4, 0.12), new THREE.MeshStandardMaterial({ color: 0xd8d8d6, roughness: 0.5 }));
+  const bezel = new THREE.Mesh(new RoundedBoxGeometry(1.86, 1.42, 0.1, 4, 0.12), new THREE.MeshStandardMaterial({ color: 0xd8d8d6, roughness: 0.5 }));
   bezel.position.set(0, 0.3, 1.0); g.add(bezel);
   const tex = canvasTex(320, 240, () => {});
   tex.magFilter = THREE.NearestFilter;
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.08), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.15, metalness: 0, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.55 }));
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.66, 1.2), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.15, metalness: 0, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.55 }));
   screen.position.set(0, 0.3, 1.056); g.add(screen);
   // fenda de disquete e grade de ventilação
   const slot = new THREE.Mesh(new RoundedBoxGeometry(0.7, 0.06, 0.04, 2, 0.02), new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.6 }));
@@ -214,8 +214,10 @@ export function RetroMac() {
     const key = expr + look.toFixed(2);
     if (key === lastKey) return; lastKey = key;
     const { ctx } = tex.userData;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = '#0c0c0c'; ctx.fillRect(0, 0, 320, 240);
     ctx.fillStyle = '#f2f2f2';
+    ctx.setTransform(1.3, 0, 0, 1.3, -48, -40);
     const px = (x, y, w = 1, h = 1) => ctx.fillRect(Math.round(x * 10), Math.round(y * 10), w * 10, h * 10);
     const ox = Math.round(look * 2);
     const eye = (cx, kind) => {
@@ -294,10 +296,10 @@ export function Coin({ r = 1, th = 0.16 } = {}) {
 export function Keycap() {
   const g = new THREE.Group();
   const black = new THREE.MeshPhysicalMaterial({ color: 0x111111, metalness: 0.1, roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.2 });
-  const base = new THREE.Mesh(new RoundedBoxGeometry(2.3, 0.42, 1.9, 6, 0.16), black);
-  base.position.y = -0.22; g.add(base);
-  const top = new THREE.Mesh(new RoundedBoxGeometry(2.1, 0.36, 1.7, 6, 0.16), black);
-  top.position.y = 0.12; g.add(top);
+  const base = new THREE.Mesh(new RoundedBoxGeometry(2.3, 0.5, 1.9, 8, 0.22), black);
+  base.position.y = -0.16; g.add(base);
+  const top = new THREE.Mesh(new RoundedBoxGeometry(2.14, 0.4, 1.74, 8, 0.2), black);
+  top.position.y = 0.1; g.add(top);
   const tex = canvasTex(512, 420, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
     drawStarburst(ctx, w / 2, h * 0.32, 70, '#f2f2f2', 1, 0.12);
@@ -314,17 +316,32 @@ export function Keycap() {
 // ---------------------------------------------------------------- Caixa de som (frontal)
 export function Speaker() {
   const g = new THREE.Group();
-  const dark = new THREE.MeshStandardMaterial({ color: 0x1c1c1c, metalness: 0.5, roughness: 0.45 });
-  const prof = [[0.0, 0.42], [0.18, 0.4], [0.3, 0.32], [0.34, 0.2], [0.36, 0.1], [0.5, 0.02], [0.75, -0.06], [1.0, -0.12], [1.08, -0.08],
-    [1.16, 0.02], [1.24, -0.04], [1.3, -0.04], [1.32, 0.04], [1.4, 0.04], [1.42, -0.1]];
-  const cone = new THREE.Mesh(new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y)), 160), dark);
+  // textura de fibras radiais do cone (u = volta, v = perfil)
+  const fib = canvasTex(1024, 64, (ctx, w, h) => {
+    ctx.fillStyle = '#3a3a3a'; ctx.fillRect(0, 0, w, h);
+    const r = seeded(4);
+    for (let x = 0; x < w; x += 2) { const v = 40 + r() * 50; ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.fillRect(x, 0, 1, h); }
+  });
+  const dark = new THREE.MeshStandardMaterial({ map: fib, color: 0xbbbbbb, metalness: 0.25, roughness: 0.62 });
+  const prof = [[0.36, 0.1], [0.5, 0.04], [0.75, -0.04], [1.0, -0.1]];
+  const cone = new THREE.Mesh(new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y)), 200), dark);
   cone.rotation.x = Math.PI / 2; g.add(cone);
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.36, 64, 32, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: 0x2a2a2a, metalness: 0.6, roughness: 0.18, clearcoat: 1 }));
-  dome.rotation.x = Math.PI / 2; dome.position.z = 0.08; g.add(dome);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.46, 0.05, 24, 160), chrome({ color: 0xb0b0b0, roughness: 0.2 }));
-  g.add(ring);
-  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.08, 0.02, 16, 160), chrome({ color: 0x8a8a8a, roughness: 0.25 }));
-  ring2.position.z = -0.08; g.add(ring2);
+  // suspensão (borda de borracha)
+  const sur = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.1, 24, 200), new THREE.MeshStandardMaterial({ color: 0x262626, roughness: 0.5, metalness: 0.2 }));
+  sur.position.z = -0.08; g.add(sur);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.38, 64, 32, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: 0x3a3a3a, metalness: 0.4, roughness: 0.3, clearcoat: 0.6 }));
+  dome.rotation.x = Math.PI / 2; dome.position.z = 0.06; g.add(dome);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.045, 24, 200), chrome({ color: 0x8a8a8a, roughness: 0.22 }));
+  ring.position.z = -0.04; g.add(ring);
+  const plate = new THREE.Mesh(new THREE.RingGeometry(1.22, 1.46, 200), new THREE.MeshStandardMaterial({ color: 0x1e1e1e, metalness: 0.6, roughness: 0.35 }));
+  plate.position.z = -0.1; g.add(plate);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.46, 0.025, 16, 200), chrome({ color: 0x9a9a9a, roughness: 0.2 }));
+  ring2.position.z = -0.1; g.add(ring2);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 + 0.2;
+    const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.03, 16), chrome({ color: 0xaaaaaa }));
+    bolt.rotation.x = Math.PI / 2; bolt.position.set(Math.cos(a) * 1.36, Math.sin(a) * 1.36, -0.07); g.add(bolt);
+  }
   return g;
 }
 
