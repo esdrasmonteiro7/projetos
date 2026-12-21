@@ -84,6 +84,13 @@ export class Stage {
   }
 }
 
+// Carrega as fontes antes de montar as cenas (texturas em canvas usam as fontes na criação).
+export async function loadFonts() {
+  const specs = ['400 40px Display', '500 40px Display', '600 40px Display', '700 40px Display', '800 40px Display', '900 40px Display',
+    '400 40px Mono', '500 40px Mono', '400 40px Script'];
+  await Promise.all(specs.map((f) => document.fonts.load(f)));
+}
+
 export function div(parent, className = '', style = {}) {
   const el = document.createElement('div');
   if (className) el.className = className;

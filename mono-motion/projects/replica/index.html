@@ -4,21 +4,25 @@
 <script type="importmap">{ "imports": { "three": "../../node_modules/three/build/three.module.js", "three/addons/": "../../node_modules/three/examples/jsm/" } }</script>
 </head><body><div id="stage"></div>
 <script type="module">
-import { Stage } from '../../engine/stage.js';
+import { Stage, loadFonts } from '../../engine/stage.js';
 import { kf } from '../../engine/time.js';
 import A from './scenes/a.js';
+import B from './scenes/b.js';
 
 // Áudio de referência fica fora do git (mono-motion/ref/); só para a prévia no navegador.
+await loadFonts();
 const st = new Stage({ duration: 96.73, audio: '../../ref/narracao_original.m4a' });
 
 // Fundo: 0 = escuro, 1 = claro. Cortes secos acontecem dentro de zooms; os graduais são cross-fades.
 const LIGHT = [
   [0, 0], [4.859, 0], [4.86, 1], [7.269, 1], [7.27, 0],
   [25.859, 0], [25.86, 1], [34.62, 1], [34.621, 0],
+  [46.3, 0], [46.95, 1],
 ];
 st.lightTrack = (t) => kf(t, LIGHT);
 
 A(st);
+B(st);
 const sections = new URLSearchParams(location.search).get('only');
 st.start();
 </script></body></html>

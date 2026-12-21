@@ -250,10 +250,10 @@ function coinFace() {
     ctx.fillStyle = bump ? '#555' : '#4a4a4a'; ctx.fillRect(0, 0, w, h);
     // aro externo claro
     let gr = ctx.createRadialGradient(c, c, c * 0.8, c, c, c);
-    gr.addColorStop(0, bump ? '#ddd' : '#c8c8c8'); gr.addColorStop(1, bump ? '#fff' : '#9a9a9a');
+    gr.addColorStop(0, bump ? '#ddd' : '#a8a8a8'); gr.addColorStop(1, bump ? '#fff' : '#6a6a6a');
     ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(c, c, c, 0, Math.PI * 2); ctx.fill();
     // campo interno escuro
-    ctx.fillStyle = bump ? '#333' : '#3c3c3c'; ctx.beginPath(); ctx.arc(c, c, c * 0.8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = bump ? '#333' : '#2c2c2c'; ctx.beginPath(); ctx.arc(c, c, c * 0.8, 0, Math.PI * 2); ctx.fill();
     // pontos (rebites) no aro interno
     ctx.fillStyle = bump ? '#fff' : '#cfcfcf';
     for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; ctx.beginPath(); ctx.arc(c + Math.cos(a) * c * 0.86, c + Math.sin(a) * c * 0.86, c * 0.022, 0, Math.PI * 2); ctx.fill(); }
@@ -262,13 +262,14 @@ function coinFace() {
     for (let i = 0; i < 48; i++) { const a = (i / 48) * Math.PI * 2; ctx.beginPath(); ctx.moveTo(c + Math.cos(a) * c * 0.35, c + Math.sin(a) * c * 0.35); ctx.lineTo(c + Math.cos(a) * c * 0.74, c + Math.sin(a) * c * 0.74); ctx.stroke(); }
     ctx.strokeStyle = bump ? '#eee' : '#bdbdbd'; ctx.lineWidth = c * 0.03; ctx.beginPath(); ctx.arc(c, c, c * 0.78, 0, Math.PI * 2); ctx.stroke();
     // R$ em relevo
-    ctx.fillStyle = bump ? '#fff' : '#d6d6d6';
-    ctx.font = `800 ${c * 0.62}px Display`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = bump ? '#fff' : '#e4e4e4';
+    ctx.font = `900 ${c * 0.66}px Display`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('R$', c, c * 1.04);
   };
   const map = canvasTex(512, 512, (ctx, w, h) => draw(ctx, w, h, false));
   const bump = canvasTex(512, 512, (ctx, w, h) => draw(ctx, w, h, true));
   bump.colorSpace = THREE.NoColorSpace;
+  for (const tx of [map, bump]) { tx.center.set(0.5, 0.5); tx.rotation = Math.PI / 2; }
   const edge = canvasTex(1024, 32, (ctx, w, h) => {
     ctx.fillStyle = '#bbb'; ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = '#555'; for (let x = 0; x < w; x += 6) ctx.fillRect(x, 0, 3, h);
@@ -279,7 +280,7 @@ function coinFace() {
 }
 export function Coin({ r = 1, th = 0.16 } = {}) {
   const t = coinFace();
-  const face = new THREE.MeshStandardMaterial({ map: t.map, bumpMap: t.bump, bumpScale: 3, metalness: 0.92, roughness: 0.3 });
+  const face = new THREE.MeshStandardMaterial({ map: t.map, bumpMap: t.bump, bumpScale: 4, metalness: 0.55, roughness: 0.32 });
   const side = new THREE.MeshStandardMaterial({ map: t.edge, bumpMap: t.edge, bumpScale: 2, metalness: 1, roughness: 0.25, color: 0xdddddd });
   const geo = new THREE.CylinderGeometry(r, r, th, 96, 1);
   const m = new THREE.Mesh(geo, [side, face, face]);
