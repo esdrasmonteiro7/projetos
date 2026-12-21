@@ -38,6 +38,10 @@ escuro (prompt) → claro (legenda) → escuro ("a diferença tá no verbo") →
 ### Exceção: marcas de clientes
 A logo de um cliente mantém as cores originais (ex.: o laranja `#F74B04` da VIEIRA). A cor da marca aparece
 **só dentro da logo**; todo o resto (painéis, textos, check, brilhos) continua monocromático.
+Quando o cliente pede emojis (ex.: 🤩 ✅), eles entram com as cores originais, e a cor da marca pode virar acento
+(sublinhado, uma faísca a cada quatro). Versão "animada" para comemoração: impacto com tremida, onda de choque,
+raios girando, faíscas, letras com quique e emojis com estica-e-puxa (ver `projects/vieira_concluida`).
+Se o conteúdo tiver verde, o chroma key é **azul** (`--query bg=blue`).
 
 ## 3. Tipografia
 
