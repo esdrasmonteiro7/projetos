@@ -1,0 +1,72 @@
+/* Mono Motion: tokens e base. Coordenadas de projeto: 720x1280 (renderizado a 1.5x = 1080x1920). */
+@font-face { font-family: 'Display'; src: url('../assets/fonts/InterDisplay-Regular.otf'); font-weight: 400; }
+@font-face { font-family: 'Display'; src: url('../assets/fonts/InterDisplay-Medium.otf'); font-weight: 500; }
+@font-face { font-family: 'Display'; src: url('../assets/fonts/InterDisplay-SemiBold.otf'); font-weight: 600; }
+@font-face { font-family: 'Display'; src: url('../assets/fonts/InterDisplay-Bold.otf'); font-weight: 700; }
+@font-face { font-family: 'Display'; src: url('../assets/fonts/InterDisplay-ExtraBold.otf'); font-weight: 800; }
+@font-face { font-family: 'Display'; src: url('../assets/fonts/InterDisplay-Black.otf'); font-weight: 900; }
+@font-face { font-family: 'Mono'; src: url('../assets/fonts/JetBrainsMono-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Mono'; src: url('../assets/fonts/JetBrainsMono-Medium.ttf'); font-weight: 500; }
+@font-face { font-family: 'Script'; src: url('../assets/fonts/KaushanScript.woff2'); font-weight: 400; }
+
+:root {
+  --ink-dark: #f4f4f4;      /* texto sobre fundo escuro */
+  --ink-light: #111111;     /* texto sobre fundo claro */
+  --muted-dark: #8a8a8a;
+  --muted-light: #6f6f6f;
+  --track-tight: -0.055em;  /* tracking das palavras de impacto */
+  --track-body: -0.035em;   /* tracking das palavras de apoio */
+}
+
+html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+#stage {
+  position: relative; width: 720px; height: 1280px; overflow: hidden;
+  font-family: 'Display', sans-serif; color: var(--ink-dark);
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+}
+.bg, .layer, .scene, .grain { position: absolute; inset: 0; }
+.bg-dark {
+  background:
+    radial-gradient(ellipse 62% 40% at 50% 44%, #262626 0%, #1a1a1a 38%, #101010 72%, #0a0a0a 100%);
+}
+.bg-light {
+  background: radial-gradient(ellipse 75% 50% at 50% 45%, #fbfbfb 0%, #f3f3f3 45%, #e6e6e6 85%, #dedede 100%);
+  opacity: 0;
+}
+.grain { width: 720px; height: 1280px; pointer-events: none; z-index: 1000; }
+.scene { perspective: 1400px; }
+
+/* Peças de texto */
+.t { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; line-height: 1; }
+.w { display: inline-block; will-change: transform, filter, opacity; }
+.hero { font-weight: 800; letter-spacing: var(--track-tight); }
+.sub  { font-weight: 500; letter-spacing: var(--track-body); }
+.script { font-family: 'Script'; font-weight: 400; letter-spacing: 0; }
+.mono { font-family: 'Mono'; letter-spacing: 0; }
+[data-theme='light'] .auto-ink { color: var(--ink-light); }
+
+/* Caixa de destaque (palavra que muda o sentido) */
+.hbox { position: absolute; background: #111; border-radius: 4px; }
+.light-box { background: #f5f5f5; }
+
+/* Vidro */
+.glass {
+  position: absolute; border-radius: 26px;
+  background: linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03) 40%, rgba(255,255,255,0.05));
+  border: 1.5px solid rgba(255,255,255,0.16);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.18);
+  backdrop-filter: blur(14px);
+}
+.glass-light {
+  background: linear-gradient(160deg, rgba(255,255,255,0.95), rgba(240,240,240,0.9));
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.18);
+}
+
+/* Prévia no navegador */
+.preview-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; align-items: center;
+  padding: 8px 12px; background: rgba(20,20,20,0.92); color: #ddd; font: 13px system-ui; z-index: 9999;
+}
+.preview-bar input { flex: 1; }
+.preview-bar button { background: #333; color: #fff; border: 0; border-radius: 6px; padding: 4px 10px; }

@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../engine/styles.css">
+<script type="importmap">{ "imports": { "three": "../../node_modules/three/build/three.module.js", "three/addons/": "../../node_modules/three/examples/jsm/" } }</script>
+</head><body><div id="stage"></div>
+<script type="module">
+import { Stage, div } from '../../engine/stage.js';
+import { prog, ease } from '../../engine/time.js';
+import * as THREE from 'three';
+const stage = new Stage({ duration: 2 });
+stage.scene(0, 2, (el) => {
+  const t1 = div(el, 't hero', { top: '560px', fontSize: '96px' });
+  t1.textContent = 'Mono Motion';
+  const canvas = document.createElement('canvas');
+  Object.assign(canvas.style, { position: 'absolute', left: '210px', top: '200px', width: '300px', height: '300px' });
+  el.appendChild(canvas);
+  const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+  r.setPixelRatio(1.5); r.setSize(300, 300, false);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100); cam.position.z = 6;
+  const cube = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.6, 1.6), new THREE.MeshStandardMaterial({ color: 0xdddddd, metalness: 0.2, roughness: 0.4 }));
+  scene.add(cube, new THREE.AmbientLight(0xffffff, 0.4)); const dl = new THREE.DirectionalLight(0xffffff, 2); dl.position.set(3, 4, 5); scene.add(dl);
+  return (t) => {
+    const p = prog(t, 0, 1, ease.outCubic);
+    t1.style.filter = `blur(${(1 - p) * 20}px)`; t1.style.opacity = p;
+    t1.style.transform = `translateY(${(1 - p) * 40}px)`;
+    cube.rotation.set(t * 1.2, t * 2.0, 0); r.render(scene, cam);
+  };
+});
+stage.start();
+</script></body></html>
