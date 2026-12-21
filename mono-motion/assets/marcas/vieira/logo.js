@@ -13,7 +13,9 @@ const el = (tag, attrs = {}, parent) => {
   return e;
 };
 
-export function VieiraLogo(parent, { width = 640, shadow = true } = {}) {
+// only: lista de camadas a mostrar ('shadow','outline','plate','letters','subtitle','orange','shine'),
+// para montar a logo como camadas separadas em profundidade.
+export function VieiraLogo(parent, { width = 640, shadow = true, only = null } = {}) {
   const u = ++UID;
   const W = P.w, H = P.h;
   const wrap = document.createElement('div');
@@ -55,6 +57,11 @@ export function VieiraLogo(parent, { width = 640, shadow = true } = {}) {
   const orange = el('path', { d: P.orange, fill: ORANGE, 'fill-rule': 'evenodd' }, og);
   const shine = el('rect', { x: -W, y: 0, width: W, height: H, fill: `url(#shg${u})`, 'clip-path': `url(#shc${u})`, transform: 'skewX(-20)' }, svg);
 
+  if (only) {
+    const vis = new Set(only);
+    const map = { shadow: [gShadow], outline: [outlineFill, outlineStroke], plate: [plate], letters: letters.map((l) => l.g), subtitle: [sub], orange: [og], shine: [shine] };
+    for (const k in map) if (!vis.has(k)) map[k].forEach((e) => (e.style.display = 'none'));
+  }
   // centro do detalhe laranja (canto superior esquerdo do V)
   const OX = 300, OY = 220;
   return {

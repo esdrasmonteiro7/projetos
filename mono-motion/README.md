@@ -7,7 +7,7 @@ transições por zoom/íris. As regras do estilo estão em **[GUIA_DE_ESTILO.md]
 ## Estrutura
 
 ```
-engine/      time.js (tempo/easing), stage.js (palco), components.js (texto, vidro, cursor, onda...),
+engine/      time.js (tempo/easing), stage.js (palco), depth.js (camadas em profundidade), components.js (texto, vidro, cursor, onda...),
              objects3d.js (lente, iPhone, Mac, moeda, tecla Skill, caixa de som), styles.css (tokens)
 render/      render.mjs (MP4), still.mjs (fotos de tempos específicos), compare.sh (lado a lado)
 projects/    replica/ (refação do vídeo de referência), _modelo/ (ponto de partida), _smoke/ (teste),
@@ -35,6 +35,9 @@ node render/render.mjs projects/replica --out out/replica.mp4 --audio ref/narrac
 # sobreposição com transparência (.mov) e com fundo verde para chroma key (.mp4)
 node render/render.mjs projects/vieira_rodape --alpha --query bg=transparent --out out/rodape.mov
 node render/render.mjs projects/vieira_rodape --query bg=green --out out/rodape_verde.mp4
+
+# 60 fps com desfoque de movimento (2 subquadros por quadro)
+node render/render.mjs projects/vieira_concluida_camadas --fps 60 --mblur 2 --out out/camadas.mp4
 
 # efeitos sonoros sintetizados (whoosh, pop, brilho, ding)
 tools/sfx.sh out/sfx

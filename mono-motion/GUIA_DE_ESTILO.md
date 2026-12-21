@@ -145,7 +145,19 @@ rebaixar o resto para cinza e pequeno ("letra pequena").
 - Área segura do Instagram Stories (em 720x1280): evite y < 110 (perfil) e y > 1160 (barra de resposta).
 - Mostre o processo terminando, não só a palavra: ex. anel 0→100% que vira o check de "Concluída".
 
-## 12. Mapa de beats da réplica (referência de ritmo)
+## 12. Camadas em profundidade ("zoom de trás")
+
+Variante cinematográfica (ver `projects/vieira_concluida_camadas` e `engine/depth.js`):
+- cada peça tem distância `d` ao plano de foco; a escala é `f/(f+d)` em direção ao ponto de fuga (f = 900, fuga em 360,600);
+- **desfoque de profundidade**: nítido só em `d = 0` (≈0,011 px por unidade, teto 16 px) e névoa ao longe;
+- tudo **chega de trás** com `outQuint` (rápido longe, desacelera longo no foco); letras chegam uma a uma, com atraso;
+- logos chegam **explodidas em camadas à frente da placa** e se fundem nela;
+- no encaixe, a camada recua um pouco e volta (`240·sen(πp)`), o que dá a sensação de espaço;
+- no loop, a câmera deriva devagar (±16 px) e as camadas com profundidades diferentes criam parallax;
+- sem tremida e sem quique duro: só `outQuint`, `inOutQuint` e `inOutSine`;
+- entrega em **60 fps com desfoque de movimento** (`--fps 60 --mblur 2`).
+
+## 13. Mapa de beats da réplica (referência de ritmo)
 
 | Tempo (s) | Narração | Visual | Saída |
 |---|---|---|---|

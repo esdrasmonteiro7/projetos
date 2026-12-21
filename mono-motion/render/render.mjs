@@ -6,6 +6,7 @@
 //   node render/render.mjs projects/replica --out out/replica.mp4 --audio narr.m4a
 //        [--from 0 --to 10] [--workers 4] [--scale 1.5] [--fps 30] [--quality 92] [--keep] [--resume]
 //        [--alpha] (PNG com transparência -> .mov/.webm)  [--query bg=green] (parâmetros extras da página)
+//        [--mblur 2] (renderiza N subquadros por quadro e mistura: desfoque de movimento)
 import { createRequire } from 'node:module';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -21,7 +22,7 @@ catch { ({ chromium } = require('/opt/node-tools/node_modules/playwright')); }
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function parseArgs(argv) {
-  const a = { workers: 4, scale: 1.5, fps: 30, quality: 92, keep: false, resume: false, alpha: false, query: '' };
+  const a = { workers: 4, scale: 1.5, fps: 30, quality: 92, keep: false, resume: false, alpha: false, query: '', mblur: 1 };
   const pos = [];
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
@@ -32,7 +33,7 @@ function parseArgs(argv) {
     else pos.push(k);
   }
   a.project = pos[0];
-  for (const n of ['workers', 'scale', 'fps', 'quality']) a[n] = Number(a[n]);
+  for (const n of ['workers', 'scale', 'fps', 'quality', 'mblur']) a[n] = Number(a[n]);
   if (a.from !== undefined) a.from = Number(a.from);
   if (a.to !== undefined) a.to = Number(a.to);
   return a;
@@ -78,7 +79,7 @@ async function worker(id, frames, url, opts, framesDir) {
   for (const i of frames) {
     const file = path.join(framesDir, String(i).padStart(5, '0') + '.' + ext);
     if (fs.existsSync(file)) { done++; continue; } // retomada
-    await page.evaluate((t) => window.__seek(t), i / opts.fps);
+    await page.evaluate((t) => window.__seek(t), i / (opts.fps * opts.mblur));
     const buf = opts.alpha ? await page.screenshot({ type: 'png', omitBackground: true }) : await page.screenshot({ type: 'jpeg', quality: opts.quality });
     fs.writeFileSync(file + '.tmp', buf);
     fs.renameSync(file + '.tmp', file);
@@ -104,7 +105,8 @@ async function main() {
 
   const from = opts.from ?? 0;
   const to = Math.min(opts.to ?? duration, duration);
-  const f0 = Math.round(from * opts.fps), f1 = Math.round(to * opts.fps);
+  const R = opts.fps * opts.mblur; // subquadros para desfoque de movimento
+  const f0 = Math.round(from * R), f1 = Math.round(to * R);
   const all = []; for (let i = f0; i < f1; i++) all.push(i);
 
   const name = path.basename(projDir);
@@ -123,10 +125,12 @@ async function main() {
 
   const out = path.resolve(opts.out || path.join(ROOT, 'out', name + '.mp4'));
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  const ff = ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(opts.fps), '-start_number', String(f0),
+  const ff = ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(R), '-start_number', String(f0),
     '-i', path.join(framesDir, '%05d.' + ext)];
   if (opts.audio) ff.push('-ss', String(from), '-t', String(to - from), '-i', path.resolve(opts.audio));
-  ff.push('-frames:v', String(all.length));
+  // desfoque de movimento: média de N subquadros consecutivos e fica 1 a cada N (obturador 360°/N... suave)
+  if (opts.mblur > 1) ff.push('-vf', `tmix=frames=${opts.mblur},framestep=${opts.mblur}`);
+  ff.push('-frames:v', String(Math.floor(all.length / opts.mblur)));
   if (opts.alpha && out.endsWith('.webm')) ff.push('-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-b:v', '0', '-crf', '24', '-row-mt', '1');
   else if (opts.alpha) ff.push('-c:v', 'png', '-pix_fmt', 'rgba'); // .mov com canal alfa (editores de vídeo)
   else ff.push('-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart');

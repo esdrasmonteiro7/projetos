@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>VIEIRA — "Mais uma lavagem concluída" (camadas em profundidade)</title>
+<link rel="stylesheet" href="../../engine/styles.css">
+</head><body><div id="stage"></div>
+<script type="module">
+// Sobreposição para stories (1080x1920, 10 s). Tudo vem de trás, em camadas de profundidade, e se encaixa no rodapé.
+// Movimento só com curvas suaves (sem tremida, sem quique duro). Renderize com --fps 60 --mblur 2.
+// Modos: ?bg=transparent (alfa) ou ?bg=blue (chroma key azul; o verde apagaria o ✅).
+import { Stage, loadFonts, div } from '../../engine/stage.js';
+import { prog, kf, ease, mix, clamp01, seeded } from '../../engine/time.js';
+import { T, Glint, Stroke, place } from '../../engine/components.js';
+import { CAM, placeDepth, worldFor } from '../../engine/depth.js';
+import { VieiraLogo, ORANGE } from '../../assets/marcas/vieira/logo.js';
+import { checkEmojiSVG } from '../../assets/marcas/vieira/emoji/check.js';
+
+const E = {
+  ...ease,
+  outQuint: (x) => 1 - Math.pow(1 - x, 5),
+  inOutSine: (x) => -(Math.cos(Math.PI * x) - 1) / 2,
+  inOutQuint: (x) => (x < 0.5 ? 16 * x ** 5 : 1 - Math.pow(-2 * x + 2, 5) / 2),
+};
+await loadFonts();
+const st = new Stage({ duration: 10, audio: '../../out/vieira_camadas_sfx.m4a' });
+const soft = !st.chroma;
+const cam = { ...CAM, dofK: soft ? 0.011 : 0.0035, dofMax: soft ? 16 : 4 };
+const rnd = seeded(91);
+const sinp = (x) => Math.sin(Math.PI * clamp01(x));
+const STAR = (c = '#fff') => `<svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="${c}"/></svg>`;
+
+// Separa um texto em letras soltas (cada uma vira uma camada com profundidade própria).
+function letters(parent, str, { x, y, size, weight, track = null, color = '#f5f5f5' }) {
+  const probe = T(parent, str, { x, y, size, weight, track, color });
+  const root = parent.getBoundingClientRect(), k = 720 / root.width;
+  const out = probe.chars.map((c) => {
+    const r = c.getBoundingClientRect();
+    const e = div(parent, '', { position: 'absolute', left: '0', top: '0', fontFamily: 'Display', fontWeight: String(weight), fontSize: size + 'px',
+      lineHeight: '1', whiteSpace: 'pre', color, letterSpacing: '0' });
+    e.textContent = c.textContent;
+    return { e, x: (r.left + r.width / 2 - root.left) * k, y: (r.top + r.height / 2 - root.top) * k };
+  });
+  const box = probe.el.getBoundingClientRect();
+  const width = box.width * k;
+  probe.el.remove();
+  return { chars: out, width, cx: x, cy: y };
+}
+
+st.scene(0, 10, (el) => {
+  if (!st.overlay) T(el, 'sua foto ou vídeo do carro aqui', { y: 250, size: 30, weight: 500, color: '#4a4a4a' });
+
+  // ---------------------------------------------------------------- túnel de bolhas (parallax ao fundo)
+  const bubbles = Array.from({ length: 34 }, () => {
+    const size = 14 + rnd() * 46;
+    const b = div(el, '', { position: 'absolute', width: size + 'px', height: size + 'px', borderRadius: '50%', boxSizing: 'border-box',
+      background: soft ? 'radial-gradient(circle at 34% 30%, rgba(255,255,255,.95) 0 9%, rgba(255,255,255,.10) 12% 58%, rgba(255,255,255,.5) 74%, rgba(255,255,255,0) 76%)' : 'none',
+      border: soft ? '1.5px solid rgba(255,255,255,.5)' : '2.5px solid #fff' });
+    const a = rnd() * Math.PI * 2, rad = 160 + rnd() * 520;
+    return { b, x: 360 + Math.cos(a) * rad, y: 600 + Math.sin(a) * rad * 1.5, z: 200 + rnd() * 3600, ph: rnd() * 6 };
+  });
+  // estrelinhas espalhadas em várias profundidades
+  const motes = Array.from({ length: 14 }, (_, i) => {
+    const s = 10 + rnd() * 18; const e = div(el, '', { position: 'absolute', width: s + 'px', height: s + 'px' });
+    e.innerHTML = STAR(i % 5 === 0 ? ORANGE : '#fff');
+    const a = rnd() * Math.PI * 2, rad = 120 + rnd() * 300;
+    return { e, x: 360 + Math.cos(a) * rad, y: 470 + Math.sin(a) * rad, z: 300 + rnd() * 2400, ph: rnd() * 6 };
+  });
+
+  // ---------------------------------------------------------------- camadas principais
+  const rays = div(el, '', { position: 'absolute', width: '760px', height: '760px', borderRadius: '50%', display: soft ? '' : 'none',
+    background: 'repeating-conic-gradient(rgba(255,255,255,.15) 0deg 6deg, rgba(255,255,255,0) 6deg 30deg)',
+    webkitMaskImage: 'radial-gradient(circle, #000 16%, transparent 66%)', maskImage: 'radial-gradient(circle, #000 16%, transparent 66%)' });
+  const glow = div(el, '', { position: 'absolute', width: '460px', height: '460px', borderRadius: '50%', display: soft ? '' : 'none',
+    background: 'radial-gradient(circle, rgba(255,255,255,.32), rgba(255,255,255,0) 65%)' });
+  const panelShadow = div(el, '', { position: 'absolute', width: '660px', height: '200px', borderRadius: '40px', display: soft ? '' : 'none',
+    background: 'rgba(0,0,0,.55)', filter: 'blur(26px)' });
+  const panel = div(el, '', { position: 'absolute', width: '648px', height: '186px', borderRadius: '36px', boxSizing: 'border-box',
+    background: 'linear-gradient(180deg,#1f1f1f 0%,#131313 55%,#0b0b0b 100%)', border: '2px solid #2e2e2e',
+    boxShadow: soft ? 'inset 0 1px 0 rgba(255,255,255,.10)' : 'none' });
+  const pGlint = Glint(el, { size: 70, strength: soft ? 1 : 0 });
+  const check = div(el, '', { position: 'absolute', width: '220px', height: '220px' });
+  check.innerHTML = checkEmojiSVG();
+  const mais = letters(el, 'MAIS UMA LAVAGEM', { x: 360, y: 660, size: 40, weight: 800, track: 0.1 });
+  const conc = letters(el, 'CONCLUÍDA!', { x: 360, y: 760, size: 104, weight: 900 });
+  const under = Stroke(el, 'M8 22 C 150 6, 360 4, 540 14', { w: 550, h: 32, width: 9, color: ORANGE });
+  const star = div(el, '', { position: 'absolute', width: '118px', height: '118px' });
+  star.innerHTML = '<img src="../../assets/marcas/vieira/emoji/estrelas.png" style="width:100%;height:100%">';
+  // logo em camadas separadas (cada uma chega de uma profundidade e todas se fundem)
+  const LAY = [['shadow', 'outline', 'plate'], ['letters'], ['subtitle'], ['orange'], ['shine']];
+  const logos = LAY.map((only) => { const L = VieiraLogo(el, { width: 250, shadow: soft, only }); L.full(); return L; });
+
+  // ---------------------------------------------------------------- posições de destino (rodapé)
+  const FOOT = {
+    check: { x: 116, y: 1030, s: 96 / 220, d: -30 },
+    mais: { left: 196, y: 1000, s: 25 / 40, d: -20 },
+    conc: { left: 192, y: 1062, s: 64 / 104, d: -20 },
+    star: { x: 84, y: 930, s: 0.7, d: -60, r: -14 },
+    logo: { x: 548, y: 926, d: -20 },
+    panel: { x: 360, y: 1030, d: 0 },
+  };
+  const footLetter = (L, f, c) => ({ x: f.left + (c.x - (L.cx - L.width / 2)) * f.s, y: f.y + (c.y - L.cy) * f.s });
+
+  return (t) => {
+    // câmera: deriva suave no loop (parallax entre as camadas)
+    const lp = clamp01((t - 3.4) / 1.2);
+    cam.camX = Math.sin((t - 3.4) * 0.8) * 16 * lp;
+    cam.camY = Math.cos((t - 3.4) * 0.6) * 9 * lp;
+    // avanço da câmera pelo túnel (rápido no começo, desacelera; depois segue bem devagar)
+    const dolly = mix(0, 3300, E.outQuint(prog(t, 0, 1.7))) + Math.max(0, t - 1.7) * 70;
+
+    bubbles.forEach((q) => {
+      let d = q.z - dolly;
+      if (t > 1.7) d = ((d % 3800) + 3800) % 3800 - 200;      // reaparecem ao fundo
+      placeDepth(q.b, { x: q.x + Math.sin(t * 1.3 + q.ph) * 14, y: q.y + Math.cos(t * 1.1 + q.ph) * 10, d, o: t > 2.4 ? 0.55 : 1 }, cam);
+    });
+    motes.forEach((m) => {
+      const d = m.z - dolly * 0.85;
+      const tw = 0.6 + 0.4 * Math.sin(t * 3 + m.ph);
+      placeDepth(m.e, { x: m.x, y: m.y, d: t > 1.7 ? Math.max(d, 260 + 200 * Math.sin(m.ph)) : d, r: t * 60 + m.ph * 30, s: tw, o: (1 - prog(t, 2.1, 2.6)) + 0.35 * prog(t, 2.6, 3.2) }, cam);
+    });
+
+    // ------------------------------------------------ fase 1: tudo chega de trás
+    const dock = (delay = 0) => prog(t, 2.15 + delay, 3.05 + delay, E.inOutQuint);
+    const dip = (p) => 240 * Math.sin(Math.PI * p);           // no encaixe, a camada recua e volta: sensação de profundidade
+    const arrive = (t0, dur, from) => from * (1 - E.outQuint(prog(t, t0, t0 + dur)));
+    const show = (t0) => prog(t, t0, t0 + 0.3);           // nada aparece antes da sua vez
+
+    // ✅ gira 180° enquanto vem do fundo
+    {
+      const p = dock(0), f = FOOT.check;
+      const a = arrive(0.05, 1.15, 3400);
+      const w = worldFor(f.x, f.y, f.d, { ...cam, camX: 0, camY: 0 });
+      const breathe = 1 + 0.03 * Math.sin(t * 2.2) * lp;
+      placeDepth(check, { x: mix(360, w.x, p), y: mix(470, w.y, p), d: a + dip(p) + f.d * p, s: mix(1, f.s / w.s, p) * breathe,
+        ry: mix(-180, 0, E.outQuint(prog(t, 0.05, 1.2))), r: mix(-10, 0, E.outQuint(prog(t, 0.05, 1.2))), o: show(0.05) }, cam);
+    }
+    // raios e brilho atrás do ✅ (somem recuando quando encaixa)
+    {
+      const a = arrive(0.2, 1.2, 3000) + 70 + mix(0, 2600, E.inOutQuint(prog(t, 2.1, 2.9)));
+      const ro = prog(t, 0.3, 0.9) * (1 - prog(t, 2.15, 2.7));
+      placeDepth(rays, { x: 360, y: 470, d: a, r: t * 14, o: ro }, cam);
+      placeDepth(glow, { x: 360, y: 470, d: a, o: ro * 0.9 }, cam);
+    }
+    // letras: cada uma vem do fundo com atraso próprio
+    mais.chars.forEach((c, i) => {
+      const p = dock(0.03 + i * 0.008), f = FOOT.mais, ft = footLetter(mais, f, c);
+      const w = worldFor(ft.x, ft.y, f.d, { ...cam, camX: 0, camY: 0 });
+      const a = arrive(0.45 + i * 0.03, 1.0, 2600 + i * 50);
+      placeDepth(c.e, { x: mix(c.x, w.x, p), y: mix(c.y, w.y, p), d: a + dip(p) + f.d * p, s: mix(1, f.s / w.s, p), o: show(0.45 + i * 0.03) }, cam);
+      const g = mix(245, 168, p); c.e.style.color = `rgb(${g},${g},${g})`;
+    });
+    const wave = t > 3.6 ? ((t - 3.6) % 3.2) : -1;
+    conc.chars.forEach((c, i) => {
+      const p = dock(0.06 + i * 0.012), f = FOOT.conc, ft = footLetter(conc, f, c);
+      const w = worldFor(ft.x, ft.y, f.d, { ...cam, camX: 0, camY: 0 });
+      const a = arrive(0.75 + i * 0.045, 1.1, 3000 + i * 80);
+      const ola = wave >= 0 ? -8 * Math.sin(Math.PI * clamp01((wave - i * 0.05) / 0.5)) : 0;   // onda suave a cada 3,2 s
+      placeDepth(c.e, { x: mix(c.x, w.x, p), y: mix(c.y, w.y, p) + ola, d: a + dip(p) + f.d * p, s: mix(1, f.s / w.s, p),
+        ry: mix(70, 0, E.outQuint(prog(t, 0.75 + i * 0.045, 1.85 + i * 0.045))), o: show(0.75 + i * 0.045) }, cam);
+    });
+    // sublinhado laranja: desenha e acompanha o "CONCLUÍDA!"
+    {
+      const p = dock(0.12), f = FOOT.conc;
+      const fy = f.y + (828 - 760) * f.s, fx = f.left + (conc.width * f.s) / 2;
+      const w = worldFor(fx, fy, f.d, { ...cam, camX: 0, camY: 0 });
+      under.draw(E.inOutSine(prog(t, 1.7, 2.1)));
+      placeDepth(under.el, { x: mix(360, w.x, p), y: mix(828, w.y, p), d: dip(p) + f.d * p, s: mix(1, f.s / w.s, p) }, cam);
+    }
+    // 🤩 vem do fundo girando e depois flutua
+    {
+      const p = dock(0.1), f = FOOT.star;
+      const w = worldFor(f.x, f.y, f.d, { ...cam, camX: 0, camY: 0 });
+      const a = arrive(1.15, 1.1, 3200);
+      const fl = Math.sin(t * 2.4) * 6, rot = Math.sin(t * 1.7) * 7;
+      placeDepth(star, { x: mix(528, w.x, p), y: mix(352, w.y, p) + fl, d: a + dip(p) + f.d * p, s: mix(1, f.s / w.s, p),
+        r: mix(mix(60, 16, E.outQuint(prog(t, 1.15, 2.2))), f.r, p) + rot, ry: mix(-120, 0, E.outQuint(prog(t, 1.15, 2.3))), o: show(1.15) }, cam);
+    }
+    // ------------------------------------------------ fase 2: painel e logo chegam de trás
+    {
+      const f = FOOT.panel;
+      const a = arrive(2.2, 1.0, 2800);
+      placeDepth(panel, { x: f.x, y: f.y, d: a + f.d, o: show(2.2) }, cam);
+      placeDepth(panelShadow, { x: f.x, y: f.y + 22, d: a + f.d + 40, o: 0.9 * show(2.4) }, cam);
+      const gp = t < 4.6 ? prog(t, 3.3, 4.1, E.inOutSine) : prog(((t - 4.6) % 4) + 4.6, 5.4, 6.2, E.inOutSine);
+      const q = { x: mix(70, 650, gp), y: 938 };
+      placeDepth(pGlint.el, { x: q.x, y: q.y, d: -10, o: Math.sin(Math.PI * gp) }, cam);
+    }
+    {
+      const f = FOOT.logo;
+      const base = arrive(2.5, 1.0, 2400);
+      const spread = [0, -110, -170, -240, -250];   // camadas chegam separadas à frente da placa e se fundem nela
+      logos.forEach((L, i) => {
+        const merge = 1 - E.inOutQuint(prog(t, 3.0 + i * 0.05, 3.7 + i * 0.05));
+        const d = base + spread[i] * merge + f.d - i * 6 * lp;     // no loop ficam levemente separadas (parallax sutil)
+        placeDepth(L.el, { x: f.x, y: f.y, d, o: show(2.5), r: mix(-14, -3, E.outQuint(prog(t, 2.5, 3.6))), s: 1 }, cam);
+      });
+      const sh = t < 5 ? prog(t, 3.8, 4.5, E.inOutSine) : prog(((t - 5) % 3.6) + 5, 6.4, 7.1, E.inOutSine);
+      logos[4].shine(sh, soft ? 1 : 0);
+    }
+  };
+});
+st.start();
+</script></body></html>
