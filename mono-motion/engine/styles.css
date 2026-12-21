@@ -5,6 +5,9 @@
 @font-face { font-family: 'Display'; src: url('../assets/fonts/InterDisplay-Bold.otf'); font-weight: 700; }
 @font-face { font-family: 'Display'; src: url('../assets/fonts/InterDisplay-ExtraBold.otf'); font-weight: 800; }
 @font-face { font-family: 'Display'; src: url('../assets/fonts/InterDisplay-Black.otf'); font-weight: 900; }
+@font-face { font-family: 'Display'; src: url('../assets/fonts/InterDisplay-SemiBoldItalic.otf'); font-weight: 600; font-style: italic; }
+@font-face { font-family: 'Display'; src: url('../assets/fonts/InterDisplay-ExtraBoldItalic.otf'); font-weight: 800; font-style: italic; }
+@font-face { font-family: 'Display'; src: url('../assets/fonts/InterDisplay-BlackItalic.otf'); font-weight: 900; font-style: italic; }
 @font-face { font-family: 'Mono'; src: url('../assets/fonts/JetBrainsMono-Regular.ttf'); font-weight: 400; }
 @font-face { font-family: 'Mono'; src: url('../assets/fonts/JetBrainsMono-Medium.ttf'); font-weight: 500; }
 @font-face { font-family: 'Script'; src: url('../assets/fonts/KaushanScript.woff2'); font-weight: 400; }

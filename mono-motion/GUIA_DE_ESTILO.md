@@ -142,6 +142,12 @@ rebaixar o resto para cinza e pequeno ("letra pequena").
 - Renderize com fundo transparente (`--alpha --query bg=transparent` → `.mov` com canal alfa, para editores de vídeo)
   **e** com fundo verde (`--query bg=green` → `.mp4` para o "chroma key" do CapCut/InShot no celular).
 - No modo verde não use sombras nem brilhos translúcidos (deixam halo verde); só elementos opacos.
+- Escolha a cor-chave que não aparece no conteúdo: verde (padrão), **azul** se tiver verde (✅), **magenta** se tiver azul/água.
+- Versões de chroma key saem **sem desfoque de movimento** (`--mblur 1`) e sem fades de opacidade: o que fica
+  semitransparente mistura com a cor-chave. As prévias e o `.mov` transparente podem ter tudo.
+- Estilos prontos para "lavagem concluída": `vieira_rodape` (sóbrio), `vieira_concluida` (animado),
+  `vieira_concluida_camadas` (profundidade), `vieira_corrida` (velocímetro), `vieira_espuma` (espuma e rodo),
+  `vieira_ilha` (Dynamic Island).
 - Área segura do Instagram Stories (em 720x1280): evite y < 110 (perfil) e y > 1160 (barra de resposta).
 - Mostre o processo terminando, não só a palavra: ex. anel 0→100% que vira o check de "Concluída".
 

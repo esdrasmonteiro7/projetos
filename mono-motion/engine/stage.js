@@ -23,12 +23,12 @@ export class Stage {
       this.grain = () => {};
       this.root.querySelector('canvas.grain').style.display = 'none';
       document.documentElement.style.background = document.body.style.background = 'transparent';
-      this.root.style.background = { green: '#00ff00', blue: '#0000ff' }[this.mode] || 'transparent';
+      this.root.style.background = { green: '#00ff00', blue: '#0000ff', magenta: '#ff00ff' }[this.mode] || 'transparent';
     }
   }
   get overlay() { return this.mode !== 'normal'; }
   // chroma key: fundo verde (?bg=green) ou azul (?bg=blue, quando o conteúdo tem verde)
-  get chroma() { return this.mode === 'green' || this.mode === 'blue'; }
+  get chroma() { return ['green', 'blue', 'magenta'].includes(this.mode); }
 
   // Uma cena: { start, end, build(el) -> update(t) }. O elemento só existe na tela entre start e end.
   scene(start, end, build, { z = 0, className = '' } = {}) {
@@ -99,7 +99,7 @@ export class Stage {
 // Carrega as fontes antes de montar as cenas (texturas em canvas usam as fontes na criação).
 export async function loadFonts() {
   const specs = ['400 40px Display', '500 40px Display', '600 40px Display', '700 40px Display', '800 40px Display', '900 40px Display',
-    '400 40px Mono', '500 40px Mono', '400 40px Script'];
+    '400 40px Mono', '500 40px Mono', '400 40px Script', 'italic 600 40px Display', 'italic 800 40px Display', 'italic 900 40px Display'];
   await Promise.all(specs.map((f) => document.fonts.load(f)));
 }
 

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>VIEIRA — estilo Dynamic Island (iPhone)</title>
+<link rel="stylesheet" href="../../engine/styles.css">
+</head><body><div id="stage"></div>
+<script type="module">
+// Estilo DYNAMIC ISLAND: a pílula preta do iPhone se expande num card ("atividade ao vivo") com a lavagem
+// indo de 0 a 100%; no fim vira ✅ "Mais uma lavagem concluída 🤩". Fica no alto do story. 8 s. Chroma: ?bg=blue.
+import { Stage, loadFonts, div } from '../../engine/stage.js';
+import { prog, kf, mix, clamp01, seeded } from '../../engine/time.js';
+import { T, Glint, place } from '../../engine/components.js';
+import { VieiraLogo, ORANGE } from '../../assets/marcas/vieira/logo.js';
+import { E, sinp, starEmoji, checkEmoji, sparkle, leftText } from '../../assets/marcas/vieira/kit.js';
+
+await loadFonts();
+const st = new Stage({ duration: 8, audio: '../../out/vieira_ilha_sfx.m4a' });
+const soft = !st.chroma;
+const CX = 360, CY = 215, W = 660, H = 176;
+
+st.scene(0, 8, (el) => {
+  if (!st.overlay) T(el, 'sua foto ou vídeo do carro aqui', { y: 700, size: 30, weight: 500, color: '#4a4a4a' });
+  const halo = div(el, '', { position: 'absolute', width: '720px', height: '300px', borderRadius: '50%', display: soft ? '' : 'none',
+    background: 'radial-gradient(ellipse, rgba(255,255,255,.10), rgba(255,255,255,0) 65%)' });
+  const card = div(el, '', { position: 'absolute', left: '0', top: '0', background: '#030303', overflow: 'hidden',
+    boxShadow: soft ? '0 22px 60px rgba(0,0,0,.6), inset 0 0 0 1.5px #1c1c1c' : 'inset 0 0 0 2px #1c1c1c' });
+  // conteúdo do card (coordenadas do card: 0..W x 0..H)
+  const inner = div(card, '', { position: 'absolute', left: '0', top: '0', width: W + 'px', height: H + 'px' });
+  const logo = VieiraLogo(inner, { width: 170, shadow: false }); logo.full();
+  const pct = T(inner, '0%', { x: 590, y: 52, size: 34, weight: 900, italic: true });
+  const status = leftText(inner, 'Lavando…', 34, 106, { size: 24, weight: 600, color: '#9a9a9a' });
+  const barBg = div(inner, '', { position: 'absolute', left: '34px', top: '128px', width: '592px', height: '14px', borderRadius: '7px', background: '#262626', overflow: 'hidden' });
+  const bar = div(barBg, '', { position: 'absolute', left: '0', top: '0', bottom: '0', width: '0', borderRadius: '7px', background: `linear-gradient(90deg,#ffffff,#ffffff 70%,${ORANGE})` });
+  const shim = div(barBg, '', { position: 'absolute', top: '0', bottom: '0', width: '90px', display: soft ? '' : 'none', background: 'linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.85), rgba(255,255,255,0))' });
+  const done1 = leftText(inner, 'Mais uma lavagem', 34, 106, { size: 26, weight: 700, color: '#a9a9a9' });
+  const done2 = leftText(inner, 'concluída', 34, 142, { size: 40, weight: 900, color: '#f6f6f6' });
+  const check = checkEmoji(el, 64);
+  const star = starEmoji(el, 58);
+  const sparks = Array.from({ length: 8 }, (_, i) => ({ e: sparkle(el, 12 + (i % 3) * 7, i % 3 === 0 ? ORANGE : '#fff'), a: (i / 8) * Math.PI * 2 }));
+  const glint = Glint(el, { size: 70, strength: soft ? 1 : 0 });
+
+  return (t) => {
+    // pílula -> card (mola suave)
+    const appear = prog(t, 0.12, 0.3, E.outQuint);
+    const m = Math.min(1.035, E.spring(prog(t, 0.32, 1.05), 9, 9));
+    const w = mix(126, W, m), h = mix(38, H, m), rad = mix(19, 48, clamp01(m));
+    Object.assign(card.style, { width: w + 'px', height: h + 'px', borderRadius: rad + 'px' });
+    place(card, { x: CX, y: CY - (H - h) * 0.0, s: mix(0.7, 1, appear), o: appear });
+    inner.style.transform = `translate(${(w - W) / 2}px, ${(h - H) / 2}px)`;
+    place(halo, { x: CX, y: CY, s: mix(0.4, 1, clamp01(m)), o: clamp01(m) * (0.7 + 0.3 * Math.sin(t * 2)) });
+    // conteúdo entra depois que o card abre
+    const c = prog(t, 0.75, 1.1, E.outQuint);
+    logo.set({ x: 112 - 30 * (1 - c), y: 54, o: c });
+    logo.shine(t < 4 ? prog(t, 2.9, 3.6, E.inOutSine) : prog(((t - 4) % 3) + 4, 5.2, 5.9, E.inOutSine), soft ? 1 : 0);
+    // progresso 0 -> 100%
+    const p = prog(t, 1.0, 2.0, E.inOutSine);
+    bar.style.width = 592 * p + 'px';
+    shim.style.left = 592 * p - 90 + 'px';
+    pct.el.textContent = Math.round(p * 100) + '%';
+    const sw = prog(t, 2.05, 2.4, E.inOutQuint);                // troca: progresso -> concluída
+    pct.set({ o: c * (1 - prog(t, 2.0, 2.12)), s: 1 + 0.1 * sinp(prog(t, 1.95, 2.05)) });
+    status.set({ o: c * (1 - sw), y: -14 * sw, b: 8 * sw });
+    barBg.style.opacity = String(c * (1 - sw));
+    barBg.style.transform = `translateY(${-10 * sw}px) scaleY(${1 - sw * 0.6})`;
+    done1.reveal(t, 2.2, { stagger: 0.02, rise: 0.4 });
+    done2.reveal(t, 2.35, { stagger: 0.035, rise: 0.5 });
+    // ✅ substitui o 100% e 🤩 entra depois de "concluída"
+    const cardLeft = CX - W / 2, cardTop = CY - H / 2;
+    const cp = prog(t, 2.05, 2.45, E.spring);
+    const pulse = t > 3.4 ? 1 + 0.09 * sinp(((t - 3.4) % 3) / 0.4) : 1;
+    place(check, { x: cardLeft + 590, y: cardTop + 52, s: cp * pulse, r: mix(-30, 0, clamp01(cp)), o: prog(t, 2.05, 2.1) });
+    sparks.forEach(({ e, a }, i) => { const k = prog(t, 2.1 + i * 0.01, 2.75 + i * 0.01, E.outQuint); place(e, { x: cardLeft + 590 + Math.cos(a) * 70 * k, y: cardTop + 52 + Math.sin(a) * 70 * k, s: sinp(k), r: k * 200 }); });
+    const sp = prog(t, 2.75, 3.15, E.spring);
+    place(star, { x: cardLeft + 34 + done2.width + 44, y: cardTop + 140 + Math.sin(t * 2.6) * 3, s: sp, r: -10 + Math.sin(t * 2) * 10, o: prog(t, 2.75, 2.8) });
+    // brilho passando pela borda
+    const gp = t < 3.8 ? prog(t, 2.6, 3.4, E.inOutSine) : prog(((t - 3.8) % 3) + 3.8, 4.6, 5.4, E.inOutSine);
+    glint.set({ x: mix(CX - W / 2 + 40, CX + W / 2 - 40, gp), y: cardTop + 2, o: sinp(gp) });
+  };
+});
+st.start();
+</script></body></html>

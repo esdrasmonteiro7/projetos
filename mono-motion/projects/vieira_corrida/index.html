@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>VIEIRA — estilo Corrida (velocímetro 0 → 100%)</title>
+<link rel="stylesheet" href="../../engine/styles.css">
+</head><body><div id="stage"></div>
+<script type="module">
+// Estilo CORRIDA: o velocímetro da lavagem vai de 0 a 100%, o centro vira ✅, bandeira quadriculada,
+// letras itálicas de corrida e tudo encaixa num painel inclinado no rodapé. 8 s. Chroma: ?bg=blue.
+import { Stage, loadFonts, div } from '../../engine/stage.js';
+import { prog, kf, mix, clamp01, seeded } from '../../engine/time.js';
+import { T, Glint, place, comb } from '../../engine/components.js';
+import { VieiraLogo, ORANGE } from '../../assets/marcas/vieira/logo.js';
+import { E, sinp, starEmoji, checkEmoji, sparkle } from '../../assets/marcas/vieira/kit.js';
+
+await loadFonts();
+const st = new Stage({ duration: 8, audio: '../../out/vieira_corrida_sfx.m4a' });
+const soft = !st.chroma;
+const rnd = seeded(5);
+
+// velocímetro em SVG (caixa 400x400, centro 200,200)
+function gaugeSVG() {
+  const P = (a, r) => [200 + r * Math.sin((a * Math.PI) / 180), 200 - r * Math.cos((a * Math.PI) / 180)];
+  let ticks = '', labels = '';
+  for (let v = 0; v <= 100; v += 5) {
+    const a = -120 + v * 2.4, major = v % 10 === 0;
+    const [x1, y1] = P(a, major ? 126 : 136), [x2, y2] = P(a, 150);
+    ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${v >= 80 ? ORANGE : '#e9e9e9'}" stroke-width="${major ? 5 : 2.5}" stroke-linecap="round"/>`;
+    if (v % 20 === 0) { const [lx, ly] = P(a, 100); labels += `<text x="${lx}" y="${ly + 8}" text-anchor="middle" font-family="Display" font-style="italic" font-weight="800" font-size="24" fill="#cfcfcf">${v}</text>`; }
+  }
+  const [ax, ay] = P(-120, 168), [bx, by] = P(120, 168);
+  return `<svg viewBox="0 0 400 400" width="400" height="400">
+    <defs><radialGradient id="gd" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#232323"/><stop offset="1" stop-color="#050505"/></radialGradient>
+    <linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#ffffff"/><stop offset="1" stop-color="${ORANGE}"/></linearGradient></defs>
+    <circle cx="200" cy="200" r="192" fill="url(#gd)" stroke="#2f2f2f" stroke-width="4"/>
+    <path d="M${ax} ${ay} A168 168 0 1 1 ${bx} ${by}" fill="none" stroke="#262626" stroke-width="14" stroke-linecap="round"/>
+    <path class="arc" d="M${ax} ${ay} A168 168 0 1 1 ${bx} ${by}" fill="none" stroke="url(#ga)" stroke-width="14" stroke-linecap="round" stroke-dasharray="704 704" stroke-dashoffset="704"/>
+    ${ticks}${labels}
+    <g class="needle"><path d="M194 200 L200 52 L206 200 Z" fill="${ORANGE}"/><circle cx="200" cy="200" r="24" fill="#f2f2f2"/><circle cx="200" cy="200" r="9" fill="#111"/></g>
+    <text x="200" y="300" text-anchor="middle" font-family="Display" font-style="italic" font-weight="800" font-size="20" letter-spacing="3" fill="#9a9a9a">LAVAGEM</text>
+  </svg>`;
+}
+// bandeira quadriculada que tremula (colunas com fase diferente)
+function flagSVG(cols = 10, rows = 6, q = 34) {
+  let g = '';
+  for (let c = 0; c < cols; c++) {
+    let r = '';
+    for (let k = 0; k < rows; k++) r += `<rect x="${c * q}" y="${k * q}" width="${q}" height="${q}" fill="${(c + k) % 2 ? '#111' : '#f4f4f4'}"/>`;
+    g += `<g class="col">${r}</g>`;
+  }
+  return `<svg viewBox="-10 -20 ${cols * q + 20} ${rows * q + 40}" width="${cols * q + 20}" height="${rows * q + 40}">${g}</svg>`;
+}
+
+st.scene(0, 8, (el) => {
+  if (!st.overlay) T(el, 'sua foto ou vídeo do carro aqui', { y: 250, size: 30, weight: 500, color: '#4a4a4a' });
+  // riscos de velocidade
+  const streaks = Array.from({ length: 18 }, (_, i) => {
+    const w = 140 + rnd() * 320, h = 3 + rnd() * 6, c = i % 5 === 0 ? ORANGE : '#ffffff';
+    const e = div(el, '', { position: 'absolute', width: w + 'px', height: h + 'px', borderRadius: h + 'px',
+      background: soft ? `linear-gradient(90deg, ${c}, ${c}00)` : c });
+    return { e, w, y: 180 + rnd() * 980, t0: rnd() * 0.55, sp: 2200 + rnd() * 1400 };
+  });
+  const flash = div(el, '', { position: 'absolute', width: '520px', height: '520px', borderRadius: '50%', display: soft ? '' : 'none',
+    background: 'radial-gradient(circle, rgba(255,255,255,.75), rgba(255,255,255,0) 62%)' });
+  const flag = div(el, '', { position: 'absolute', width: '360px', height: '244px' });
+  flag.innerHTML = flagSVG();
+  const cols = [...flag.querySelectorAll('.col')];
+  // painel inclinado do rodapé
+  const panel = div(el, '', { position: 'absolute', width: '640px', height: '176px', borderRadius: '18px', overflow: 'hidden',
+    background: 'linear-gradient(180deg,#1e1e1e,#0b0b0b)', border: '2px solid #2f2f2f', boxSizing: 'border-box',
+    boxShadow: soft ? '0 22px 50px rgba(0,0,0,.55)' : 'none' });
+  panel.innerHTML = `<div style="position:absolute;left:0;top:0;bottom:0;width:14px;background:${ORANGE}"></div>
+    <div class="chk" style="position:absolute;left:14px;right:0;bottom:0;height:16px;background-image:repeating-conic-gradient(#f2f2f2 0 25%, #111 0 50%);background-size:16px 16px"></div>`;
+  const chkStrip = panel.querySelector('.chk');
+  const gauge = div(el, '', { position: 'absolute', width: '400px', height: '400px', filter: soft ? 'drop-shadow(0 20px 40px rgba(0,0,0,.55))' : 'none' });
+  gauge.innerHTML = gaugeSVG();
+  const arc = gauge.querySelector('.arc'), needle = gauge.querySelector('.needle');
+  const readout = T(el, '0%', { x: 360, y: 560, size: 50, weight: 900, italic: true });
+  const check = checkEmoji(el, 150);
+  const ring = div(el, '', { position: 'absolute', width: '160px', height: '160px', borderRadius: '50%', border: '6px solid #fff', boxSizing: 'border-box' });
+  const sparks = Array.from({ length: 10 }, (_, i) => ({ e: sparkle(el, 16 + rnd() * 20, i % 3 === 0 ? ORANGE : '#fff'), a: (i / 10) * Math.PI * 2 + rnd() * 0.4, d: 150 + rnd() * 120 }));
+  const mais = T(el, 'MAIS UMA LAVAGEM', { x: 360, y: 760, size: 38, weight: 800, italic: true, track: 0.06 });
+  const conc = T(el, 'CONCLUÍDA!', { x: 360, y: 850, size: 96, weight: 900, italic: true });
+  conc.el.style.textShadow = `6px 6px 0 ${ORANGE}`;
+  const star = starEmoji(el, 112);
+  const logo = VieiraLogo(el, { width: 240, shadow: soft }); logo.full();
+  const glint = Glint(el, { size: 70, strength: soft ? 1 : 0 });
+  const wM = mais.el.getBoundingClientRect().width, wC = conc.el.getBoundingClientRect().width;
+
+  return (t) => {
+    // riscos: rajada na entrada e, no loop, passam atrás do painel a cada 2,4 s
+    streaks.forEach((q, i) => {
+      let x, y = q.y, o = 1;
+      if (t < 2.4) { const k = (t - q.t0) * q.sp; x = 900 - k; o = t > q.t0 ? 1 : 0; }
+      else if (i < 6) { const tt = ((t - 2.4) % 2.4) - i * 0.05; x = 900 - tt * q.sp; y = 950 + i * 26; o = t > 3.3 ? 1 : 0; }
+      else { x = -999; o = 0; }
+      place(q.e, { x: x + q.w / 2, y, o });
+    });
+    // ---------------- velocímetro 0 -> 100
+    const v = kf(t, [[0.45, 0], [1.45, 1.045, E.inQuad], [1.6, 0.985, E.inOutSine], [1.75, 1, E.inOutSine]]);
+    const vib = t > 1.75 ? Math.sin(t * 38) * 0.004 : 0;
+    needle.setAttribute('transform', `rotate(${-120 + 240 * (v + vib)} 200 200)`);
+    arc.setAttribute('stroke-dashoffset', String(704 * (1 - clamp01(v))));
+    readout.el.textContent = Math.round(clamp01(v) * 100) + '%';
+    const dock = prog(t, 2.7, 3.4, E.inOutQuint);
+    const gin = prog(t, 0.15, 0.6, E.outQuint);
+    const gx = mix(360, 112, dock), gy = mix(500, 1030, dock), gs = mix(mix(0.6, 1, gin), 0.32, dock);
+    place(gauge, { x: gx, y: gy, s: gs, r: mix(-20, 0, gin), o: prog(t, 0.15, 0.3), b: (1 - prog(t, 0.15, 0.45)) * 10 });
+    readout.set({ x: gx - 360, y: gy - 500 + 62 * gs, s: gs, o: prog(t, 0.3, 0.45) * (1 - prog(t, 1.5, 1.6)) });
+    // 100%: centro vira ✅ com flash e onda
+    const cp = prog(t, 1.5, 1.85, E.spring);
+    const pulse = t > 3.6 ? 1 + 0.08 * sinp(((t - 3.6) % 3) / 0.4) : 1;
+    place(check, { x: gx, y: gy, s: cp * gs * pulse, r: mix(-30, 0, clamp01(cp)), o: prog(t, 1.5, 1.55) });
+    const fw = prog(t, 1.5, 2.0, E.outQuint);
+    place(ring, { x: gx, y: gy, s: mix(0.8, 2.6, fw), o: fw > 0 && fw < 1 ? 1 : 0 }); ring.style.borderWidth = mix(10, 0, fw) + 'px';
+    place(flash, { x: 360, y: 500, s: mix(0.5, 1.4, fw), o: sinp(prog(t, 1.48, 1.9)) });
+    sparks.forEach(({ e, a, d }, i) => { const k = prog(t, 1.52 + i * 0.01, 2.2 + i * 0.01, E.outQuint); place(e, { x: 360 + Math.cos(a) * d * k, y: 500 + Math.sin(a) * d * k, s: sinp(k) * 1.2, r: k * 220 }); });
+    // ---------------- bandeira atrás do texto
+    cols.forEach((c, i) => c.setAttribute('transform', `translate(0 ${Math.sin(t * 7 - i * 0.7) * 9})`));
+    const fin = prog(t, 1.55, 2.0, E.outQuint);
+    const fo = fin * (1 - prog(t, 2.6, 2.9));
+    // no chroma key nada fica semitransparente (evita o tom da cor-chave): entra e sai pela escala
+    place(flag, soft ? { x: mix(360, 520, fin), y: mix(500, 380, fin), s: mix(0.4, 1.05, fin), r: 14 + Math.sin(t * 2) * 1.5, o: fo, b: (1 - fin) * 8 }
+      : { x: mix(360, 520, fin), y: mix(500, 380, fin), s: mix(0.4, 1.05, fin) * (1 - prog(t, 2.6, 2.9, E.inOutSine)), r: 14 + Math.sin(t * 2) * 1.5, o: fin > 0 ? 1 : 0 });
+    // ---------------- textos: entram da esquerda em alta velocidade
+    const mIn = prog(t, 1.62, 2.05, E.outQuint), cIn = prog(t, 1.75, 2.2, E.outQuint);
+    const sM = mix(1, 24 / 38, dock), sC = mix(1, 64 / 96, dock);
+    mais.set({ x: mix(-700 * (1 - mIn), 200 + (wM * sM) / 2 - 360, dock), y: mix(0, 994 - 760, dock), s: sM, o: prog(t, 1.62, 1.7), b: (1 - mIn) * 14 });
+    mais.el.style.color = `rgb(${mix(245, 165, dock)},${mix(245, 165, dock)},${mix(245, 165, dock)})`;
+    conc.set({ x: mix(-760 * (1 - cIn), 196 + (wC * sC) / 2 - 360, dock), y: mix(0, 1054 - 850, dock), s: sC, o: prog(t, 1.75, 1.83), b: (1 - cIn) * 16 });
+    conc.el.style.textShadow = `${mix(6, 4, dock)}px ${mix(6, 4, dock)}px 0 ${ORANGE}`;
+    // ---------------- painel entra da esquerda; logo carimba; 🤩
+    const pin = prog(t, 2.7, 3.25, E.outQuint);
+    place(panel, { x: mix(-420, 360, pin), y: 1030, o: prog(t, 2.7, 2.8), b: soft ? (1 - pin) * 10 : 0 });
+    panel.style.transform += ' skewX(-12deg)';
+    chkStrip.style.backgroundPosition = `${-t * 60}px 0`;
+    const lp = prog(t, 3.2, 3.75, E.spring);
+    logo.set({ x: 556, y: 930, s: mix(1.8, 1, lp), r: mix(-16, -4, clamp01(lp)), o: prog(t, 3.2, 3.28) });
+    logo.shine(t < 5 ? prog(t, 4.0, 4.7, E.inOutSine) : prog(((t - 5) % 3) + 5, 6.2, 6.9, E.inOutSine), soft ? 1 : 0);
+    const sp = prog(t, 1.95, 2.45, E.spring);
+    const sx = mix(530, 70, dock), sy = mix(330, 930, dock) + Math.sin(t * 2.4) * 5;
+    place(star, { x: sx, y: sy, s: sp * mix(1, 0.62, dock), r: mix(15, -12, dock) + Math.sin(t * 1.8) * 7, o: prog(t, 1.95, 2.0) });
+    const gp = t < 4.4 ? prog(t, 3.5, 4.3, E.inOutSine) : prog(((t - 4.4) % 3) + 4.4, 5.6, 6.4, E.inOutSine);
+    glint.set({ x: mix(70, 650, gp), y: 944, o: sinp(gp) });
+  };
+});
+st.start();
+</script></body></html>

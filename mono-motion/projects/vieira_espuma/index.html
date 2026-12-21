@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>VIEIRA — estilo Espuma & Rodo</title>
+<link rel="stylesheet" href="../../engine/styles.css">
+</head><body><div id="stage"></div>
+<script type="module">
+// Estilo ESPUMA & RODO: espuma cobre o rodapé, jato d'água, o rodo passa empurrando a espuma e revela
+// o painel limpo com "Concluída". 8 s. Chroma: ?bg=magenta (a espuma é branca e o ✅ é verde).
+import { Stage, loadFonts, div } from '../../engine/stage.js';
+import { prog, kf, mix, clamp01, seeded } from '../../engine/time.js';
+import { T, Glint, place } from '../../engine/components.js';
+import { VieiraLogo, ORANGE } from '../../assets/marcas/vieira/logo.js';
+import { E, sinp, starEmoji, checkEmoji, sparkle, leftText } from '../../assets/marcas/vieira/kit.js';
+
+await loadFonts();
+const st = new Stage({ duration: 8, audio: '../../out/vieira_espuma_sfx.m4a' });
+const soft = !st.chroma;
+const rnd = seeded(23);
+const PX = 36, PY = 937, PW = 648, PH = 186;   // painel do rodapé
+
+st.scene(0, 8, (el) => {
+  if (!st.overlay) T(el, 'sua foto ou vídeo do carro aqui', { y: 250, size: 30, weight: 500, color: '#4a4a4a' });
+
+  // ---------------- painel (revelado pelo rodo)
+  const pw = div(el, '', { position: 'absolute', left: PX + 'px', top: PY + 'px', width: PW + 'px', height: PH + 'px' });
+  const pbg = div(pw, '', { position: 'absolute', inset: '0', borderRadius: '36px', boxSizing: 'border-box',
+    background: 'linear-gradient(180deg,#222 0%,#141414 50%,#0a0a0a 100%)', border: '2px solid #333',
+    boxShadow: soft ? '0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.14)' : 'none' });
+  // reflexo de "verniz" na metade de cima
+  div(pbg, '', { position: 'absolute', left: '10px', right: '10px', top: '6px', height: '70px', borderRadius: '30px 30px 60px 60px', display: soft ? '' : 'none',
+    background: 'linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0))' });
+  const badgeRing = div(pw, '', { position: 'absolute', left: '28px', top: '45px', width: '96px', height: '96px', borderRadius: '50%', border: '3px solid #3a3a3a', boxSizing: 'border-box' });
+  const mais = leftText(pw, 'MAIS UMA LAVAGEM', 160, 63, { size: 25, weight: 700, color: '#a8a8a8', track: 0.16 });
+  const conc = leftText(pw, 'Concluída', 156, 127, { size: 80, weight: 900, color: '#f6f6f6' });
+  // gotas sobre o painel (algumas escorrem no loop)
+  const beads = Array.from({ length: 10 }, () => {
+    const s = 6 + rnd() * 9;
+    const b = div(pw, '', { position: 'absolute', width: s + 'px', height: s * 1.15 + 'px', borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%', boxSizing: 'border-box',
+      background: soft ? 'radial-gradient(circle at 35% 30%, rgba(255,255,255,.95) 0 18%, rgba(255,255,255,.12) 35%, rgba(255,255,255,.45) 85%)' : '#ffffff',
+      boxShadow: soft ? '0 2px 3px rgba(0,0,0,.4)' : 'none' });
+    return { b, x: 20 + rnd() * 600, y: 12 + rnd() * 150, ph: rnd() * 3 };
+  });
+  const glint = Glint(el, { size: 70, strength: soft ? 1 : 0 });
+
+  // ---------------- espuma
+  const foam = Array.from({ length: 86 }, () => {
+    const r = 18 + rnd() * 46;
+    const x = 4 + rnd() * 712, y = 900 + rnd() * 270 - (Math.sin((x / 720) * Math.PI) * 50) * rnd();
+    const b = div(el, '', { position: 'absolute', width: 2 * r + 'px', height: 2 * r + 'px', borderRadius: '50%',
+      background: 'radial-gradient(circle at 36% 30%, #ffffff 0 34%, #f2f2f2 58%, #dedede 82%, #cfcfcf 100%)',
+      boxShadow: soft ? 'inset -4px -6px 10px rgba(0,0,0,.06)' : 'none' });
+    const dist = Math.hypot(x - 360, (y - 1180) * 1.6);
+    return { b, r, x, y, t0: 0.05 + (dist / 760) * 0.7 + rnd() * 0.12, ph: rnd() * 6 };
+  });
+  const loose = Array.from({ length: 12 }, () => {
+    const s = 8 + rnd() * 18;
+    const b = div(el, '', { position: 'absolute', width: s + 'px', height: s + 'px', borderRadius: '50%', boxSizing: 'border-box',
+      border: soft ? '1.5px solid rgba(255,255,255,.65)' : '2px solid #fff', background: soft ? 'radial-gradient(circle at 34% 30%, rgba(255,255,255,.9) 0 12%, rgba(255,255,255,.06) 16%)' : 'none' });
+    return { b, x: 40 + rnd() * 640, t0: 0.4 + rnd() * 1.4, per: 2.2 + rnd() * 1.5, ph: rnd() * 6 };
+  });
+  // jato d'água
+  const drops = Array.from({ length: 70 }, () => {
+    const len = 34 + rnd() * 50;
+    const d = div(el, '', { position: 'absolute', width: len + 'px', height: '7px', borderRadius: '7px',
+      background: soft ? 'linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.95))' : '#fff' });
+    return { d, t0: 0.3 + rnd() * 0.85, dx: (rnd() - 0.5) * 300, dy: (rnd() - 0.5) * 140, sx: (rnd() - 0.5) * 120 };
+  });
+  // rodo (lâmina de borracha + suporte + cabo)
+  const sq = div(el, '', { position: 'absolute', width: '70px', height: '300px' });
+  sq.innerHTML = `
+    <div style="position:absolute;left:28px;top:-330px;width:16px;height:360px;border-radius:8px;background:linear-gradient(90deg,#5a5a5a,#d8d8d8 45%,#6a6a6a)"></div>
+    <div style="position:absolute;left:8px;top:0;width:44px;height:300px;border-radius:12px;background:linear-gradient(90deg,#8a8a8a,#f2f2f2 40%,#9a9a9a)"></div>
+    <div style="position:absolute;left:44px;top:10px;width:22px;height:280px;border-radius:10px;background:linear-gradient(90deg,#0c0c0c,#2a2a2a)"></div>`;
+  // emojis, faíscas e logo
+  const check = checkEmoji(el, 96);
+  const splash = div(el, '', { position: 'absolute', width: '120px', height: '120px', borderRadius: '50%', border: '5px solid #fff', boxSizing: 'border-box' });
+  const star = starEmoji(el, 96);
+  const twinkles = [[560, 1052], [600, 1012], [470, 1090]].map(([x, y], i) => ({ e: sparkle(el, i === 1 ? 16 : 22, i === 2 ? ORANGE : '#fff'), x, y, off: i * 0.9 }));
+  const logo = VieiraLogo(el, { width: 250, shadow: soft }); logo.full();
+  const lsplash = Array.from({ length: 8 }, (_, i) => ({ e: div(el, '', { position: 'absolute', width: '9px', height: '9px', borderRadius: '50%', background: '#fff' }), a: Math.PI * (1.05 + i * 0.12) }));
+
+  return (t) => {
+    const bx = mix(-80, 800, E.inOutSine(prog(t, 1.2, 2.15)));      // posição da lâmina do rodo
+    // ---------------- espuma: cresce, respira e é empurrada pelo rodo
+    foam.forEach((f) => {
+      const g = prog(t, f.t0, f.t0 + 0.35, E.spring);
+      const breathe = 1 + 0.035 * Math.sin(t * 3 + f.ph);
+      let x = f.x, s = g * breathe, o = 1;
+      const front = bx + 20;
+      if (front > f.x - f.r * 0.6) {
+        const push = front - (f.x - f.r * 0.6);
+        x = f.x + push;                                  // vai à frente da lâmina
+        s *= Math.max(0, 1 - push / 520);                // e se desfaz aos poucos
+        if (x - f.r > 700) s = 0;
+      }
+      place(f.b, { x, y: f.y + Math.sin(t * 2 + f.ph) * 2, s, o });
+    });
+    loose.forEach((q) => {
+      const k = t < q.t0 ? -1 : ((t - q.t0) % q.per) / q.per;
+      place(q.b, { x: q.x + Math.sin(t * 3 + q.ph) * 10, y: mix(930, 640, k), s: k >= 0 && k < 0.95 ? 1 : 0, o: soft ? 1 - k * 0.8 : 1 });
+    });
+    drops.forEach((q) => {
+      const k = prog(t, q.t0, q.t0 + 0.32, E.inQuad);
+      const x = mix(-60 + q.sx, 360 + q.dx, k), y = mix(330, 980 + q.dy, k);
+      place(q.d, { x, y, r: 35, s: k > 0 && k < 1 ? 1 : 0 });
+    });
+    place(sq, { x: bx + 4, y: 1030, r: -8 + Math.sin(t * 9) * 0.6, o: prog(t, 1.15, 1.25) * (1 - prog(t, 2.1, 2.2)) });
+    // ---------------- painel revelado pelo rodo
+    const clipRight = Math.max(0, PW - (bx - PX));
+    pw.style.clipPath = `inset(-90px ${clipRight}px -90px -90px)`;
+    beads.forEach((q, i) => {
+      const slide = t > 2.6 ? ((t - 2.6 + q.ph) % 3.4) / 3.4 : 0;
+      const run = i % 3 === 0 ? E.inQuad(slide) * 120 : 0;
+      place(q.b, { x: q.x, y: q.y + run, s: 1, o: run > 100 ? 1 - (run - 100) / 20 : 1 });
+    });
+    const gp = t < 3.4 ? prog(t, 2.2, 3.0, E.inOutSine) : prog(((t - 3.4) % 3) + 3.4, 4.6, 5.4, E.inOutSine);
+    glint.set({ x: mix(70, 650, gp), y: 940, o: sinp(gp) });
+    // ---------------- ✅, 🤩, logo
+    const cp = prog(t, 2.1, 2.5, E.spring);
+    const pulse = t > 3.5 ? 1 + 0.08 * sinp(((t - 3.5) % 3) / 0.4) : 1;
+    place(check, { x: 112, y: 1030, s: cp * pulse, r: mix(-25, 0, clamp01(cp)), o: prog(t, 2.1, 2.15) });
+    const sw = prog(t, 2.15, 2.7, E.outQuint);
+    place(splash, { x: 112, y: 1030, s: mix(0.7, 2.2, sw), o: sw > 0 && sw < 1 ? 1 : 0 }); splash.style.borderWidth = mix(7, 0, sw) + 'px';
+    const spp = prog(t, 2.35, 2.8, E.spring);
+    place(star, { x: 84, y: 930 + Math.sin(t * 2.4) * 5, s: spp * 0.9, r: -14 + Math.sin(t * 1.8) * 8, o: prog(t, 2.35, 2.4) });
+    const lp = prog(t, 2.5, 3.0, E.spring);
+    logo.set({ x: 548, y: 934 - (1 - clamp01(lp)) * 40, s: mix(1.6, 1, lp), r: mix(-12, -3, clamp01(lp)), o: prog(t, 2.5, 2.56) });
+    logo.shine(t < 4.4 ? prog(t, 3.3, 4.0, E.inOutSine) : prog(((t - 4.4) % 3) + 4.4, 5.5, 6.2, E.inOutSine), soft ? 1 : 0);
+    lsplash.forEach(({ e, a }, i) => { const k = prog(t, 2.72 + i * 0.01, 3.2 + i * 0.01, E.outQuint); place(e, { x: 548 + Math.cos(a) * (110 + 60 * k), y: 960 + Math.sin(a) * (20 + 70 * k), s: sinp(k) }); });
+    twinkles.forEach(({ e, x, y, off }) => { const k = t < 2.6 ? -1 : ((t - 2.6 + off) % 2.4) / 2.4; place(e, { x, y, s: k < 0 ? 0 : sinp(k * 3), r: k * 140 }); });
+  };
+});
+st.start();
+</script></body></html>
