@@ -5,6 +5,7 @@
 // Uso:
 //   node render/render.mjs projects/replica --out out/replica.mp4 --audio narr.m4a
 //        [--from 0 --to 10] [--workers 4] [--scale 1.5] [--fps 30] [--quality 92] [--keep] [--resume]
+//        [--alpha] (PNG com transparência -> .mov/.webm)  [--query bg=green] (parâmetros extras da página)
 import { createRequire } from 'node:module';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -20,12 +21,13 @@ catch { ({ chromium } = require('/opt/node-tools/node_modules/playwright')); }
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function parseArgs(argv) {
-  const a = { workers: 4, scale: 1.5, fps: 30, quality: 92, keep: false, resume: false };
+  const a = { workers: 4, scale: 1.5, fps: 30, quality: 92, keep: false, resume: false, alpha: false, query: '' };
   const pos = [];
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     if (k === '--keep') a.keep = true;
     else if (k === '--resume') a.resume = true;
+    else if (k === '--alpha') a.alpha = true;
     else if (k.startsWith('--')) a[k.slice(2)] = argv[++i];
     else pos.push(k);
   }
@@ -57,10 +59,10 @@ export function serve(root) {
   return new Promise((ok) => server.listen(0, '127.0.0.1', () => ok(server)));
 }
 
-async function openProject(browser, url, scale) {
+async function openProject(browser, url, scale, query = '') {
   const page = await browser.newPage({ viewport: { width: 720, height: 1280 }, deviceScaleFactor: scale });
   page.on('pageerror', (e) => console.error('[page error]', e.message));
-  await page.goto(url + '?render=1');
+  await page.goto(url + '?render=1' + (query ? '&' + query : ''));
   await page.waitForFunction(() => window.__ready === true, null, { timeout: 120000 });
   await page.evaluate(() => document.fonts.ready);
   return page;
@@ -70,13 +72,14 @@ async function worker(id, frames, url, opts, framesDir) {
   const browser = await chromium.launch({
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--font-render-hinting=none'],
   });
-  const page = await openProject(browser, url, opts.scale);
+  const page = await openProject(browser, url, opts.scale, opts.query);
+  const ext = opts.alpha ? 'png' : 'jpg';
   let done = 0;
   for (const i of frames) {
-    const file = path.join(framesDir, String(i).padStart(5, '0') + '.jpg');
+    const file = path.join(framesDir, String(i).padStart(5, '0') + '.' + ext);
     if (fs.existsSync(file)) { done++; continue; } // retomada
     await page.evaluate((t) => window.__seek(t), i / opts.fps);
-    const buf = await page.screenshot({ type: 'jpeg', quality: opts.quality });
+    const buf = opts.alpha ? await page.screenshot({ type: 'png', omitBackground: true }) : await page.screenshot({ type: 'jpeg', quality: opts.quality });
     fs.writeFileSync(file + '.tmp', buf);
     fs.renameSync(file + '.tmp', file);
     done++;
@@ -95,7 +98,7 @@ async function main() {
 
   // Descobre a duração do projeto.
   const probe = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const p0 = await openProject(probe, url, 1);
+  const p0 = await openProject(probe, url, 1, opts.query);
   const duration = await p0.evaluate(() => window.__duration);
   await probe.close();
 
@@ -105,9 +108,11 @@ async function main() {
   const all = []; for (let i = f0; i < f1; i++) all.push(i);
 
   const name = path.basename(projDir);
-  const framesDir = path.join(ROOT, '.frames', name);
+  const tag = (opts.alpha ? '_alpha' : '') + (opts.query ? '_' + opts.query.replace(/[^a-z0-9]+/gi, '_') : '');
+  const framesDir = path.join(ROOT, '.frames', name + tag);
   fs.mkdirSync(framesDir, { recursive: true });
-  if (!opts.resume) for (const i of all) fs.rmSync(path.join(framesDir, String(i).padStart(5, '0') + '.jpg'), { force: true });
+  const ext = opts.alpha ? 'png' : 'jpg';
+  if (!opts.resume) for (const i of all) fs.rmSync(path.join(framesDir, String(i).padStart(5, '0') + '.' + ext), { force: true });
   const n = Math.max(1, Math.min(opts.workers, all.length));
   const chunk = Math.ceil(all.length / n);
   console.log(`render ${name}: ${all.length} quadros (${from}s–${to}s) em ${n} workers`);
@@ -119,10 +124,12 @@ async function main() {
   const out = path.resolve(opts.out || path.join(ROOT, 'out', name + '.mp4'));
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const ff = ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(opts.fps), '-start_number', String(f0),
-    '-i', path.join(framesDir, '%05d.jpg')];
+    '-i', path.join(framesDir, '%05d.' + ext)];
   if (opts.audio) ff.push('-ss', String(from), '-t', String(to - from), '-i', path.resolve(opts.audio));
-  ff.push('-frames:v', String(all.length), '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p',
-    '-movflags', '+faststart');
+  ff.push('-frames:v', String(all.length));
+  if (opts.alpha && out.endsWith('.webm')) ff.push('-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-b:v', '0', '-crf', '24', '-row-mt', '1');
+  else if (opts.alpha) ff.push('-c:v', 'png', '-pix_fmt', 'rgba'); // .mov com canal alfa (editores de vídeo)
+  else ff.push('-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart');
   if (opts.audio) ff.push('-c:a', 'aac', '-b:a', '192k', '-shortest');
   ff.push(out);
   const r = spawnSync('ffmpeg', ff, { stdio: 'inherit' });

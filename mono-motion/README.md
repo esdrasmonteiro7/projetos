@@ -10,9 +10,10 @@ transições por zoom/íris. As regras do estilo estão em **[GUIA_DE_ESTILO.md]
 engine/      time.js (tempo/easing), stage.js (palco), components.js (texto, vidro, cursor, onda...),
              objects3d.js (lente, iPhone, Mac, moeda, tecla Skill, caixa de som), styles.css (tokens)
 render/      render.mjs (MP4), still.mjs (fotos de tempos específicos), compare.sh (lado a lado)
-projects/    replica/ (refação do vídeo de referência), _modelo/ (ponto de partida), _smoke/ (teste)
+projects/    replica/ (refação do vídeo de referência), _modelo/ (ponto de partida), _smoke/ (teste),
+             vieira_logo/ (animação da logo), vieira_rodape/ (rodapé de stories "lavagem concluída")
 tools/       transcribe.py (narração → palavras com tempo)
-assets/      fontes (Inter Display, JetBrains Mono, Kaushan Script; todas OFL)
+assets/      fontes (Inter Display, JetBrains Mono, Kaushan Script; todas OFL) e marcas/ (logos vetorizadas)
 ref/         mídia de referência e narrações (fora do git)
 ```
 
@@ -30,6 +31,13 @@ node render/still.mjs projects/replica 1.4 33.8 --out out/stills
 
 # vídeo final (1080x1920, 30 fps) com a narração
 node render/render.mjs projects/replica --out out/replica.mp4 --audio ref/narracao_original.m4a --workers 4
+
+# sobreposição com transparência (.mov) e com fundo verde para chroma key (.mp4)
+node render/render.mjs projects/vieira_rodape --alpha --query bg=transparent --out out/rodape.mov
+node render/render.mjs projects/vieira_rodape --query bg=green --out out/rodape_verde.mp4
+
+# efeitos sonoros sintetizados (whoosh, pop, brilho, ding)
+tools/sfx.sh out/sfx
 
 # comparar com a referência
 render/compare.sh ref/original.mp4 out/replica.mp4 out/comparacao.mp4

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>VIEIRA — animação da logo</title>
+<link rel="stylesheet" href="../../engine/styles.css">
+</head><body><div id="stage"></div>
+<script type="module">
+import { Stage, loadFonts, div } from '../../engine/stage.js';
+import { prog, kf, ease, mix } from '../../engine/time.js';
+import { Glint, place } from '../../engine/components.js';
+import { VieiraLogo } from '../../assets/marcas/vieira/logo.js';
+
+const E = ease;
+await loadFonts();
+const st = new Stage({ duration: 5.5, audio: '../../out/vieira_sfx.m4a' });
+
+st.scene(0, 5.5, (el) => {
+  // linha de luz do "chão" (showroom) e feixe de farol que atravessa a tela
+  const floor = div(el, '', { position: 'absolute', left: '60px', width: '600px', top: '782px', height: '2px', background: 'linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)' });
+  const beam = div(el, '', { position: 'absolute', left: '0', top: '0', width: '520px', height: '220px', background: 'radial-gradient(ellipse at center, rgba(255,255,255,.22), rgba(255,255,255,0) 70%)', mixBlendMode: 'screen' });
+  const flare = Glint(el, { size: 110 });
+  // reflexo no chão (cópia invertida e esmaecida)
+  const refl = VieiraLogo(el, { width: 640, shadow: false });
+  refl.el.style.webkitMaskImage = refl.el.style.maskImage = 'linear-gradient(0deg, rgba(0,0,0,.55), rgba(0,0,0,0) 55%)';
+  const logo = VieiraLogo(el, { width: 640 });
+  const star = Glint(el, { size: 90 });
+
+  const apply = (L, t) => {
+    L.outline(prog(t, 0.25, 1.0, E.inOutCubic));
+    L.plate(prog(t, 0.85, 1.3, E.inOutCubic));
+    for (let i = 0; i < L.letters; i++) L.letter(i, prog(t, 1.12 + i * 0.07, 1.57 + i * 0.07, E.outCubic), { dx: -70 });
+    const op = prog(t, 1.55, 1.9, E.outBack);
+    L.orange(op, (1 - prog(t, 1.55, 1.8)) * 26);
+    L.subtitle(prog(t, 1.75, 2.4, E.inOutCubic), (1 - prog(t, 1.75, 2.3)) * 6);
+    L.shine(t < 3.3 ? prog(t, 2.35, 3.15, E.inOutCubic) : prog(t, 4.45, 5.2, E.inOutCubic), t < 3.3 ? 1 : 0.6);
+  };
+
+  return (t) => {
+    const drift = prog(t, 0.25, 2.3, E.outCubic);
+    const push = prog(t, 2.3, 5.5, E.inOutCubic);
+    const pose = { x: 360, y: 600 + Math.sin(t * 1.4) * 3, ry: mix(-18, 0, drift), rx: mix(10, 0, drift), s: mix(0.88, 1, drift) * mix(1, 1.04, push), o: prog(t, 0.2, 0.35) };
+    logo.set(pose); apply(logo, t);
+    // reflexo: mesmo estado, espelhado abaixo
+    refl.set({ ...pose, y: 600 + 245 - Math.sin(t * 1.4) * 3, rx: -pose.rx, o: 0.22 * pose.o });
+    refl.el.style.transform += ' scaleY(-1)';
+    apply(refl, t);
+    floor.style.opacity = String(prog(t, 0.9, 1.4) * 0.9);
+    // feixe de farol varrendo da esquerda para a direita
+    const bp = prog(t, 0.0, 0.85, E.inOutCubic);
+    place(beam, { x: mix(-200, 920, bp), y: 600, o: Math.sin(Math.PI * bp) });
+    flare.set({ x: mix(-100, 820, bp), y: 600, o: Math.sin(Math.PI * bp), s: 1.4 });
+    // estrela de brilho no canto do adesivo, no fim do brilho
+    star.set({ x: 655, y: 497, o: Math.sin(Math.PI * prog(t, 2.95, 3.45)), s: 1.2, r: t * 40 });
+  };
+});
+st.start();
+</script></body></html>

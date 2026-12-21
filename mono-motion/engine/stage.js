@@ -16,7 +16,18 @@ export class Stage {
     this.lightTrack = () => 0; // 0 = escuro, 1 = claro
     this.audioSrc = audio;
     this.ready = [];
+    // Modos de fundo para sobreposições: ?bg=transparent (canal alfa) ou ?bg=green (chroma key).
+    this.mode = new URLSearchParams(location.search).get('bg') || 'normal';
+    if (this.mode !== 'normal') {
+      this.bgDark.style.display = this.bgLight.style.display = 'none';
+      this.grain = () => {};
+      this.root.querySelector('canvas.grain').style.display = 'none';
+      document.documentElement.style.background = document.body.style.background = 'transparent';
+      this.root.style.background = this.mode === 'green' ? '#00ff00' : 'transparent';
+    }
   }
+  get overlay() { return this.mode !== 'normal'; }
+  get chroma() { return this.mode === 'green'; }
 
   // Uma cena: { start, end, build(el) -> update(t) }. O elemento só existe na tela entre start e end.
   scene(start, end, build, { z = 0, className = '' } = {}) {

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>VIEIRA — rodapé "Mais uma lavagem concluída"</title>
+<link rel="stylesheet" href="../../engine/styles.css">
+</head><body><div id="stage"></div>
+<script type="module">
+// Rodapé para stories (sobreposição 1080x1920). Renderize com ?bg=transparent (canal alfa) ou ?bg=green (chroma key).
+// Área segura do Instagram: o painel fica entre y=900 e y=1125 (coordenadas 720x1280), acima da barra de resposta.
+import { Stage, loadFonts, div } from '../../engine/stage.js';
+import { prog, kf, ease, mix, clamp01, seeded } from '../../engine/time.js';
+import { T, Glint, place, blurIn, pushOut, comb } from '../../engine/components.js';
+import { VieiraLogo } from '../../assets/marcas/vieira/logo.js';
+
+const E = ease;
+await loadFonts();
+const st = new Stage({ duration: 10 });
+const soft = !st.chroma; // sombras e brilhos suaves só quando não for chroma key
+
+// texto alinhado à esquerda a partir de x (o T centraliza; aqui medimos e deslocamos)
+function leftText(parent, str, x, y, o) {
+  const n = T(parent, str, { x: 0, y, ...o });
+  const w = n.el.getBoundingClientRect().width || 300;
+  n.el.style.left = x + w / 2 + 'px';
+  return n;
+}
+const sparkleSVG = '<svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="#fff"/></svg>';
+
+st.scene(0, 10, (el) => {
+  if (!st.overlay) {
+    const hint = T(el, 'sua foto ou vídeo do carro aqui', { y: 520, size: 30, weight: 500, color: '#4a4a4a' });
+  }
+  const panel = div(el, '', {
+    position: 'absolute', width: '648px', height: '186px', borderRadius: '36px',
+    background: 'linear-gradient(180deg,#1d1d1d 0%,#121212 55%,#0b0b0b 100%)',
+    boxShadow: soft ? '0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.10)' : 'none',
+    border: '2px solid #2c2c2c', boxSizing: 'border-box',
+  });
+  // anel de progresso -> check
+  const badge = div(el, '', { position: 'absolute', width: '104px', height: '104px' });
+  badge.innerHTML = `<svg viewBox="0 0 104 104" width="104" height="104">
+    <circle cx="52" cy="52" r="46" fill="none" stroke="#2f2f2f" stroke-width="6"/>
+    <circle class="ring" cx="52" cy="52" r="46" fill="none" stroke="#f4f4f4" stroke-width="6" stroke-linecap="round" transform="rotate(-90 52 52)" stroke-dasharray="289 289" stroke-dashoffset="289"/>
+    <circle class="fill" cx="52" cy="52" r="49" fill="#f4f4f4" transform="translate(52 52) scale(0) translate(-52 -52)"/>
+    <path class="chk" d="M31 53 L46 67 L74 38" fill="none" stroke="#0d0d0d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="70 70" stroke-dashoffset="70"/></svg>`;
+  const ring = badge.querySelector('.ring'), fillC = badge.querySelector('.fill'), chk = badge.querySelector('.chk');
+  const pct = T(el, '0%', { x: 116, y: 1032, size: 24, weight: 500, font: 'mono' });
+  const pulse = div(el, '', { position: 'absolute', width: '104px', height: '104px', borderRadius: '50%', boxShadow: '0 0 0 3px rgba(255,255,255,.9)' });
+  const sparks = [[-62, -50, 26], [58, -58, 20], [70, 30, 16], [-56, 52, 14], [10, -76, 12]].map(([dx, dy, s]) => {
+    const e = div(el, '', { position: 'absolute', width: s + 'px', height: s + 'px' }); e.innerHTML = sparkleSVG; return { e, dx, dy };
+  });
+  const fin = leftText(el, 'FINALIZANDO', 196, 1004, { size: 25, weight: 700, color: '#9d9d9d', track: 0.18 });
+  const mais = leftText(el, 'MAIS UMA LAVAGEM', 196, 1004, { size: 25, weight: 700, color: '#a8a8a8', track: 0.16 });
+  const conc = leftText(el, 'Concluída', 192, 1064, { size: 80, weight: 900, color: '#f6f6f6' });
+  const tw = [div(el, '', { position: 'absolute', width: '22px', height: '22px' }), div(el, '', { position: 'absolute', width: '14px', height: '14px' })];
+  tw.forEach((e) => (e.innerHTML = sparkleSVG));
+  const glint = Glint(el, { size: 70, strength: soft ? 1 : 0 });
+  const logo = VieiraLogo(el, { width: 250, shadow: soft });
+  logo.full();
+
+  return (t) => {
+    // painel sobe do desfoque
+    const pin = blurIn(t, 0.0, 0.5, { dy: 90, blur: 16, s: 0.96 });
+    place(panel, comb(pin, { x: 360, y: 1030 }));
+    // selo da logo cai sobre a borda do painel
+    const lin = prog(t, 0.28, 0.7, E.outBack);
+    logo.set({ x: 548, y: 934 + (1 - prog(t, 0.28, 0.6, E.outCubic)) * -30, s: mix(1.3, 1, lin), r: mix(-8, -3, lin), o: prog(t, 0.28, 0.4), b: (1 - prog(t, 0.28, 0.55)) * 10 });
+    logo.shine(prog(t, 2.25, 2.95, E.inOutCubic), t < 3 ? 1 : 0);
+    // progresso 0 -> 100%
+    const p = prog(t, 0.42, 1.35, E.inOutCubic);
+    ring.setAttribute('stroke-dashoffset', String(289 * (1 - p)));
+    const fp = prog(t, 1.35, 1.58, E.outBack);
+    fillC.setAttribute('transform', `translate(52 52) scale(${fp}) translate(-52 -52)`);
+    chk.setAttribute('stroke-dashoffset', String(70 * (1 - prog(t, 1.48, 1.72, E.outCubic))));
+    const bpop = 1 + 0.12 * Math.sin(Math.PI * prog(t, 1.35, 1.7));
+    place(badge, comb(pin, { x: 116, y: 1030, s: bpop * mix(0.6, 1, prog(t, 0.3, 0.55, E.outBack)), o: prog(t, 0.3, 0.45) }));
+    pct.el.textContent = Math.round(p * 100) + '%';
+    pct.set(comb(pin, { o: prog(t, 0.42, 0.55) * (1 - prog(t, 1.33, 1.42)), s: 1 }));
+    // pulso do anel: na conclusão e a cada 3 s
+    const pulseT = t < 4 ? prog(t, 1.4, 2.1) : prog(((t - 4) % 3) + 4, 4.0, 4.7);
+    place(pulse, { x: 116, y: 1030, s: 1 + pulseT * 0.75, o: (1 - pulseT) * (pulseT > 0 ? 0.8 : 0) * (soft ? 1 : 0) });
+    // faíscas de "limpo/brilhando"
+    sparks.forEach(({ e, dx, dy }, i) => {
+      const k = prog(t, 1.42 + i * 0.04, 2.05 + i * 0.05);
+      const s = Math.sin(Math.PI * k);
+      place(e, { x: 116 + dx * (0.6 + 0.6 * k), y: 1030 + dy * (0.6 + 0.6 * k), s: s * 1.1, r: k * 90, o: s });
+    });
+    // textos
+    fin.reveal(t, 0.45, { stagger: 0.025 });
+    fin.set(comb(pin, pushOut(t, 1.32, 0.2, { dy: -24, blur: 10 })));
+    mais.reveal(t, 1.45, { stagger: 0.022 });
+    mais.set(pin);
+    conc.reveal(t, 1.6, { stagger: 0.04 });
+    conc.set(pin);
+    // brilho correndo pela borda superior do painel (e repete a cada 4 s)
+    const gp = t < 3.2 ? prog(t, 2.2, 3.0, E.inOutCubic) : prog(((t - 3.2) % 4) + 3.2, 5.2, 6.0, E.inOutCubic);
+    glint.set({ x: mix(70, 650, gp), y: 938, o: Math.sin(Math.PI * gp) });
+    // dois brilhinhos piscando perto do "Concluída"
+    const tws = [[540, 1046, 0.0], [512, 1012, 1.3]];
+    tw.forEach((e, i) => {
+      const [x, y, off] = tws[i];
+      const k = ((t - 2.1 + off) % 2.6) / 2.6;
+      const s = t < 2.1 ? 0 : Math.max(0, Math.sin(Math.PI * Math.min(1, k * 3)));
+      place(e, { x, y, s, r: k * 120, o: s });
+    });
+  };
+});
+st.start();
+</script></body></html>

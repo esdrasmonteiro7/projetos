@@ -35,6 +35,10 @@ Nenhum matiz, nunca. Só cinzas.
 A alternância escuro ↔ claro marca **mudança de assunto**. No original: escuro (gancho) → claro ("E as suas?") →
 escuro (prompt) → claro (legenda) → escuro ("a diferença tá no verbo") → claro (caminho do dinheiro) → escuro (sons) …
 
+### Exceção: marcas de clientes
+A logo de um cliente mantém as cores originais (ex.: o laranja `#F74B04` da VIEIRA). A cor da marca aparece
+**só dentro da logo**; todo o resto (painéis, textos, check, brilhos) continua monocromático.
+
 ## 3. Tipografia
 
 - **Família**: grotesca de display, tipo SF Pro Display. No motor usamos **Inter Display** (incluída em `assets/fonts`).
@@ -129,7 +133,15 @@ rebaixar o resto para cinza e pequeno ("letra pequena").
 - Ilustrar a palavra solta (falou dinheiro → moeda girando) em vez do caminho.
 - Qualquer cor.
 
-## 11. Mapa de beats da réplica (referência de ritmo)
+## 11. Sobreposições (rodapés, selos para stories)
+
+- Renderize com fundo transparente (`--alpha --query bg=transparent` → `.mov` com canal alfa, para editores de vídeo)
+  **e** com fundo verde (`--query bg=green` → `.mp4` para o "chroma key" do CapCut/InShot no celular).
+- No modo verde não use sombras nem brilhos translúcidos (deixam halo verde); só elementos opacos.
+- Área segura do Instagram Stories (em 720x1280): evite y < 110 (perfil) e y > 1160 (barra de resposta).
+- Mostre o processo terminando, não só a palavra: ex. anel 0→100% que vira o check de "Concluída".
+
+## 12. Mapa de beats da réplica (referência de ritmo)
 
 | Tempo (s) | Narração | Visual | Saída |
 |---|---|---|---|
