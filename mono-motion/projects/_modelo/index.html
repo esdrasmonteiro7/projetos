@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Modelo — Mono Motion</title>
+<link rel="stylesheet" href="../../engine/styles.css">
+<script type="importmap">{ "imports": { "three": "../../node_modules/three/build/three.module.js", "three/addons/": "../../node_modules/three/examples/jsm/" } }</script>
+</head><body><div id="stage"></div>
+<script type="module">
+import { Stage, loadFonts } from '../../engine/stage.js';
+import { kf } from '../../engine/time.js';
+import cenas from './scenes/main.js';
+
+await loadFonts();
+// Troque duration e audio pelo do seu vídeo (o áudio fica fora do git, em mono-motion/ref/).
+const st = new Stage({ duration: 9, audio: null });
+// 0 = fundo escuro, 1 = fundo claro (cortes secos dentro de zooms; graduais passam pelo cinza)
+st.lightTrack = (t) => kf(t, [[0, 0], [3.4, 0], [3.41, 1], [6.2, 1], [6.21, 0]]);
+cenas(st);
+st.start();
+</script></body></html>
