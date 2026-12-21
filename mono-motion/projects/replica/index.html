@@ -9,6 +9,7 @@ import { kf } from '../../engine/time.js';
 import A from './scenes/a.js';
 import B from './scenes/b.js';
 import C from './scenes/c.js';
+import D from './scenes/d.js';
 
 // Áudio de referência fica fora do git (mono-motion/ref/); só para a prévia no navegador.
 await loadFonts();
@@ -26,6 +27,7 @@ st.lightTrack = (t) => kf(t, LIGHT);
 A(st);
 B(st);
 C(st);
+D(st);
 const sections = new URLSearchParams(location.search).get('only');
 st.start();
 </script></body></html>

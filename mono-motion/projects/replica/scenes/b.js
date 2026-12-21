@@ -261,10 +261,12 @@ export default function sectionB(st) {
   });
 }
 
+let BUID = 0;
 function ballSVG(size, x = 0, y = 0, solo = false) {
+  const u = ++BUID;
   const pos = solo ? '' : `position:absolute;left:${x}px;top:${y}px;`;
   return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" style="${pos}">
-    <defs><radialGradient id="bb${size}${x}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f2f2f2"/><stop offset=".55" stop-color="#9a9a9a"/><stop offset="1" stop-color="#3a3a3a"/></radialGradient></defs>
-    <circle cx="50" cy="50" r="46" fill="url(#bb${size}${x})"/>
+    <defs><radialGradient id="bb${u}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f2f2f2"/><stop offset=".55" stop-color="#9a9a9a"/><stop offset="1" stop-color="#3a3a3a"/></radialGradient></defs>
+    <circle cx="50" cy="50" r="46" fill="url(#bb${u})"/>
     <path d="M4 50h92M50 4v92M18 18c18 14 18 50 0 64M82 18c-18 14-18 50 0 64" stroke="#2a2a2a" stroke-width="3" fill="none"/></svg>`;
 }
