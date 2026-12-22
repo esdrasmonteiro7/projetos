@@ -1,0 +1,20 @@
+@font-face{font-family:Mont;font-weight:400;src:url(../fonts/montserrat-400.ttf)}
+@font-face{font-family:Mont;font-weight:500;src:url(../fonts/montserrat-500.ttf)}
+@font-face{font-family:Mont;font-weight:600;src:url(../fonts/montserrat-600.ttf)}
+@font-face{font-family:Mont;font-weight:700;src:url(../fonts/montserrat-700.ttf)}
+@font-face{font-family:Mont;font-weight:800;src:url(../fonts/montserrat-800.ttf)}
+@font-face{font-family:Corm;font-weight:600;src:url(../fonts/cormorant-garamond-600.ttf)}
+@font-face{font-family:Corm;font-weight:700;src:url(../fonts/cormorant-garamond-700.ttf)}
+@font-face{font-family:Vibes;src:url(../fonts/great-vibes-400.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:transparent;overflow:hidden;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}.c{left:0;right:0;text-align:center}
+.gold{background:linear-gradient(180deg,#fff7df 0%,#ffdf9c 38%,#e2a54a 64%,#ffdc98 100%);-webkit-background-clip:text;color:transparent}
+.sub{font-family:Corm;font-weight:700;letter-spacing:.34em;text-indent:.34em;white-space:nowrap}
+.info{font-family:Mont;color:#fff;letter-spacing:.02em;white-space:nowrap}
+.info b{font-weight:700}.info span{font-weight:400}.info i{font-style:normal;opacity:.75;margin:0 .45em;font-weight:300}
+.vibes{font-family:Vibes;color:#fff;white-space:nowrap}
+.live{display:inline-flex;align-items:center;gap:.5em;background:linear-gradient(180deg,#f0262f,#c20f1b);color:#fff;font:800 26px Mont;letter-spacing:.1em;padding:.5em .85em .5em .75em;border-radius:.42em;box-shadow:0 .25em .8em rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.live:before{content:'';width:.56em;height:.56em;border-radius:50%;background:#fff;box-shadow:0 0 .6em rgba(255,255,255,.9)}
+
+.big,.lnum{font-feature-settings:'lnum' 1}

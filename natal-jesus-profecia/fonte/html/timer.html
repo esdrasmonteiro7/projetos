@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=kit.css><style>body{width:1100px;height:360px;position:relative}
+#bg{position:absolute;inset:0;background:radial-gradient(50% 50% at 50% 50%,rgba(4,8,20,.86),rgba(4,8,20,.66) 45%,rgba(4,8,20,0) 100%)}
+#l{position:absolute;left:0;right:0;top:62px;display:flex;justify-content:center;align-items:center;gap:26px;font:600 29px Mont;color:#fff;letter-spacing:.42em}
+#l i{height:2px;width:150px;background:linear-gradient(90deg,transparent,#f0c673)}#l i:last-child{transform:scaleX(-1)}
+#t{position:absolute;left:0;right:0;top:98px;display:flex;justify-content:center;font:700 196px/1 Corm;font-feature-settings:'lnum' 1;filter:drop-shadow(0 5px 10px rgba(0,0,0,.7))}
+#t span{display:inline-block;width:112px;text-align:center}#t .s{width:62px}</style><div id=bg></div><div id=l></div><div id=t></div>
+<script>function set(n){const w=n<=0;l.innerHTML='<i></i><span style="margin-right:-.42em">'+(w?'SEJAM MUITO':'COMEÇAMOS EM')+'</span><i></i>';
+if(w){t.style.fontSize='136px';t.style.top='122px';t.innerHTML='<div class=gold>BEM-VINDOS!</div>'}else{const s=String(n/60|0).padStart(2,'0')+':'+String(n%60).padStart(2,'0');t.innerHTML=[...s].map(c=>`<span class="gold ${c==':'?'s':''}">${c}</span>`).join('')}}set(300)</script>

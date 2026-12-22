@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=kit.css><style>body{position:relative}.v{font:600 82px/1.1 Corm;color:#fff}.v b{font-weight:700}</style><body></body><script>
+const v=new URLSearchParams(location.search).get('v');const wide=v.includes('wide')||v=='titsub';document.body.style.cssText=wide?'width:1920px;height:1080px':'width:1080px;height:1920px';
+const data=(top,fs)=>`<div class="abs c info" style="top:${top}px;font-size:${fs}px"><b>SEXTA</b><i>|</i><span>25 DE DEZEMBRO</span><i>|</i><b>ÀS 19H</b></div>`;
+const X={
+ a1:`<div class="abs c v" style="top:1050px">O povo que andava<br>em trevas</div>`,
+ a2:`<div class="abs c v" style="top:1246px"><b class=gold style="font-size:96px">viu uma grande luz</b></div>`,
+ b:`<div class="abs c v" style="top:470px;font-size:98px">Porque um menino<br><b class=gold>nos nasceu,</b></div>`,
+ c:`<div class="abs c v" style="top:400px;font-size:98px">um filho<br><b class=gold>se nos deu</b></div>`,
+ ref:`<div class="abs c info gold" style="top:640px;font-size:30px;letter-spacing:.42em;text-indent:.42em;font-weight:600">ISAÍAS 9:6</div>`,
+ data:data(684,38),
+ end:`<div class="abs c vibes" style="top:1546px;font-size:62px">A alegria do Senhor é a nossa força!</div><div class="abs c info" style="top:1636px;font-size:29px"><b>AV. BARÃO DO RIO BRANCO - 615</b><i>|</i><span>CENTRO</span></div>`,
+ logos:`<div class="abs c" style="top:222px"><img src="../layers/logo_filadelfia.png" style="width:420px"></div><img class=abs src="../layers/logo_confradtam.png" style="left:52px;top:206px;height:96px"><img class=abs src="../layers/logo_ieadtem.png" style="right:52px;top:202px;height:104px;border-radius:2px">`,
+ wide_data:data(496,30),vert_data:data(1090,34),
+ titsub:`<div class="abs sub gold" style="left:0;right:0;text-align:center;top:742px;font-size:57px">A PROFECIA DA SALVAÇÃO</div>`};
+document.body.innerHTML='<div style="filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))">'+X[v]+'</div>';if(v=='titsub')document.body.firstChild.style.filter='none';
+</script>

@@ -1,0 +1,42 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=kit.css>
+<style>body{width:1080px;height:1920px;position:relative}
+#v{position:absolute;inset:0}</style>
+<div id=v style="top:-34px"></div>
+<script>
+const q=new URLSearchParams(location.search), T=q.get('t')||'aovivo', solid=q.get('solid')=='1', only=q.get('only'), logos=q.get('logos')!='0';
+const edge='M0,1556 C 250,1506 380,1474 540,1474 S 830,1506 1080,1556';
+const info={
+ aovivo:`<div class="abs c" style="top:1768px"><span class="vibes" style="font-size:47px">A alegria do Senhor é a nossa força!</span></div>
+  <div class="abs c info" style="top:1838px;font-size:23.5px"><b>AV. BARÃO DO RIO BRANCO - 615</b><i>|</i><span>CENTRO</span></div>`,
+ convite:`<div class="abs c info" style="top:1779px;font-size:27.5px"><b>SEXTA</b><i>|</i><span>25 DE DEZEMBRO</span><i>|</i><b>ÀS 19H</b></div>
+  <div class="abs c info" style="top:1832px;font-size:23.5px"><b>AV. BARÃO DO RIO BRANCO - 615</b><i>|</i><span>CENTRO</span></div>`,
+ euvou:`<div class="abs c info" style="top:1779px;font-size:27.5px"><b>SEXTA</b><i>|</i><span>25 DE DEZEMBRO</span><i>|</i><b>ÀS 19H</b></div>
+  <div class="abs c info" style="top:1832px;font-size:23.5px"><b>AV. BARÃO DO RIO BRANCO - 615</b><i>|</i><span>CENTRO</span></div>`,
+ versiculo:`<div class="abs c" style="top:1757px;font:600 33px/1.06 Corm;color:#fff">“Porque um menino nos nasceu,<br>um filho se nos deu”</div>
+  <div class="abs c info" style="top:1838px;font-size:21px;letter-spacing:.3em"><b class=gold>ISAÍAS 9:6</b></div>`}[T];
+v.innerHTML=`
+${solid?'':`<div data-l=panel class=abs style="left:0;right:0;top:1230px;height:420px;background:radial-gradient(60% 100% at 50% 100%,rgba(5,12,28,.72),rgba(5,12,28,.32) 45%,transparent 75%)"></div>`}
+<svg data-l=panel class=abs width=1080 height=2060 style="left:0;top:0">
+<defs><clipPath id=p><path d="${edge} V2060 H0Z"/></clipPath>
+<linearGradient id=g x1=0 x2=1><stop offset=0 stop-color="#8a5a1c"/><stop offset=.18 stop-color="#e9bd68"/><stop offset=.5 stop-color="#fff3cf"/><stop offset=.82 stop-color="#e9bd68"/><stop offset=1 stop-color="#8a5a1c"/></linearGradient>
+<linearGradient id=n x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#0a1c3e" stop-opacity=.5 /><stop offset=.55 stop-color="#061230" stop-opacity=.72 /><stop offset=1 stop-color="#030816" stop-opacity=.96 /></linearGradient>
+<radialGradient id=h cx=.5 cy=0 r=.62><stop offset=0 stop-color="#ffc760" stop-opacity=.55 /><stop offset=.45 stop-color="#c98a35" stop-opacity=.2 /><stop offset=1 stop-color="#c98a35" stop-opacity=0 /></radialGradient></defs>
+<g clip-path="url(#p)"><rect y=1460 width=1080 height=600 fill="#061230"/><image href="../layers/ceu.png" x=-100 y=1430 width=1280 height=760 preserveAspectRatio="xMidYMid slice" opacity=.95 /><rect y=1460 width=1080 height=600 fill="url(#n)"/><rect x=0 y=1470 width=1080 height=440 fill="url(#h)"/></g>
+<path d="${edge}" fill=none stroke="url(#g)" stroke-width=5 />
+<path d="${edge}" fill=none stroke="url(#g)" stroke-width=1.4 opacity=.55 transform="translate(0,13)"/></svg>
+<img data-l=nest class=abs src="../layers/ninho.png" style="width:730px;left:175px;top:1306px;filter:saturate(1.05) brightness(1.08)${solid?'':' drop-shadow(0 6px 22px rgba(0,0,0,.45))'}">
+<div data-l=nest class=abs style="left:0;right:0;top:1476px;height:260px;background:radial-gradient(44% 50% at 50% 50%,rgba(4,10,24,.82),rgba(4,10,24,.6) 45%,rgba(4,10,24,0) 100%)"></div>
+<img data-l=title class=abs src="../layers/jesus_2x.png" style="width:726px;left:177px;top:1474px;filter:drop-shadow(0 5px 10px rgba(0,0,0,.75)) brightness(1.1) saturate(1.08)">
+<div data-l=text class="abs c sub gold" style="top:1709px;font-size:33px">A PROFECIA DA SALVAÇÃO</div>
+<div data-l=text>${info}</div>
+<img data-l=text class=abs src="../layers/logo_filadelfia.png" style="${logos?'width:206px;left:40px;top:1795px':'width:250px;left:415px;top:1880px'}">
+<div data-l=text class=abs style="right:40px;top:1778px;display:${logos?'flex':'none'};gap:16px;align-items:center"><img src="../layers/logo_confradtam.png" style="height:78px"><img src="../layers/logo_ieadtem.png" style="height:88px;border-radius:2px"></div>
+${T=='aovivo'?`<div data-l=live class=abs style="left:40px;top:1438px"><span class=live style="font-size:27px">AO VIVO</span></div>`:''}`;
+if(only) v.querySelectorAll('[data-l]').forEach(e=>{if(e.dataset.l!=only)e.style.visibility='hidden'});
+if(solid) document.querySelectorAll('.live').forEach(e=>e.style.boxShadow='none');
+if(!logos){ // versao chroma: faixa sobe um pouco para caber o logo embaixo
+ v.style.top='-62px'}
+if(T=='euvou'){v.insertAdjacentHTML('afterbegin',`<div class=abs style="left:0;top:34px;width:1080px;height:1920px;background:linear-gradient(180deg,rgba(4,10,26,.82),rgba(4,10,26,0) 24%)"></div>
+<div class=abs style="left:26px;right:26px;top:60px;height:1868px;border:3px solid #e9bd68;border-radius:34px;opacity:.95"></div><div class=abs style="left:36px;right:36px;top:70px;height:1848px;border:1px solid #ffe7b0;border-radius:27px;opacity:.55"></div>
+<div class="abs c vibes gold" style="top:196px;font-size:190px;line-height:1.25;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))">Eu vou!</div>`)}
+</script>

@@ -1,0 +1,505 @@
+[
+{
+"url": "@RAIZ@/html/cenas.html?v=a1",
+"out": "@RAIZ@/layers/cv_a1.png",
+"w": 1080,
+"h": 1920,
+"wait": 60
+},
+{
+"url": "@RAIZ@/html/cenas.html?v=a2",
+"out": "@RAIZ@/layers/cv_a2.png",
+"w": 1080,
+"h": 1920,
+"wait": 60
+},
+{
+"url": "@RAIZ@/html/cenas.html?v=b",
+"out": "@RAIZ@/layers/cv_b.png",
+"w": 1080,
+"h": 1920,
+"wait": 60
+},
+{
+"url": "@RAIZ@/html/cenas.html?v=c",
+"out": "@RAIZ@/layers/cv_c.png",
+"w": 1080,
+"h": 1920,
+"wait": 60
+},
+{
+"url": "@RAIZ@/html/cenas.html?v=ref",
+"out": "@RAIZ@/layers/cv_ref.png",
+"w": 1080,
+"h": 1920,
+"wait": 60
+},
+{
+"url": "@RAIZ@/html/cenas.html?v=data",
+"out": "@RAIZ@/layers/cv_data.png",
+"w": 1080,
+"h": 1920,
+"wait": 60
+},
+{
+"url": "@RAIZ@/html/cenas.html?v=end",
+"out": "@RAIZ@/layers/cv_end.png",
+"w": 1080,
+"h": 1920,
+"wait": 60
+},
+{
+"url": "@RAIZ@/html/cenas.html?v=logos",
+"out": "@RAIZ@/layers/cv_logos.png",
+"w": 1080,
+"h": 1920,
+"wait": 60
+},
+{
+"url": "@RAIZ@/html/cenas.html?v=wide_data",
+"out": "@RAIZ@/layers/vin_wide_data.png",
+"w": 1920,
+"h": 1080
+},
+{
+"url": "@RAIZ@/html/cenas.html?v=vert_data",
+"out": "@RAIZ@/layers/vin_vert_data.png",
+"w": 1080,
+"h": 1920
+},
+{
+"url": "@RAIZ@/html/cenas.html?v=titsub",
+"out": "@RAIZ@/layers/ov_titsub.png",
+"w": 1920,
+"h": 1080
+},
+{
+"url": "@RAIZ@/html/textos.html?v=wide-sub",
+"out": "@RAIZ@/layers/tx_wide-sub.png",
+"w": 1920,
+"h": 1080
+},
+{
+"url": "@RAIZ@/html/textos.html?v=wide-convite",
+"out": "@RAIZ@/layers/tx_wide-convite.png",
+"w": 1920,
+"h": 1080
+},
+{
+"url": "@RAIZ@/html/textos.html?v=wide-thumb",
+"out": "@RAIZ@/layers/tx_wide-thumb.png",
+"w": 1920,
+"h": 1080
+},
+{
+"url": "@RAIZ@/html/textos.html?v=vert-sub",
+"out": "@RAIZ@/layers/tx_vert-sub.png",
+"w": 1080,
+"h": 1920
+},
+{
+"url": "@RAIZ@/html/textos.html?v=vert-convite",
+"out": "@RAIZ@/layers/tx_vert-convite.png",
+"w": 1080,
+"h": 1920
+},
+{
+"url": "@RAIZ@/html/textos.html?v=vert-faltam3",
+"out": "@RAIZ@/layers/tx_vert-faltam3.png",
+"w": 1080,
+"h": 1920
+},
+{
+"url": "@RAIZ@/html/textos.html?v=vert-faltam2",
+"out": "@RAIZ@/layers/tx_vert-faltam2.png",
+"w": 1080,
+"h": 1920
+},
+{
+"url": "@RAIZ@/html/textos.html?v=vert-amanha",
+"out": "@RAIZ@/layers/tx_vert-amanha.png",
+"w": 1080,
+"h": 1920
+},
+{
+"url": "@RAIZ@/html/textos.html?v=vert-hoje",
+"out": "@RAIZ@/layers/tx_vert-hoje.png",
+"w": 1080,
+"h": 1920
+},
+{
+"url": "@RAIZ@/html/textos.html?v=vert-aovivo",
+"out": "@RAIZ@/layers/tx_vert-aovivo.png",
+"w": 1080,
+"h": 1920
+},
+{
+"url": "@RAIZ@/html/textos.html?v=feed-convite",
+"out": "@RAIZ@/layers/tx_feed-convite.png",
+"w": 1080,
+"h": 1350
+},
+{
+"url": "@RAIZ@/html/textos.html?v=wide-contagem",
+"out": "@RAIZ@/layers/tx_wide-contagem.png",
+"w": 1920,
+"h": 1080
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=aovivo&only=panel",
+"out": "@RAIZ@/layers/ov/rodape_aovivo_soft_panel.png",
+"w": 1080,
+"h": 1920,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=aovivo&only=nest",
+"out": "@RAIZ@/layers/ov/rodape_aovivo_soft_nest.png",
+"w": 1080,
+"h": 1920,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=aovivo&only=title",
+"out": "@RAIZ@/layers/ov/rodape_aovivo_soft_title.png",
+"w": 1080,
+"h": 1920,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=aovivo&only=text",
+"out": "@RAIZ@/layers/ov/rodape_aovivo_soft_text.png",
+"w": 1080,
+"h": 1920,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=aovivo&only=live",
+"out": "@RAIZ@/layers/ov/rodape_aovivo_soft_live.png",
+"w": 1080,
+"h": 1920,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=aovivo&only=panel&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/rodape_aovivo_solid_panel.png",
+"w": 1080,
+"h": 1920,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=aovivo&only=nest&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/rodape_aovivo_solid_nest.png",
+"w": 1080,
+"h": 1920,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=aovivo&only=title&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/rodape_aovivo_solid_title.png",
+"w": 1080,
+"h": 1920,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=aovivo&only=text&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/rodape_aovivo_solid_text.png",
+"w": 1080,
+"h": 1920,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=aovivo&only=live&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/rodape_aovivo_solid_live.png",
+"w": 1080,
+"h": 1920,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=convite&only=panel",
+"out": "@RAIZ@/layers/ov/rodape_convite_soft_panel.png",
+"w": 1080,
+"h": 1920,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=convite&only=nest",
+"out": "@RAIZ@/layers/ov/rodape_convite_soft_nest.png",
+"w": 1080,
+"h": 1920,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=convite&only=title",
+"out": "@RAIZ@/layers/ov/rodape_convite_soft_title.png",
+"w": 1080,
+"h": 1920,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=convite&only=text",
+"out": "@RAIZ@/layers/ov/rodape_convite_soft_text.png",
+"w": 1080,
+"h": 1920,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=convite&only=panel&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/rodape_convite_solid_panel.png",
+"w": 1080,
+"h": 1920,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=convite&only=nest&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/rodape_convite_solid_nest.png",
+"w": 1080,
+"h": 1920,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=convite&only=title&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/rodape_convite_solid_title.png",
+"w": 1080,
+"h": 1920,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=convite&only=text&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/rodape_convite_solid_text.png",
+"w": 1080,
+"h": 1920,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=panel",
+"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_soft_panel.png",
+"w": 1920,
+"h": 1080,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=nest",
+"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_soft_nest.png",
+"w": 1920,
+"h": 1080,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=title",
+"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_soft_title.png",
+"w": 1920,
+"h": 1080,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=text",
+"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_soft_text.png",
+"w": 1920,
+"h": 1080,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=live",
+"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_soft_live.png",
+"w": 1920,
+"h": 1080,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=panel&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_solid_panel.png",
+"w": 1920,
+"h": 1080,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=nest&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_solid_nest.png",
+"w": 1920,
+"h": 1080,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=title&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_solid_title.png",
+"w": 1920,
+"h": 1080,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=text&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_solid_text.png",
+"w": 1920,
+"h": 1080,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=live&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_solid_live.png",
+"w": 1920,
+"h": 1080,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_convite&only=panel",
+"out": "@RAIZ@/layers/ov/wide_rodape_convite_soft_panel.png",
+"w": 1920,
+"h": 1080,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_convite&only=nest",
+"out": "@RAIZ@/layers/ov/wide_rodape_convite_soft_nest.png",
+"w": 1920,
+"h": 1080,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_convite&only=title",
+"out": "@RAIZ@/layers/ov/wide_rodape_convite_soft_title.png",
+"w": 1920,
+"h": 1080,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_convite&only=text",
+"out": "@RAIZ@/layers/ov/wide_rodape_convite_soft_text.png",
+"w": 1920,
+"h": 1080,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_convite&only=panel&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/wide_rodape_convite_solid_panel.png",
+"w": 1920,
+"h": 1080,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_convite&only=nest&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/wide_rodape_convite_solid_nest.png",
+"w": 1920,
+"h": 1080,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_convite&only=title&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/wide_rodape_convite_solid_title.png",
+"w": 1920,
+"h": 1080,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_convite&only=text&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/wide_rodape_convite_solid_text.png",
+"w": 1920,
+"h": 1080,
+"wait": 80
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=aovivo",
+"out": "@SAIDA@/1-rodapes-png/story_rodape_ao-vivo.png",
+"w": 1080,
+"h": 1920
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=aovivo",
+"out": "@SAIDA@/1-rodapes-png/story_rodape_ao-vivo_recortado_2x.png",
+"w": 1080,
+"h": 1920,
+"s": 2,
+"clip": {
+"x": 0,
+"y": 1236,
+"width": 1080,
+"height": 684
+}
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=convite",
+"out": "@SAIDA@/1-rodapes-png/story_rodape_data-e-local.png",
+"w": 1080,
+"h": 1920
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=convite",
+"out": "@SAIDA@/1-rodapes-png/story_rodape_data-e-local_recortado_2x.png",
+"w": 1080,
+"h": 1920,
+"s": 2,
+"clip": {
+"x": 0,
+"y": 1236,
+"width": 1080,
+"height": 684
+}
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=versiculo",
+"out": "@SAIDA@/1-rodapes-png/story_rodape_versiculo.png",
+"w": 1080,
+"h": 1920
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=versiculo",
+"out": "@SAIDA@/1-rodapes-png/story_rodape_versiculo_recortado_2x.png",
+"w": 1080,
+"h": 1920,
+"s": 2,
+"clip": {
+"x": 0,
+"y": 1236,
+"width": 1080,
+"height": 684
+}
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=euvou",
+"out": "@SAIDA@/1-rodapes-png/story_moldura_eu-vou.png",
+"w": 1080,
+"h": 1920
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_aovivo",
+"out": "@SAIDA@/1-rodapes-png/horizontal_rodape_ao-vivo.png",
+"w": 1920,
+"h": 1080
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_convite",
+"out": "@SAIDA@/1-rodapes-png/horizontal_rodape_data-e-local.png",
+"w": 1920,
+"h": 1080
+},
+{
+"url": "@RAIZ@/html/wide.html?t=louvor",
+"out": "@SAIDA@/1-rodapes-png/horizontal_tarja_louvor.png",
+"w": 1920,
+"h": 1080
+},
+{
+"url": "@RAIZ@/html/wide.html?t=palavra",
+"out": "@SAIDA@/1-rodapes-png/horizontal_tarja_palavra.png",
+"w": 1920,
+"h": 1080
+},
+{
+"url": "@RAIZ@/html/wide.html?t=oracao",
+"out": "@SAIDA@/1-rodapes-png/horizontal_tarja_oracao.png",
+"w": 1920,
+"h": 1080
+},
+{
+"url": "@RAIZ@/html/wide.html?t=versiculo",
+"out": "@SAIDA@/1-rodapes-png/horizontal_tarja_isaias-9-6.png",
+"w": 1920,
+"h": 1080
+},
+{
+"url": "@RAIZ@/html/wide.html?t=vazia",
+"out": "@SAIDA@/1-rodapes-png/horizontal_tarja_em-branco.png",
+"w": 1920,
+"h": 1080
+}
+]

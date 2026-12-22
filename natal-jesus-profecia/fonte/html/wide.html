@@ -1,0 +1,34 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=kit.css><style>body{width:1920px;height:1080px;position:relative}#v{position:absolute;inset:0}</style><div id=v></div><script>
+const q=new URLSearchParams(location.search),T=q.get('t'),solid=q.get('solid')=='1',only=q.get('only'),logos=q.get('logos')!='0';
+const defs=`<linearGradient id=g x1=0 x2=1><stop offset=0 stop-color="#b98232"/><stop offset=.16 stop-color="#fff3cf"/><stop offset=.5 stop-color="#e9bd68"/><stop offset=1 stop-color="#8a5a1c"/></linearGradient>
+<linearGradient id=n x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#0a1c3e" stop-opacity=.45 /><stop offset=1 stop-color="#030816" stop-opacity=.92 /></linearGradient>
+<radialGradient id=h gradientUnits=userSpaceOnUse cx=300 cy=880 r=430><stop offset=0 stop-color="#ffc760" stop-opacity=.5 /><stop offset=.45 stop-color="#c98a35" stop-opacity=.18 /><stop offset=1 stop-color="#c98a35" stop-opacity=0 /></radialGradient>`;
+let h='';
+if(T.startsWith('rodape')){
+ const e='M0,908 C 90,884 190,870 300,870 S 560,900 800,908 C 1200,920 1600,916 1920,904';
+ h=`${solid?'':`<div data-l=panel class=abs style="left:0;right:0;top:700px;height:260px;background:linear-gradient(180deg,transparent,rgba(5,12,28,.5))"></div>`}
+ <svg data-l=panel class=abs width=1920 height=1080 style="left:0;top:0"><defs>${defs}<clipPath id=p><path d="${e} V1080 H0Z"/></clipPath></defs>
+ <g clip-path="url(#p)"><rect y=860 width=1920 height=220 fill="#061230"/><image href="../layers/ceu.png" x=0 y=560 width=1920 height=990 /><rect y=860 width=1920 height=220 fill="url(#n)"/><rect y=860 width=1920 height=220 fill="url(#h)"/></g>
+ <path d="${e}" fill=none stroke="url(#g)" stroke-width=4.5 /><path d="${e}" fill=none stroke="url(#g)" stroke-width=1.2 opacity=.55 transform="translate(0,10)"/></svg>
+ <img data-l=nest class=abs src="../layers/ninho.png" style="width:470px;left:65px;top:762px;filter:saturate(1.05) brightness(1.08)${solid?'':' drop-shadow(0 5px 16px rgba(0,0,0,.5))'}">
+ <div data-l=nest class=abs style="left:10px;width:580px;top:872px;height:160px;background:radial-gradient(48% 50% at 50% 50%,rgba(4,10,24,.82),rgba(4,10,24,.55) 45%,rgba(4,10,24,0) 100%)"></div>
+ <img data-l=title class=abs src="../layers/jesus_2x.png" style="width:470px;left:65px;top:869px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.75)) brightness(1.1) saturate(1.08)">
+ <div data-l=text class="abs sub gold" style="left:0;width:600px;text-align:center;top:1022px;font-size:21.5px">A PROFECIA DA SALVAÇÃO</div>
+ <div data-l=text class=abs style="left:640px;top:942px;width:2px;height:106px;background:linear-gradient(180deg,transparent,#f0c673,transparent)"></div>
+ <div data-l=text class=abs style="left:684px;top:0">${T=='rodape_aovivo'?`<div class="abs vibes" style="top:938px;font-size:50px">A alegria do Senhor é a nossa força!</div>`:`<div class="abs info" style="top:944px;font-size:35px"><b>SEXTA</b><i>|</i><span>25 DE DEZEMBRO</span><i>|</i><b>ÀS 19H</b></div>`}
+ <div class="abs info" style="top:1007px;font-size:24px"><b>AV. BARÃO DO RIO BRANCO - 615</b><i>|</i><span>CENTRO</span></div></div>
+ <div data-l=text class=abs style="right:56px;top:938px;height:114px;display:flex;gap:26px;align-items:center"><img src="../layers/logo_filadelfia.png" style="width:270px">${logos?`<img src="../layers/logo_confradtam.png" style="height:92px"><img src="../layers/logo_ieadtem.png" style="height:104px;border-radius:2px">`:''}</div>
+ ${T=='rodape_aovivo'?`<div data-l=live class=abs style="right:56px;top:836px"><span class=live style="font-size:27px">AO VIVO</span></div>`:''}`;
+}else{
+ const X={louvor:['LOUVOR E ADORAÇÃO','A alegria do Senhor é a nossa força!'],palavra:['MINISTRAÇÃO DA PALAVRA','Jesus, a Profecia da Salvação'],oracao:['MOMENTO DE ORAÇÃO','Jesus, a Profecia da Salvação'],versiculo:['UM MENINO NOS NASCEU','Isaías 9:6'],vazia:['','']}[T];
+ h=`<svg class=abs width=1920 height=1080><defs>${defs}<linearGradient id=f x1=0 x2=1><stop offset=0 stop-color="#0b2048"/><stop offset=.7 stop-color="#061230"/><stop offset=1 stop-color="#040a1c"/></linearGradient><clipPath id=c><path d="M196,846 H1096 L1062,972 H196 Z"/></clipPath></defs>
+ <g style="filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))"><path d="M196,846 H1096 L1062,972 H196 Z" fill="url(#f)"/></g>
+ <g clip-path="url(#c)"><image href="../layers/ceu.png" x=196 y=640 width=960 height=495 opacity=.8 /><rect x=196 y=846 width=900 height=126 fill="url(#f)" opacity=.45 /></g>
+ <path d="M196,846 H1096 L1062,972" fill=none stroke="url(#g)" stroke-width=3 /><path d="M240,972 H1062" stroke="url(#g)" stroke-width=5 />
+ <circle cx=196 cy=909 r=92 fill="#050d22" stroke="url(#g)" stroke-width=4 /><circle cx=196 cy=909 r=82 fill=none stroke="#ffe7b0" stroke-width=1 opacity=.5 /><circle cx=196 cy=909 r=82 fill="url(#hh)"/></svg>
+ <img class=abs src="../layers/coroa.png" style="width:150px;left:121px;top:868px;filter:brightness(1.12) drop-shadow(0 4px 8px rgba(0,0,0,.6))">
+ <div class="abs info" style="left:322px;top:${T=='vazia'?0:866}px;font-weight:700;font-size:41px;letter-spacing:.05em">${X[0]}</div>
+ <div class="abs gold" style="left:322px;top:918px;font:600 33px Corm">${X[1]}</div>`;
+}
+v.innerHTML=h;if(only)v.querySelectorAll('[data-l]').forEach(e=>{if(e.dataset.l!=only)e.style.visibility='hidden'});if(solid)document.querySelectorAll('.live').forEach(e=>e.style.boxShadow='none');
+</script>
