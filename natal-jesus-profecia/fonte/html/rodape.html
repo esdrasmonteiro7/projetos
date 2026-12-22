@@ -10,6 +10,8 @@ const info={
   <div class="abs c info" style="top:1838px;font-size:23.5px"><b>AV. BARÃO DO RIO BRANCO - 615</b><i>|</i><span>CENTRO</span></div>`,
  evento:`<div class="abs c" style="top:1768px"><span class="vibes" style="font-size:47px">A alegria do Senhor é a nossa força!</span></div>
   <div class="abs c info" style="top:1838px;font-size:23.5px"><b>AV. BARÃO DO RIO BRANCO - 615</b><i>|</i><span>CENTRO</span></div>`,
+ ensaio:`<div class="abs c gold big" style="top:1750px;font:700 67px/1.15 Corm;letter-spacing:.075em;text-indent:.075em">ENSAIO GERAL</div>
+  <div class="abs c" style="top:1831px;display:flex;justify-content:center;align-items:center;gap:20px"><div style="height:2px;width:96px;background:linear-gradient(90deg,transparent,#f0c673)"></div><div class=info style="font-weight:700;font-size:31px;letter-spacing:.4em;text-indent:.4em">HOJE</div><div style="height:2px;width:96px;background:linear-gradient(270deg,transparent,#f0c673)"></div></div>`,
  convite:`<div class="abs c info" style="top:1779px;font-size:27.5px"><b>SEXTA</b><i>|</i><span>25 DE DEZEMBRO</span><i>|</i><b>ÀS 19H</b></div>
   <div class="abs c info" style="top:1832px;font-size:23.5px"><b>AV. BARÃO DO RIO BRANCO - 615</b><i>|</i><span>CENTRO</span></div>`,
  euvou:`<div class="abs c info" style="top:1779px;font-size:27.5px"><b>SEXTA</b><i>|</i><span>25 DE DEZEMBRO</span><i>|</i><b>ÀS 19H</b></div>
@@ -31,7 +33,7 @@ ${solid?'':`<div data-l=panel class=abs style="left:0;right:0;top:1230px;height:
 <img data-l=title class=abs src="../layers/jesus_2x.png" style="width:726px;left:177px;top:1474px;filter:drop-shadow(0 5px 10px rgba(0,0,0,.75)) brightness(1.1) saturate(1.08)">
 <div data-l=text class="abs c sub gold" style="top:1709px;font-size:33px">A PROFECIA DA SALVAÇÃO</div>
 <div data-l=text>${info}</div>
-<img data-l=text class=abs src="../layers/logo_filadelfia.png" style="${logos?'width:206px;left:40px;top:1795px':'width:250px;left:415px;top:1880px'}">
+<img data-l=text class=abs src="../layers/logo_filadelfia.png" style="${logos?'width:206px;left:40px;top:1795px':`width:${T=='ensaio'?230:250}px;left:${T=='ensaio'?425:415}px;top:${T=='ensaio'?1892:1880}px`}">
 <div data-l=text class=abs style="right:40px;top:1778px;display:${logos?'flex':'none'};gap:16px;align-items:center"><img src="../layers/logo_confradtam.png" style="height:78px"><img src="../layers/logo_ieadtem.png" style="height:88px;border-radius:2px"></div>
 ${T=='aovivo'?`<div data-l=live class=abs style="left:40px;top:1438px"><span class=live style="font-size:27px">AO VIVO</span></div>`:''}`;
 if(only) v.querySelectorAll('[data-l]').forEach(e=>{if(e.dataset.l!=only)e.style.visibility='hidden'});

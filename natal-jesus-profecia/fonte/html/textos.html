@@ -25,10 +25,12 @@ if(f=='vert'){ h=sub(1024,38,5);
  if(k=='faltam2') h+=fil(222,400)+topo('FALTAM','2 DIAS',190,452,478)+data(1086,34)+pe+cantos(206,96,52);
  if(k=='amanha') h+=fil(222,400)+topo('PREPARE O CORAÇÃO','É AMANHÃ!',146,446,500)+data(1086,34)+pe+cantos(206,96,52);
  if(k=='hoje') h+=fil(222,400)+topo('CHEGOU O GRANDE DIA','É HOJE!',176,440,494)+data(1086,34)+pe+cantos(206,96,52);
+ if(k=='ensaio') h+=fil(222,400)+topo('É HOJE','ENSAIO GERAL',128,446,508)+vib(1556,60)+`<div class="abs c info" style="top:1642px;font-size:29px"><span>O GRANDE DIA:</span> <b>SEXTA</b><i>|</i><span>25 DE DEZEMBRO</span><i>|</i><b>ÀS 19H</b></div>`+cantos(206,96,52);
  if(k=='aovivo') h+=fil(222,400)+`<div class="abs c" style="top:560px"><span class=live style="font-size:50px">AO VIVO</span></div><div class="abs c info" style="top:486px;font-weight:600;font-size:34px;letter-spacing:.42em;text-indent:.42em">ESTAMOS</div>`+pe+cantos(206,96,52);
 }
 if(f=='feed'){ h=sub(508,35,5);
  if(k=='convite') h+=fil(30,400)+cantos(30,96,44)+data(196,36)+vib(1178,60)+end(1262,29.5);
 }
-document.body.innerHTML=(f=='vert'&&k!='sub'?'<div class=abs style="left:0;right:0;top:1470px;height:290px;background:radial-gradient(56% 50% at 50% 50%,rgba(5,8,18,.62),rgba(5,8,18,.42) 45%,transparent)"></div>':'')+'<div class=g>'+h+'</div>';
+if(v=='vert-subensaio') h=sub(1024,38,5)+topo('É HOJE','ENSAIO GERAL',116,526,574);
+document.body.innerHTML=(f=='vert'&&!k.startsWith('sub')?'<div class=abs style="left:0;right:0;top:1470px;height:290px;background:radial-gradient(56% 50% at 50% 50%,rgba(5,8,18,.62),rgba(5,8,18,.42) 45%,transparent)"></div>':'')+'<div class=g>'+h+'</div>';
 </script>

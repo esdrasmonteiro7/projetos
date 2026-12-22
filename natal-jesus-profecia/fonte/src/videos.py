@@ -19,6 +19,7 @@ def telao(): loop('telao_titulo',fmt='wide',ov='layers/tx_wide-sub.png')
 def fundo(): loop('telao_fundo_limpo',fmt='wide',title=False,dark=.30,beam=.8)
 def fundo_v(): loop('vertical_fundo_limpo',fmt='vert',title=False,dark=.22,beam=.8,stary=440)
 def story(): loop('story_convite',fmt='vert',ov='layers/tx_vert-convite.png',stary=440)
+def story_ensaio(): loop('story_ensaio',fmt='vert',ov='layers/tx_vert-ensaio.png')
 def feedv(): loop('feed_convite',fmt='feed',ov='layers/tx_feed-convite.png',stary=128)
 def fx(fmt,name,sy):
     S=Scene(fmt,N=360,title=False,stary=sy)

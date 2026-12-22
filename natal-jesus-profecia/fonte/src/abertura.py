@@ -1,8 +1,8 @@
 """Abertura que se abre para o video: python abertura.py <vert|wide> <solid|soft> <frame i.. | render>
 Cena -> titulo -> cortinas com borda dourada abrem para o verde/alpha; titulo e coroa viram o rodape.
 O ultimo quadro emenda com o quadro 0 do rodape em loop (variante 'evento')."""
-import sys,math,os; ARG=sys.argv[1:]; fmt,mode=ARG[:2]; wide=fmt=='wide'
-sys.path.insert(0,'src'); sys.argv=['overlay','wide' if wide else 'rodape','rodape_evento' if wide else 'evento',mode,'loop','x']
+import sys,math,os; VAR=os.environ.get('VAR','evento'); ARG=sys.argv[1:]; fmt,mode=ARG[:2]; wide=fmt=='wide'
+sys.path.insert(0,'src'); sys.argv=['overlay','wide' if wide else 'rodape','rodape_'+VAR if wide else VAR,mode,'loop','x']
 import overlay as O; import engine; from engine import *; from engine import _s,_e
 sys.argv=['videos']; from videos import E3,S5,zoom,flash,Txt
 FPS=30; N=312; H1,H2,H3=2.2,5.2,8.2; OUT=276; NX=24        # titulo, abertura, acorde final; saida opcional a partir de OUT
@@ -11,7 +11,7 @@ if not os.path.exists('alt/layers/master2x.png'):      # 2o cenario: igual, mas 
     os.makedirs('alt/layers',exist_ok=True); [os.symlink(os.path.abspath('layers/'+n),'alt/layers/'+n) for n in os.listdir('layers') if n not in ('master2x.png','a_manger.png')]
     os.symlink(os.path.abspath('layers/master2x_semmanj.png'),'alt/layers/master2x.png'); cv2.imwrite('alt/layers/a_manger.png',cv2.imread('layers/a_manger.png',0)*0)
 _R=engine.R; engine.R=os.path.abspath('alt')+'/'; S2=Scene(fmt,N=360,title=False,stary=None if wide else 440); engine.R=_R
-sub=Txt('layers/tx_wide-sub.png' if wide else 'layers/tx_vert-sub.png')
+sub=Txt(f"layers/tx_{'wide' if wide else 'vert'}-sub{'' if VAR=='evento' else VAR}.png")
 xx,yy=S.xx,S.yy; q=np.abs(xx-W/2); sg=np.sign(xx-W/2); Y0=O.Y0
 def spr(p):
     a=cv2.imread(p,-1).astype(np.float32)/255; a[...,:3]*=a[...,3:]; return a
@@ -152,7 +152,7 @@ def fim(CA,i):
     o=np.empty((H,W,4),np.uint8); o[...,:3]=(np.clip(C/np.maximum(A,1e-3)+n,0,1)*255+.5).astype(np.uint8); o[...,3]=(A[...,0]*255+.5).astype(np.uint8); return o
 F=lambda i: fim(quadro(i),i) if i<N else fim(saida(i-N),i)       # N.. = saida
 if __name__=='__main__':
-    nm=f"abertura_{'horizontal' if wide else 'story'}_{mode}"
+    nm=f"{'' if VAR=='evento' else VAR+'_'}abertura_{'horizontal' if wide else 'story'}_{mode}"
     if ARG[2]=='frame':
         for i in map(int,ARG[3:]): cv2.imwrite(f'z/{nm}_{i:03d}.png',F(i))
     else:

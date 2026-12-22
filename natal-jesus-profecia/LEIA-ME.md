@@ -14,6 +14,7 @@ Sexta, 25 de dezembro, às 19h. Av. Barão do Rio Branco, 615, Centro.
 | 19h, abertura | `3-telao-e-transmissao/vinheta-abertura_16x9.mp4` |
 | Telão parado, entre momentos | `3-telao-e-transmissao/loop_telao_titulo.mp4` |
 | Atrás de letra de louvor ou versículo | `3-telao-e-transmissao/loop_telao_fundo-limpo.mp4` |
+| Dia do ensaio geral (stories) | `9-ensaio-geral-hoje/` |
 | Começo dos vídeos do evento | `8-abertura-do-video/` (tela verde ou transparente) |
 | Stories gravados no culto | `1-rodapes-png/story_rodape_evento.png` (ou `story_rodape_ao-vivo.png`, com o selo) |
 
@@ -33,6 +34,13 @@ A estrela acende, surge o título e o cenário se abre como cortina para o seu v
 2. Na versão de tela verde, use *Remover fundo > Chroma key* e toque no verde. O vídeo aparece a partir de 5,5 segundos.
    Se o dourado ficar alaranjado, desligue ou diminua a opção de remover reflexo verde (*spill*). A versão transparente mantém a cor exata.
 3. `rodape-fica` termina com o rodapé na tela: emende com `2-rodapes-animados/.../evento_loop` do mesmo formato e ele continua sem corte. `rodape-sai` deixa a tela limpa em 10 segundos.
+
+## Ensaio geral (`9-ensaio-geral-hoje/`)
+
+- `story_ensaio-geral-hoje.jpg` e `story_ensaio-geral-hoje_animado.mp4`: prontos para postar.
+- `story_rodape_ensaio-geral.png`: rodapé transparente para pôr sobre foto ou vídeo do ensaio.
+- `tela-verde/` e `transparente_iphone/`: a abertura que se abre para o vídeo e o rodapé em loop. Funcionam igual aos da pasta 8.
+- As artes não trazem o horário nem o local do ensaio.
 
 ## Tela verde (CapCut, InShot, Premiere)
 

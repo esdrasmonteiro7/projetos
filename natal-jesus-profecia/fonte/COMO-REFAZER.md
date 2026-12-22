@@ -14,3 +14,5 @@ Rodar tudo de dentro desta pasta `fonte/`. Precisa de Node + Playwright (Chromiu
 - Textos (data, hora, endereço, frases): `html/rodape.html`, `html/wide.html`, `html/textos.html`, `html/cenas.html`.
 - Logos: `layers/logo_*.png` foram recuperados do cartaz em baixa resolução. Troque pelos arquivos oficiais mantendo o nome.
 - `clean/extend2/sky/up/crown/title/logos/cut2.py` geraram `layers/` a partir do cartaz original (uso único, com modelos LaMa, BiRefNet e UltraSharp do Hugging Face).
+
+Ensaio geral: variante `ensaio` de `html/rodape.html` e `html/textos.html` (telas em `jobs_en.json`), tudo gerado por `src/fila_en.sh` (`VAR=ensaio` troca os textos da abertura).
