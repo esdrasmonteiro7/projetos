@@ -32,8 +32,9 @@ O Instagram pode achatar a transparência dependendo do celular. Se aparecer fun
 
 ## Transparente de verdade (sem chroma)
 
-- `transparente_mov/`: ProRes 4444, para Premiere, Final Cut, DaVinci e After Effects.
+- `transparente_iphone/`: MOV HEVC com alpha, leve, para CapCut e edição no iPhone ou no Mac. Se o fundo aparecer preto no seu aplicativo, use a tela verde.
 - `transparente_webm_obs/`: para OBS, em *Fonte de mídia* com *Repetir* marcado.
+- `transparente_mov_prores/`: ProRes 4444, pesado, para Premiere, Final Cut, DaVinci e After Effects. Só as versões `entrada-saida` e o título.
 
 ## Efeitos (`4-efeitos-e-titulo/`)
 
