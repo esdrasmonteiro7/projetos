@@ -15,7 +15,7 @@ if(T.startsWith('rodape')){
  <img data-l=title class=abs src="../layers/jesus_2x.png" style="width:470px;left:65px;top:869px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.75)) brightness(1.1) saturate(1.08)">
  <div data-l=text class="abs sub gold" style="left:0;width:600px;text-align:center;top:1022px;font-size:21.5px">A PROFECIA DA SALVAÇÃO</div>
  <div data-l=text class=abs style="left:640px;top:942px;width:2px;height:106px;background:linear-gradient(180deg,transparent,#f0c673,transparent)"></div>
- <div data-l=text class=abs style="left:684px;top:0">${T=='rodape_aovivo'?`<div class="abs vibes" style="top:938px;font-size:50px">A alegria do Senhor é a nossa força!</div>`:`<div class="abs info" style="top:944px;font-size:35px"><b>SEXTA</b><i>|</i><span>25 DE DEZEMBRO</span><i>|</i><b>ÀS 19H</b></div>`}
+ <div data-l=text class=abs style="left:684px;top:0">${T!='rodape_convite'?`<div class="abs vibes" style="top:938px;font-size:50px">A alegria do Senhor é a nossa força!</div>`:`<div class="abs info" style="top:944px;font-size:35px"><b>SEXTA</b><i>|</i><span>25 DE DEZEMBRO</span><i>|</i><b>ÀS 19H</b></div>`}
  <div class="abs info" style="top:1007px;font-size:24px"><b>AV. BARÃO DO RIO BRANCO - 615</b><i>|</i><span>CENTRO</span></div></div>
  <div data-l=text class=abs style="right:56px;top:938px;height:114px;display:flex;gap:26px;align-items:center"><img src="../layers/logo_filadelfia.png" style="width:270px">${logos?`<img src="../layers/logo_confradtam.png" style="height:92px"><img src="../layers/logo_ieadtem.png" style="height:104px;border-radius:2px">`:''}</div>
  ${T=='rodape_aovivo'?`<div data-l=live class=abs style="right:56px;top:836px"><span class=live style="font-size:27px">AO VIVO</span></div>`:''}`;

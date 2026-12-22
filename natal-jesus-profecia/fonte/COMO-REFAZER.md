@@ -5,7 +5,7 @@ Rodar tudo de dentro desta pasta `fonte/`. Precisa de Node + Playwright (Chromiu
 
     mkdir -p layers/ov layers/cd inter z audio
     node src/shots.js camadas.json              # textos e camadas (HTML -> PNG transparente)
-    python src/overlay.py rodape aovivo solid loop render       # rodape animado (solid = tela verde, soft = transparente)
+    python src/overlay.py rodape evento solid loop render       # rodape animado (solid = tela verde, soft = transparente)
     python src/videos.py telao render           # telao | fundo | story | feedv | vinheta_h | vinheta_v | convite | fx_h | fx_v ...
     python src/music.py convite vinheta contagem
     node src/timer.js 0 300                     # digitos da contagem

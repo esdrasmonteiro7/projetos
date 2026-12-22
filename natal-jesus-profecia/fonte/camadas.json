@@ -146,71 +146,57 @@
 "h": 1080
 },
 {
-"url": "@RAIZ@/html/rodape.html?t=aovivo&only=panel",
-"out": "@RAIZ@/layers/ov/rodape_aovivo_soft_panel.png",
+"url": "@RAIZ@/html/rodape.html?t=evento&only=panel",
+"out": "@RAIZ@/layers/ov/rodape_evento_soft_panel.png",
 "w": 1080,
 "h": 1920,
 "wait": 80
 },
 {
-"url": "@RAIZ@/html/rodape.html?t=aovivo&only=nest",
-"out": "@RAIZ@/layers/ov/rodape_aovivo_soft_nest.png",
+"url": "@RAIZ@/html/rodape.html?t=evento&only=nest",
+"out": "@RAIZ@/layers/ov/rodape_evento_soft_nest.png",
 "w": 1080,
 "h": 1920,
 "wait": 80
 },
 {
-"url": "@RAIZ@/html/rodape.html?t=aovivo&only=title",
-"out": "@RAIZ@/layers/ov/rodape_aovivo_soft_title.png",
+"url": "@RAIZ@/html/rodape.html?t=evento&only=title",
+"out": "@RAIZ@/layers/ov/rodape_evento_soft_title.png",
 "w": 1080,
 "h": 1920,
 "wait": 80
 },
 {
-"url": "@RAIZ@/html/rodape.html?t=aovivo&only=text",
-"out": "@RAIZ@/layers/ov/rodape_aovivo_soft_text.png",
+"url": "@RAIZ@/html/rodape.html?t=evento&only=text",
+"out": "@RAIZ@/layers/ov/rodape_evento_soft_text.png",
 "w": 1080,
 "h": 1920,
 "wait": 80
 },
 {
-"url": "@RAIZ@/html/rodape.html?t=aovivo&only=live",
-"out": "@RAIZ@/layers/ov/rodape_aovivo_soft_live.png",
+"url": "@RAIZ@/html/rodape.html?t=evento&only=panel&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/rodape_evento_solid_panel.png",
 "w": 1080,
 "h": 1920,
 "wait": 80
 },
 {
-"url": "@RAIZ@/html/rodape.html?t=aovivo&only=panel&solid=1&logos=0",
-"out": "@RAIZ@/layers/ov/rodape_aovivo_solid_panel.png",
+"url": "@RAIZ@/html/rodape.html?t=evento&only=nest&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/rodape_evento_solid_nest.png",
 "w": 1080,
 "h": 1920,
 "wait": 80
 },
 {
-"url": "@RAIZ@/html/rodape.html?t=aovivo&only=nest&solid=1&logos=0",
-"out": "@RAIZ@/layers/ov/rodape_aovivo_solid_nest.png",
+"url": "@RAIZ@/html/rodape.html?t=evento&only=title&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/rodape_evento_solid_title.png",
 "w": 1080,
 "h": 1920,
 "wait": 80
 },
 {
-"url": "@RAIZ@/html/rodape.html?t=aovivo&only=title&solid=1&logos=0",
-"out": "@RAIZ@/layers/ov/rodape_aovivo_solid_title.png",
-"w": 1080,
-"h": 1920,
-"wait": 80
-},
-{
-"url": "@RAIZ@/html/rodape.html?t=aovivo&only=text&solid=1&logos=0",
-"out": "@RAIZ@/layers/ov/rodape_aovivo_solid_text.png",
-"w": 1080,
-"h": 1920,
-"wait": 80
-},
-{
-"url": "@RAIZ@/html/rodape.html?t=aovivo&only=live&solid=1&logos=0",
-"out": "@RAIZ@/layers/ov/rodape_aovivo_solid_live.png",
+"url": "@RAIZ@/html/rodape.html?t=evento&only=text&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/rodape_evento_solid_text.png",
 "w": 1080,
 "h": 1920,
 "wait": 80
@@ -272,71 +258,57 @@
 "wait": 80
 },
 {
-"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=panel",
-"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_soft_panel.png",
+"url": "@RAIZ@/html/wide.html?t=rodape_evento&only=panel",
+"out": "@RAIZ@/layers/ov/wide_rodape_evento_soft_panel.png",
 "w": 1920,
 "h": 1080,
 "wait": 80
 },
 {
-"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=nest",
-"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_soft_nest.png",
+"url": "@RAIZ@/html/wide.html?t=rodape_evento&only=nest",
+"out": "@RAIZ@/layers/ov/wide_rodape_evento_soft_nest.png",
 "w": 1920,
 "h": 1080,
 "wait": 80
 },
 {
-"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=title",
-"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_soft_title.png",
+"url": "@RAIZ@/html/wide.html?t=rodape_evento&only=title",
+"out": "@RAIZ@/layers/ov/wide_rodape_evento_soft_title.png",
 "w": 1920,
 "h": 1080,
 "wait": 80
 },
 {
-"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=text",
-"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_soft_text.png",
+"url": "@RAIZ@/html/wide.html?t=rodape_evento&only=text",
+"out": "@RAIZ@/layers/ov/wide_rodape_evento_soft_text.png",
 "w": 1920,
 "h": 1080,
 "wait": 80
 },
 {
-"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=live",
-"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_soft_live.png",
+"url": "@RAIZ@/html/wide.html?t=rodape_evento&only=panel&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/wide_rodape_evento_solid_panel.png",
 "w": 1920,
 "h": 1080,
 "wait": 80
 },
 {
-"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=panel&solid=1&logos=0",
-"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_solid_panel.png",
+"url": "@RAIZ@/html/wide.html?t=rodape_evento&only=nest&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/wide_rodape_evento_solid_nest.png",
 "w": 1920,
 "h": 1080,
 "wait": 80
 },
 {
-"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=nest&solid=1&logos=0",
-"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_solid_nest.png",
+"url": "@RAIZ@/html/wide.html?t=rodape_evento&only=title&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/wide_rodape_evento_solid_title.png",
 "w": 1920,
 "h": 1080,
 "wait": 80
 },
 {
-"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=title&solid=1&logos=0",
-"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_solid_title.png",
-"w": 1920,
-"h": 1080,
-"wait": 80
-},
-{
-"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=text&solid=1&logos=0",
-"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_solid_text.png",
-"w": 1920,
-"h": 1080,
-"wait": 80
-},
-{
-"url": "@RAIZ@/html/wide.html?t=rodape_aovivo&only=live&solid=1&logos=0",
-"out": "@RAIZ@/layers/ov/wide_rodape_aovivo_solid_live.png",
+"url": "@RAIZ@/html/wide.html?t=rodape_evento&only=text&solid=1&logos=0",
+"out": "@RAIZ@/layers/ov/wide_rodape_evento_solid_text.png",
 "w": 1920,
 "h": 1080,
 "wait": 80
@@ -404,8 +376,27 @@
 "h": 1920
 },
 {
+"url": "@RAIZ@/html/rodape.html?t=evento",
+"out": "@SAIDA@/1-rodapes-png/story_rodape_evento.png",
+"w": 1080,
+"h": 1920
+},
+{
 "url": "@RAIZ@/html/rodape.html?t=aovivo",
 "out": "@SAIDA@/1-rodapes-png/story_rodape_ao-vivo_recortado_2x.png",
+"w": 1080,
+"h": 1920,
+"s": 2,
+"clip": {
+"x": 0,
+"y": 1236,
+"width": 1080,
+"height": 684
+}
+},
+{
+"url": "@RAIZ@/html/rodape.html?t=evento",
+"out": "@SAIDA@/1-rodapes-png/story_rodape_evento_recortado_2x.png",
 "w": 1080,
 "h": 1920,
 "s": 2,
@@ -463,6 +454,12 @@
 {
 "url": "@RAIZ@/html/wide.html?t=rodape_aovivo",
 "out": "@SAIDA@/1-rodapes-png/horizontal_rodape_ao-vivo.png",
+"w": 1920,
+"h": 1080
+},
+{
+"url": "@RAIZ@/html/wide.html?t=rodape_evento",
+"out": "@SAIDA@/1-rodapes-png/horizontal_rodape_evento.png",
 "w": 1920,
 "h": 1080
 },

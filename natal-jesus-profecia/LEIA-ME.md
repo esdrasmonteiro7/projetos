@@ -14,11 +14,11 @@ Sexta, 25 de dezembro, às 19h. Av. Barão do Rio Branco, 615, Centro.
 | 19h, abertura | `3-telao-e-transmissao/vinheta-abertura_16x9.mp4` |
 | Telão parado, entre momentos | `3-telao-e-transmissao/loop_telao_titulo.mp4` |
 | Atrás de letra de louvor ou versículo | `3-telao-e-transmissao/loop_telao_fundo-limpo.mp4` |
-| Stories gravados no culto | `1-rodapes-png/story_rodape_ao-vivo.png` |
+| Stories gravados no culto | `1-rodapes-png/story_rodape_evento.png` (ou `story_rodape_ao-vivo.png`, com o selo) |
 
 ## Rodapé no story pelo celular
 
-1. Salve o PNG `story_rodape_ao-vivo_recortado_2x.png` na galeria.
+1. Salve o PNG `story_rodape_evento_recortado_2x.png` na galeria. O `story_rodape_ao-vivo_recortado_2x.png` é igual, com o selo AO VIVO.
 2. No Instagram, grave ou escolha o vídeo, toque em figurinhas e escolha a figurinha de foto da galeria.
 3. Estique até encostar nas laterais e na base.
 
@@ -27,6 +27,7 @@ O Instagram pode achatar a transparência dependendo do celular. Se aparecer fun
 ## Tela verde (CapCut, InShot, Premiere)
 
 - Adicione o arquivo de `2-rodapes-animados/tela-verde/` como sobreposição e use *Remover fundo > Chroma key*, tocando no verde.
+- `evento` traz a frase e o endereço; `convite` traz a data e o endereço. Nenhuma animação tem o selo AO VIVO.
 - `loop` repete sem emenda. `entrada-saida` entra, fica e sai em 12 segundos.
 - Os logos verdes da CONFRADTAM e da IEADTEM não estão nessas versões, porque o chroma poderia apagá-los. Nas versões transparentes eles aparecem.
 
