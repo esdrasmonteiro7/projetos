@@ -14,6 +14,7 @@ Sexta, 25 de dezembro, às 19h. Av. Barão do Rio Branco, 615, Centro.
 | 19h, abertura | `3-telao-e-transmissao/vinheta-abertura_16x9.mp4` |
 | Telão parado, entre momentos | `3-telao-e-transmissao/loop_telao_titulo.mp4` |
 | Atrás de letra de louvor ou versículo | `3-telao-e-transmissao/loop_telao_fundo-limpo.mp4` |
+| Começo dos vídeos do evento | `8-abertura-do-video/` (tela verde ou transparente) |
 | Stories gravados no culto | `1-rodapes-png/story_rodape_evento.png` (ou `story_rodape_ao-vivo.png`, com o selo) |
 
 ## Rodapé no story pelo celular
@@ -23,6 +24,15 @@ Sexta, 25 de dezembro, às 19h. Av. Barão do Rio Branco, 615, Centro.
 3. Estique até encostar nas laterais e na base.
 
 O Instagram pode achatar a transparência dependendo do celular. Se aparecer fundo, monte no CapCut: vídeo do culto embaixo, PNG em *Sobreposição*.
+
+## Abertura do vídeo (`8-abertura-do-video/`)
+
+A estrela acende, surge o título e o cenário se abre como cortina para o seu vídeo. O título e a coroa descem e viram o rodapé. Já vem com trilha.
+
+1. Coloque o vídeo do evento na linha do tempo e, por cima, a abertura como *Sobreposição*, começando em 0:00.
+2. Na versão de tela verde, use *Remover fundo > Chroma key* e toque no verde. O vídeo aparece a partir de 5,5 segundos.
+   Se o dourado ficar alaranjado, desligue ou diminua a opção de remover reflexo verde (*spill*). A versão transparente mantém a cor exata.
+3. `rodape-fica` termina com o rodapé na tela: emende com `2-rodapes-animados/.../evento_loop` do mesmo formato e ele continua sem corte. `rodape-sai` deixa a tela limpa em 10 segundos.
 
 ## Tela verde (CapCut, InShot, Premiere)
 

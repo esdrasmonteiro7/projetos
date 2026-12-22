@@ -99,6 +99,26 @@ def vinheta():
     for p in (43,55,59,62,67,74): s.note(1,p,t,3.4,88); s.note(2,p+(12 if p<50 else 0),t,3.4,94)
     s.note(7,43,t,3,108); D=12.8; x=s.render('audio/_v',D); x=verb(x); add(x,riser(3.0),hit-3,.2); add(x,boom(4),hit,.65); add(x,boom(),t,.35); add(x,shimmer(6),hit,.06)
     master(x,'audio/vinheta',.05,2.0,-14); print('vinheta hit',hit,'t2',t)
+def vento(d,pico=.38,seed=4):
+    """sopro da cortina abrindo: ruido que varre do grave ao agudo e volta, abrindo no estereo"""
+    n=int(d*SR); t=np.arange(n)/n; r=np.random.default_rng(seed); env=np.where(t<pico,(t/pico)**2,np.exp(-(t-pico)*5.2)); out=[]
+    for c in (0,1):
+        w=r.standard_normal(n); y=0
+        for k,(lo,hi) in enumerate(((120,420),(420,1300),(1300,3600),(3600,9000))): y=y+sosfilt(butter(2,[lo,hi],'band',fs=SR,output='sos'),w)*np.exp(-((t-(.14+.085*k))/(.13+.05*k))**2)*(1.5,1.2,1.,.8)[k]
+        out.append(y*env)
+    return np.stack(out,1).astype(np.float32)
+def abertura():
+    s=mk(80); hit=2.2; ab=hit+4*s.b      # titulo no 1o "Alegrai-vos", cortina no 2o, rodape pousado no acorde final
+    for i,(p,v) in enumerate([(52,52),(59,58),(64,64),(71,72),(76,80),(83,90)]): s.note(0,p,.2+i*.33,2,v)
+    s.note(1,40,0,2.3,56); s.note(1,52,.5,1.8,60); s.note(3,64,.3,2.,68); s.note(3,71,1.0,1.3,74)
+    for r in range(11): s.note(7,40,1.0+r*.107,.2,34+r*7)
+    full=dict(ah=116,vln=98,oct=82,str=94,bass=104,horn=98,harp=82,timp=112,pad=84)
+    t=section(s,hit,R1,full); s.note(8,79,hit,4,90); s.note(8,83,ab,4,96); s.note(7,40,ab,2,112)
+    for r in range(6): s.note(7,40,ab-.62+r*.103,.2,50+r*9)
+    for p in (43,55,59,62,67,74): s.note(1,p,t,2.6,88); s.note(2,p+(12 if p<50 else 0),t,2.6,94)
+    s.note(7,43,t,3,104); s.note(8,79,t,4,80); D=11.4; x=s.render('audio/_a',D); x=verb(x)
+    add(x,riser(2.1),hit-2.1,.2); add(x,boom(3),hit,.6); add(x,riser(.75),ab-.75,.16); add(x,boom(4),ab,.7); add(x,vento(2.4),ab-.55,.30); add(x,shimmer(5),ab,.08); add(x,boom(),t,.3)
+    master(x,'audio/abertura',.04,1.5,-14); print('abertura titulo',hit,'cortina',ab,'final',t)
 def contagem():
     s=mk(66); t=8.2; [s.note(1,p,0,8.6,46) for p in (40,52,59,64)]; [s.note(0,p,1+i*.9,3,44) for i,p in enumerate((52,59,64,67,71,76,71,67))]
     V=[dict(oo=66,harp=52),dict(cel=56,harp=54,str=44,cello=58),dict(vln=66,harp=54,str=56,bass=54,oo=58),dict(horn=66,str=62,harp=56,bass=62,pad=48,cel=44),dict(ah=88,vln=84,oct=64,str=78,bass=80,harp=66,horn=76,timp=80,pad=62)]
