@@ -2,6 +2,7 @@
 import sys; sys.path.insert(0,'src')
 from engine import *
 from engine import _s,_c,_e
+import math
 from functools import lru_cache
 FPS=30
 E3=lambda t:1-(1-min(max(t,0.),1.))**3
@@ -30,6 +31,10 @@ def tit(mode):
     W,H=1920,1080; S=Scene.__new__(Scene); S.W,S.H,S.N=W,H,300; S.res=1; S.s=1; S.spr={}; yy,xx=np.mgrid[0:H,0:W].astype(np.float32); S.xx,S.yy=xx,yy
     sc=1.36; S.load_title(scale=sc,pos=(W/2-523.5*sc,H/2-196*sc-40))
     sub=cv2.imread('layers/ov_titsub.png',-1).astype(np.float32)/255; sa=sub[...,3:]; sc3=sub[...,:3]*sa
+    if mode=='verde':  # tracos finos somem no recorte: engrossa e contorna de escuro
+        el=lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(n,n))
+        g=cv2.dilate(sub[...,3],el(3)); col=cv2.dilate(sc3,el(5)); ed=np.clip(cv2.GaussianBlur(cv2.dilate(sub[...,3],el(13)),(0,0),1.0)*1.6-.3,0,1)[...,None]
+        g=np.clip(g*1.5,0,1)[...,None]; sc3=col*g+np.float32([.035,.055,.10])*ed*(1-g); sa=np.maximum(ed,g)
     def f(i):
         u=i/300; a=S.tt[...,3:].copy(); c=S.tt[...,:3]*1.08; s=S.sheen(u)
         if s is not None: c=c+s
@@ -38,8 +43,8 @@ def tit(mode):
         if mode=='verde': c=c+G*a; return (np.clip(c+np.array([0,1,0],np.float32)*(1-a),0,1)*255+.5).astype(np.uint8)
         c=c+G; a=np.maximum(a,np.clip(G.max(2,keepdims=True),0,1)); a=np.clip(a,0,1)
         return np.dstack([np.clip(c/np.maximum(a,1e-3),0,1)*255+.5,a*255+.5]).astype(np.uint8)
-    if mode=='verde': go('titulo_verde',f,300,W,H,crf=13)
-    elif len(sys.argv)>2 and sys.argv[2]=='frame': cv2.imwrite('z/v_tit.png',f(int(sys.argv[3])))
+    if len(sys.argv)>2 and sys.argv[2]=='frame': cv2.imwrite('z/v_tit.png',f(int(sys.argv[3])))
+    elif mode=='verde': go('titulo_verde',f,300,W,H,crf=13)
     else: go('titulo_alpha',f,300,W,H,out='inter/titulo_alpha.mkv',enc=['-c:v','ffv1','-pix_fmt','bgra'],vf=[],pix='bgra')
 def titulo_verde(): tit('verde')
 def titulo_alpha(): tit('alpha')
@@ -56,8 +61,15 @@ class Txt:
         dy=(1-k)*rise-eout*8
         if abs(dy)>.02: M=np.float32([[1,0,0],[0,1,dy]]); c=cv2.warpAffine(c,M,(w,h)); a=cv2.warpAffine(a,M,(w,h))[...,None]
         sh=cv2.GaussianBlur(a,(0,0),11)[...,None]*.8; p=o[s.y0:s.y1]; o[s.y0:s.y1]=(p*(1-sh*op*.75))*(1-a*op)+c*op; return o
-def flash(o,g):
-    return o if g<.004 else 1-(1-np.clip(o,0,1))*(1-np.clip(g*np.array([.70,.90,1.],np.float32),0,.985))
+_fw={}
+def flash(o,g,cx=None,cy=None):
+    """clarao dourado que nasce da estrela (nao um veu chapado)"""
+    if g<.004: return o
+    h,w=o.shape[:2]; cx=w/2 if cx is None else cx; cy=h*.35 if cy is None else cy; k=(h,w,int(cx),int(cy))
+    if k not in _fw:
+        yy,xx=np.mgrid[0:h,0:w].astype(np.float32); d=np.hypot(xx-cx,yy-cy)/math.hypot(h,w)
+        _fw[k]=((.16+1.05*np.exp(-(d/.30)**2)+.35*np.exp(-d/.10))[...,None]*np.array([.42,.76,1.],np.float32)).astype(np.float32)
+    return 1-(1-np.clip(o,0,1))*(1-np.clip(_fw[k]*g,0,.985))
 def vinheta(fmt='wide'):
     N=384; hit,t2=3.4,9.4; wide=fmt=='wide'; S=Scene(fmt,N=360,stary=None if wide else 440); W,H=S.W,S.H
     sub=Txt('layers/tx_wide-sub.png' if wide else 'layers/tx_vert-sub.png'); dt=Txt(f'layers/vin_{fmt}_data.png')
@@ -80,7 +92,7 @@ def vinheta(fmt='wide'):
                 o=S.draw_title(o,.99,alpha=min(1,k*2.2)); S.tt,S.tsh,S.tgl,S.trel=bk
             else: o=S.draw_title(o,min((t-hit-.75)/5.2*.35+.08,.6))
             o=sub.draw(o,(t-hit-1.0)/.9); o=dt.draw(o,(t-hit-2.6)/.9)
-        o=flash(o,(1.0*_e(-(t-hit)*5.2) if post else .0)+(.34*_e(-(t-t2)*3.2) if t>=t2 else 0))
+        o=flash(o,(1.0*_e(-(t-hit)*5.2) if post else .0)+(.34*_e(-(t-t2)*3.2) if t>=t2 else 0),S.sx,S.sy)
         if t>11.7: o=o*(1-S5((t-11.7)/1.05))
         return to8(o)
     go(f'vinheta_{fmt}',f,N,W,H,audio='audio/vinheta.wav',crf=17)
@@ -115,7 +127,8 @@ def convite():
         for c0,a0,d0 in ((8.25,.55,6.),(12.2,.55,6.),(hit,1.1,4.6),(fim,.34,3.)):
             if t>=c0: g+=a0*_e(-(t-c0)*d0)
             elif c0-t<.16 and c0<hit: g+=a0*(1-(c0-t)/.16)
-        return to8(flash(o,g))
+        fx,fy=(W/2,760) if t<8.25 else (W/2,300) if t<hit else (D.sx,D.sy)
+        return to8(flash(o,g,fx,fy))
     go('convite',f,N,W,H,audio='audio/convite.wav',crf=18)
 def contagem_base(): loop('contagem_base',crf=12,fmt='wide',ov='layers/tx_wide-contagem.png')
 if __name__=='__main__': cv2.setNumThreads(1); globals()[sys.argv[1]]()
