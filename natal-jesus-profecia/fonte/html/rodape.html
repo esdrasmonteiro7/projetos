@@ -10,6 +10,8 @@ const info={
   <div class="abs c info" style="top:1838px;font-size:23.5px"><b>AV. BARÃO DO RIO BRANCO - 615</b><i>|</i><span>CENTRO</span></div>`,
  evento:`<div class="abs c" style="top:1768px"><span class="vibes" style="font-size:47px">A alegria do Senhor é a nossa força!</span></div>
   <div class="abs c info" style="top:1838px;font-size:23.5px"><b>AV. BARÃO DO RIO BRANCO - 615</b><i>|</i><span>CENTRO</span></div>`,
+ ensaiog:`<div class="abs c gold big" style="top:1746px;font:700 92px/1.15 Corm;letter-spacing:.07em;text-indent:.07em">ENSAIO GERAL</div>
+  <div class=abs style="left:0;right:0;top:1866px;display:flex;justify-content:center;align-items:center;gap:44px"><img src="../layers/logo_confradtam.png" style="height:74px"><img src="../layers/logo_filadelfia.png" style="width:236px"><img src="../layers/logo_ieadtem.png" style="height:80px;border-radius:2px"></div>`,
  ensaio:`<div class="abs c gold big" style="top:1750px;font:700 67px/1.15 Corm;letter-spacing:.075em;text-indent:.075em">ENSAIO GERAL</div>
   <div class="abs c" style="top:1831px;display:flex;justify-content:center;align-items:center;gap:20px"><div style="height:2px;width:96px;background:linear-gradient(90deg,transparent,#f0c673)"></div><div class=info style="font-weight:700;font-size:31px;letter-spacing:.4em;text-indent:.4em">HOJE</div><div style="height:2px;width:96px;background:linear-gradient(270deg,transparent,#f0c673)"></div></div>`,
  convite:`<div class="abs c info" style="top:1779px;font-size:27.5px"><b>SEXTA</b><i>|</i><span>25 DE DEZEMBRO</span><i>|</i><b>ÀS 19H</b></div>
@@ -40,6 +42,7 @@ if(only) v.querySelectorAll('[data-l]').forEach(e=>{if(e.dataset.l!=only)e.style
 if(solid) document.querySelectorAll('.live').forEach(e=>e.style.boxShadow='none');
 if(!logos){ // versao chroma: faixa sobe um pouco para caber o logo embaixo
  v.style.top='-62px'}
+if(T=='ensaiog'){v.style.top='-88px';v.querySelectorAll('img[data-l=text]').forEach(e=>e.remove());[...v.children].filter(e=>e.style.right=='40px').forEach(e=>e.remove())}
 if(T=='euvou'){v.insertAdjacentHTML('afterbegin',`<div class=abs style="left:0;top:34px;width:1080px;height:1920px;background:linear-gradient(180deg,rgba(4,10,26,.82),rgba(4,10,26,0) 24%)"></div>
 <div class=abs style="left:26px;right:26px;top:60px;height:1868px;border:3px solid #e9bd68;border-radius:34px;opacity:.95"></div><div class=abs style="left:36px;right:36px;top:70px;height:1848px;border:1px solid #ffe7b0;border-radius:27px;opacity:.55"></div>
 <div class="abs c vibes gold" style="top:196px;font-size:190px;line-height:1.25;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))">Eu vou!</div>`)}

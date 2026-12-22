@@ -37,9 +37,10 @@ A estrela acende, surge o título e o cenário se abre como cortina para o seu v
 
 ## Ensaio geral (`9-ensaio-geral-hoje/`)
 
-- `story_ensaio-geral-hoje.jpg` e `story_ensaio-geral-hoje_animado.mp4`: prontos para postar.
-- `story_rodape_ensaio-geral.png`: rodapé transparente para pôr sobre foto ou vídeo do ensaio.
-- `tela-verde/` e `transparente_iphone/`: a abertura que se abre para o vídeo e o rodapé em loop. Funcionam igual aos da pasta 8.
+- `story_ensaio-geral.png`: arte completa, pronta para postar.
+- `story_ensaio-geral-hoje_animado.mp4`: versão animada, com "É HOJE".
+- `story_rodape_ensaio-geral.png` e `..._recortado_2x.png`: rodapé transparente para pôr sobre foto ou vídeo na hora. No Instagram, use o recortado como figurinha.
+- `tela-verde/` e `transparente_iphone/`: a abertura que se abre para o vídeo e o rodapé em loop. Funcionam igual aos da pasta 8 e trazem a palavra "HOJE".
 - As artes não trazem o horário nem o local do ensaio.
 
 ## Tela verde (CapCut, InShot, Premiere)
