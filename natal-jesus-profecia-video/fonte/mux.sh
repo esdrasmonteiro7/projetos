@@ -1,0 +1,3 @@
+cd /tmp/claude-0/s/022344465490/scratchpad; for k in 0 1 2 3; do echo "file 'f$k.mp4'"; done > fin/l.txt
+V="-c:v libx264 -preset slow -tune film -profile:v high -level 4.2 -b:v 6800k -maxrate 14M -bufsize 20M -g 60 -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709"
+ffmpeg -v error -y -f concat -safe 0 -i fin/l.txt $V -pass 1 -passlogfile fin/p -an -f null - && ffmpeg -v error -y -f concat -safe 0 -i fin/l.txt -i mus/master.wav $V -pass 2 -passlogfile fin/p -map 0:v -map 1:a -c:a aac -b:a 320k -ar 48000 -movflags +faststart -shortest -metadata title="JESUS, a Profecia da Salvação | Filadélfia 2026" fin/final.mp4; echo $? > fin/mux.done

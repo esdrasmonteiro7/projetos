@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/022344465490/scratchpad; mkdir -p fin; rm -f fin/*; for k in 0 1 2 3; do (python3 eng/scene.py range $((k*788)) $(( k==3 ? 3150 : (k+1)*788 )) fin/f$k.mp4 > fin/f$k.log 2>&1; echo $? > fin/f$k.done) & done; wait
