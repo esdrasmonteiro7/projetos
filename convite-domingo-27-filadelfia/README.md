@@ -20,3 +20,12 @@ Os scripts usam uma pasta de trabalho fixa (variável `B`) com o vídeo do pasto
 4. Voz: `dfn.py` reduz o ruído (DeepFilterNet3). Depois, `sound.py` gera `mus/master.wav`.
 5. Render: `node shot.mjs range out 60 0 42 3 0` (e também `3 1` e `3 2`, em paralelo) e `final.sh`. `node shot.mjs still pasta 12.5` gera um quadro só, para conferir.
 6. Capa: `node capa.mjs 00073 capa.jpg`, com o número do quadro do pastor.
+
+## Versão "É hoje" (20 s)
+
+Corte curto para o próprio domingo. Reaproveita as cenas do convite (`web/main20.js`), com abertura, montagem do Natal e tela final novas.
+
+1. Trilha: `python3 sound20.py` (grava em `mus20/`).
+2. Quadros: `PAGE=index20.html node shot.mjs range out20 60 0 20 1 0`.
+3. Vídeo: `./final20.sh`.
+4. Capa: `node capa20.mjs 00073 capa.jpg`.
