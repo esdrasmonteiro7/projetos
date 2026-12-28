@@ -1,0 +1,46 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Pop;font-weight:700;src:url(fontes/poppins-latin-700-normal.woff2)}@font-face{font-family:Pop;font-weight:300;src:url(fontes/poppins-latin-300-normal.woff2)}
+@font-face{font-family:Out;src:url(fontes/outfit-latin-600-normal.woff2)}@font-face{font-family:Syn;src:url(fontes/syncopate-latin-700-normal.woff2)}@font-face{font-family:Scr;src:url(fontes/playball-latin-400-normal.woff2)}
+html,body{margin:0;background:#fff}svg{display:block;width:1080px;height:1920px}</style>
+<svg id=s viewBox="0 0 864 1536" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id=base x1=0 y1=.633 x2=0 y2=1><stop offset=0 stop-color="#fff"/><stop offset=.45 stop-color="#f4f4f4"/><stop offset=1 stop-color="#ebebeb"/></linearGradient>
+ <filter id=b1><feGaussianBlur stdDeviation=".7"/></filter><filter id=b28 x=-50% y=-50% width=200% height=200%><feGaussianBlur stdDeviation=28 /></filter><filter id=b10 x=-30% y=-30% width=160% height=160%><feGaussianBlur stdDeviation=9 /></filter>
+ <filter id=papel x=0 y=0 width=100% height=100%><feTurbulence type=fractalNoise baseFrequency=".0045 .0075" numOctaves=2 seed=23 result=n /><feDiffuseLighting in=n surfaceScale=30 diffuseConstant=.62 lighting-color="#fff" result=l><feDistantLight azimuth=235 elevation=62 /></feDiffuseLighting><feColorMatrix in=l type=saturate values=0 /></filter>
+ <filter id=corte x=-5% y=-10% width=110% height=120%><feTurbulence type=fractalNoise baseFrequency=.018 numOctaves=1 seed=5 result=n /><feDisplacementMap in=SourceGraphic in2=n scale=7 xChannelSelector=R yChannelSelector=G /></filter>
+ <filter id=somb x=-30% y=-30% width=160% height=170%><feDropShadow dx=0 dy=6 stdDeviation=6 flood-color="#5a2a00" flood-opacity=.35 /></filter>
+ <clipPath id=foto><rect x=-318 y=-306 width=636 height=640 rx=44 /></clipPath>
+ <clipPath id=cam><path d="M75 900 L205 880 390 877 562 898 800 885 864 885 864 860 H0 V900Z"/></clipPath>
+ <path id=fam d="M73 903 L80 885 131 879 206 877 275 898 370 885 394 894 540 883 541 869 590 865 611 888 674 884 720 893 782 896 781 932 794 980 786 1028 766 1039 690 1030 590 1033 550 1026 508 1035 418 1044 362 1036 294 1030 226 1032 82 1043 68 1029 77 1000 Z"/>
+ <path id=fvm d="M178 1040 L218 1036 286 1032 318 1046 362 1039 426 1044 506 1035 508 1027 550 1026 556 1037 570 1032 618 1039 666 1033 688 1038 684 1072 678 1096 689 1124 684 1178 668 1188 626 1179 566 1181 490 1175 420 1193 318 1179 238 1193 222 1186 184 1191 173 1178 179 1150 180 1084 Z"/>
+ <clipPath id=cam1><use href="#fam"/></clipPath><clipPath id=cve1><use href="#fvm"/></clipPath>
+</defs>
+<rect width=864 height=1536 fill="url(#base)"/>
+<image href="assets/fundo.png" width=864 height=972 preserveAspectRatio="none"/>
+<ellipse cx=240 cy=1110 rx=150 ry=78 fill="#777" opacity=.42 filter="url(#b28)"/>
+<!-- cartão com a foto -->
+<g transform="translate(427 634) rotate(-4.25)"><rect x=-332 y=-320 width=664 height=660 rx=56 fill="#5a0000" opacity=.35 filter="url(#b10)"/><rect x=-332 y=-320 width=664 height=660 rx=56 fill="#fff"/></g>
+<g transform="translate(427 634) rotate(-4.25)" clip-path="url(#foto)"><g transform="rotate(4.25) translate(-427 -634)"><image id=imagem /></g></g>
+<g transform="translate(418 640) rotate(-8)"><rect x=-324 y=-302 width=648 height=640 rx=52 fill=none stroke="#e9b012" stroke-width=3.2 /></g>
+<!-- faixas -->
+<g><use href="#fvm" fill="#5a0000" opacity=.28 transform="translate(0 10)" filter="url(#b10)"/><g clip-path="url(#cve1)"><rect x=160 y=1010 width=540 height=190 fill="#a50404"/><g filter="url(#b1)"><path d="M160 1010 L300 1010 236 1110 160 1090Z" fill="#fff" opacity="0.055"/><path d="M300 1010 L480 1010 400 1090 236 1110Z" fill="#200" opacity="0.13"/><path d="M480 1200 L400 1090 590 1120 640 1200Z" fill="#200" opacity="0.14"/><path d="M560 1010 L700 1010 700 1090 640 1080Z" fill="#fff" opacity="0.06"/><path d="M170 1200 L236 1110 330 1200Z" fill="#200" opacity="0.12"/></g><rect x=160 y=1020 width=540 height=180 filter="url(#papel)" style="mix-blend-mode:soft-light" opacity=.75 /></g></g>
+<g><use href="#fam" fill="#3a2a00" opacity=.35 transform="translate(0 9)" filter="url(#b10)"/><g clip-path="url(#cam1)"><rect x=60 y=855 width=740 height=195 fill="#d0a414"/><g filter="url(#b1)"><path d="M60 855 L170 855 128 935 60 960Z" fill="#fff" opacity="0.1"/><path d="M206 870 L330 860 262 960 150 910Z" fill="#5a4000" opacity="0.1"/><path d="M394 880 L560 855 470 930Z" fill="#fff" opacity="0.12"/><path d="M430 1050 L470 930 640 1050Z" fill="#5a4000" opacity="0.11"/><path d="M611 855 L700 855 660 960 590 905Z" fill="#5a4000" opacity="0.09"/><path d="M700 1050 L740 950 800 990 800 1050Z" fill="#fff" opacity="0.12"/><path d="M200 1050 L262 960 350 1050Z" fill="#fff" opacity="0.1"/></g><rect x=60 y=860 width=740 height=190 filter="url(#papel)" style="mix-blend-mode:soft-light" opacity=.8 /></g></g>
+<g font-family=Pop font-weight=700 font-size=136 letter-spacing=-2.4 text-anchor=middle stroke-linejoin=round><text x=433 y=1016 fill="#5d4700" opacity=.55 stroke="#5d4700" stroke-width=2>Parabéns</text><text x=438 y=1007 fill="#cfcfca" stroke="#cfcfca" stroke-width=3>Parabéns</text><text x=432 y=1003 fill="#fdfcf7" stroke="#fdfcf7" stroke-width=2.4>Parabéns</text></g>
+<g font-family=Out font-size=124 letter-spacing=2 text-anchor=middle><text class=nome x=434 y=1169 fill="#4a0000" opacity=.55></text><text class=nome x=438 y=1161 fill="#cbc4c8"></text><text class=nome x=433 y=1158 fill="#faf6f8"></text></g>
+<text x=694 y=1240 font-family=Scr font-size=80 text-anchor=end fill="#a30303" stroke="#a30303" stroke-width=1.3 id=sobrenome></text>
+<rect x=167.5 y=1254 width=523 height=28 rx=6 fill=none stroke="#e0c068" stroke-width=1.1 /><text id=fa x=184 y=1276 font-family=Pop font-weight=300 font-size=23.5 fill="#a30303" stroke="#a30303" stroke-width=.25 textLength=492 lengthAdjust=spacing>FELIZ ANIVERSÁRIO</text>
+<text x=432.5 y=1312 font-family=Syn font-size=24 text-anchor=middle fill="#a30303" stroke="#a30303" stroke-width=.8 id=data></text>
+<!-- adesivos -->
+<g fill=none stroke="#f3c27a" stroke-width=2 stroke-linecap=round><path d="M699 912 C686 940 692 960 706 974" stroke="#d9772a" stroke-width=1.7 /><path d="M699 912 C700 935 706 950 713 961" stroke="#f0b05c" stroke-width=1.7 /><path d="M750 947 C742 957 740 966 738 973" stroke="#e0913a" stroke-width=1.4 /><path d="M193 1096 C200 1112 194 1122 184 1131" stroke="#f0b05c" stroke-width=1.4 /><path d="M192 1096 C191 1112 187 1118 183 1123" stroke="#e58a3a" stroke-width=1.2 /><path d="M165 1117 C169 1125 171 1129 171 1134" stroke="#d99a4a" stroke-width=1.1 /></g>
+<image href="assets/estrelas_dir.png" x=630 y=735 width=210 height=250 filter="url(#somb)"/><image href="assets/estrelas_esq.png" x=110 y=990 width=125 height=150 filter="url(#somb)"/>
+<g transform="rotate(-10 84 859)" filter="url(#somb)"><image href="assets/emoji.png" x=24 y=799 width=120 height=120 /></g>
+<image href="assets/logo_branca.png" x=302 y=91 width=256 height=87.2 />
+</svg>
+<script>
+// dados por parâmetro: ?nome=&sobrenome=&data=&foto=&x=&y=&l=   (x, y, l: posição e largura da foto, na escala 864x1536)
+const q = new URLSearchParams(location.search), g = (k, d) => q.get(k) || d;
+document.querySelectorAll('.nome').forEach(t => { const n = g('nome', 'NOME').toUpperCase(); t.textContent = n; t.setAttribute('rotate', [...n].map((_, i) => [-1.2, .8, -.8, 1.2, -.6][i % 5]).join(' ')); });
+sobrenome.textContent = g('sobrenome', 'Sobrenome'); data.textContent = g('data', '00 DE MÊS').toUpperCase();
+const f = document.getElementById('imagem'); f.setAttribute('href', g('foto', 'foto.jpg')); f.setAttribute('x', g('x', 80)); f.setAttribute('y', g('y', 290)); f.setAttribute('width', g('l', 700));
+window.ajusta = () => { const w = document.querySelector('.nome').getComputedTextLength(); if (w > 430) document.querySelectorAll('.nome').forEach(t => t.setAttribute('font-size', 124 * 430 / w)); };
+</script>
