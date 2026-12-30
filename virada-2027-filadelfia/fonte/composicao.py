@@ -247,6 +247,6 @@ if __name__ == '__main__':
         cv2.imwrite(sys.argv[3], ims[0])
     else:
         a, b, o = int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
-        p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-qp', '0', '-preset', 'ultrafast', '-pix_fmt', 'yuv444p', o], stdin=subprocess.PIPE)
+        p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264rgb', '-qp', '0', '-preset', 'ultrafast', '-pix_fmt', 'bgr24', o], stdin=subprocess.PIPE)
         for f in range(a, b): p.stdin.write(frame(f).tobytes()); print(f, flush=True)
         p.stdin.close(); sys.exit(p.wait())
