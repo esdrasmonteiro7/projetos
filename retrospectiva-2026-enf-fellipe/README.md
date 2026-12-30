@@ -16,7 +16,7 @@ A tela é uma página web em que cada quadro depende só do tempo `t`. Um navega
 Os scripts usam uma pasta de trabalho com os vídeos originais em `raw/`.
 
 1. Narração: `python3 tts/gen.py tts/nar.json` (e `nar2.json`, `nar3.json` para as tomadas extras), `python3 tts/align.py n/*.wav` e `python3 tl.py`.
-2. Imagens: `python3 shots.py` (cor, estabilização e 60 quadros por segundo), `python3 smalls.py` (planos do mosaico) e `python3 bake.py men1 sor2 agac men2 w_sau` (desfoque de fundo) e `python3 smooth.py d_flam d_men d_jan d_bai` (refaz clipes que vieram com quadros repetidos). Depois, `python3 cnt.py`.
+2. Imagens: `python3 shots.py` (cor, estabilização e 60 quadros por segundo), `python3 smalls.py` (planos do mosaico) e `python3 bake.py w_sau men1 sor1 sor2 agac men2` (desfoque de fundo, com recorte por MODNet e Depth Anything V2) e `python3 smooth.py d_flam d_men d_jan d_bai` (refaz clipes que vieram com quadros repetidos). Depois, `python3 cnt.py`.
 3. "Obrigado" escrito à mão: `hwo.py` e `hwo2.py` gravam `web/hw.json`. Logo em camadas: `logo.py`.
 4. Trilha: `node shot.mjs cues mus/cues.json` e `REDO=all python3 sound.py`.
 5. Render: `node shot.mjs range out 60 0 122 3 0` (e também `3 1` e `3 2`, em paralelo), `python3 scan.py` (procura saltos entre quadros) e `./final.sh`. `./st.sh nome 7 12.5 14 20` monta uma folha de conferência.
