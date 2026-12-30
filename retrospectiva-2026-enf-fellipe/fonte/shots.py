@@ -82,4 +82,4 @@ def go(i):
 if __name__=='__main__':
     L=sys.argv[1:] or [*S,*W]
     with ThreadPoolExecutor(int(os.environ.get('NW','2'))) as e: list(e.map(go,L))
-    json.dump({i:len(os.listdir(f'{B}/web/f/{i}')) for i in [*S,*W] if os.path.exists(f'{B}/web/f/{i}.ok')},open(B+'/web/counts.json','w')); print('DONE',flush=True)
+    subprocess.run([sys.executable,'cnt.py'],cwd=B,check=True); print('DONE',flush=True)
