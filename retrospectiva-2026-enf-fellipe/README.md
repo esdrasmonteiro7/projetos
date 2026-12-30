@@ -22,6 +22,17 @@ Os scripts usam uma pasta de trabalho com os vídeos originais em `raw/`.
 5. Render: `node shot.mjs range out 60 0 122 3 0` (e também `3 1` e `3 2`, em paralelo), `python3 scan.py` (procura saltos entre quadros) e `./final.sh`. `./st.sh nome 7 12.5 14 20` monta uma folha de conferência.
 6. Capa: `node capa.mjs capa.jpg`.
 
+## Câmera travada na tribuna
+
+O clipe da tribuna foi gravado na mão. A trava usa só o fundo (parede e bancada), nunca a pessoa:
+
+1. `python3 lock.py` acha o movimento da câmera pela bancada; `python3 nv/wall.py` mede a parede, que se move diferente por estar mais longe.
+2. `python3 nv/refine.py` refina os dois planos por pontos fixos (câmera de segurança, quina do teto, ripas).
+3. `python3 nv/apply.py saida primeiro ultimo x0 y0 zoom` gera o clipe a partir do 4K. Usados: `web/n/trib 0 272 88 80 1.185` (painel) e `web/n/trib2 157 314 112 80 1.12` (abertura).
+4. `python3 nv/res2.py` confere o resultado.
+
+`node shot.mjs ov` procura textos sobrepostos e `node shot.mjs edge`, textos colados na borda.
+
 ## Para trocar a narração
 
 Com um arquivo único de narração (a versão 2 usa uma voz gerada pelo cliente no ElevenLabs):

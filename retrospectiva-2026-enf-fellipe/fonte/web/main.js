@@ -88,9 +88,9 @@ const TW = 340, TH = 560, GP = 30, PX = TW + GP, PY = TH + GP;
 function mkWall(p, cols, rows, ids) { const o = []; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const e = el(p, 'card', `width:${TW}px;height:${TH}px;border-radius:34px;background:#0c2350;transform:translate(${c * PX}px,${r * PY}px)`), v = cvs(e), d = el(e, 'full', 'background:#041130'); o.push({ c, r, v, d, e, id: ids[r * cols + c] }); } return o; }
 const L = {};
 L.w1 = el(S, 'full', 'background:radial-gradient(900px 1100px at 50% 45%,#0d2f78,#051233 75%);overflow:hidden;inset:-60px'); const w1mb = blurer(L.w1), w1in = el(L.w1, 'abs', 'left:60px;top:60px;width:0;height:0;transform-origin:0 0');
-const W1 = mkWall(w1in, 5, 5, ['w_ev1', 'bez', 'd_abr', 'men2', 'comu', 'd_apt', 'sor1', 'conv', 'mao1', 'w_mus', 'rio', 'abr1', 'd_flam', 'trib', 'barco', 'self', 'agac', 'd_ent', 'var', 'w_tur', 'esc', 'cheg', 'men1', 'd_men', 'w_ev2']);
+const W1 = mkWall(w1in, 5, 5, ['w_ev1', 'bez', 'd_abr', 'men2', 'comu', 'd_apt', 'sor1', 'conv', 'mao1', 'w_mus', 'rio', 'abr1', 'd_flam', 'trib2', 'barco', 'self', 'agac', 'd_ent', 'var', 'w_tur', 'esc', 'cheg', 'men1', 'd_men', 'w_ev2']);
 const k1 = 3.7, wc = (c, r) => [c * PX + TW / 2, r * PY + TH / 2], tM = a('n1a', 5) - .06, tD = a('n1a', 6) - .06, tE = a('n1a', 8) - .06, tMas = a('n1a', 9) - .12, tP = a('n1a', 16) - .12;
-const SRC1 = { rio: [0, 0, 1], abr1: [tM, .3, .5], d_flam: [tD, .1, .5], trib: [tE, 5.0, .5] };
+const SRC1 = { rio: [0, 0, 1], abr1: [tM, .3, .5], d_flam: [tD, .1, .5], trib2: [tE, .08, .5] };
 function wall1(t) {
   const T1 = a('n1b', 5); if (!show(L.w1, t < T1)) return;
   const cam = q => { const [x0, y] = wc(0, 2); const x = E(q, x0, [tM - .3, wc(1, 2)[0], .56], [tD - .3, wc(2, 2)[0], .56], [tE - .3, wc(3, 2)[0], .56], [tMas - .1, wc(2, 2)[0], 1.0]); const s = Math.exp(E(q, Math.log(k1 * 1.05), [0, Math.log(k1), 2.2], [tMas - .1, Math.log(.93), 1.0], [tP - .5, Math.log(.62), 1.15], [tP + .6, Math.log(.54), 2.6])) * (1 - .06 * (io(lin(q, tM - .3, tM)) - io(lin(q, tM, tM + .3)) + io(lin(q, tD - .3, tD)) - io(lin(q, tD, tD + .3)) + io(lin(q, tE - .3, tE)) - io(lin(q, tE, tE + .3)))); return [x, y, s]; };
@@ -205,7 +205,7 @@ const oP = a('n3b', 0) - .36; tx(S, 1150, 82, say('n3a', 18, 20), { cls: 'm wt s
 
 // ================================================================ 9. challenge, step, hope, future
 const oQ = a('n3b', 6) - .24; tx(S, 1150, 84, say('n3b', 0, 3), { cls: 'm wt sh', out: oQ }); tx(S, 1244, 184, [['muitos', a('n3b', 4), 'grad ice']], { cls: 'x', out: oQ }); tx(S, 1412, 184, [['desafios,', a('n3b', 5), 'grad ice']], { cls: 'x', out: oQ });
-const oS = a('n3b', 10) - .22; for (const [i, x, y, c] of [[6, 58, 1500, 'wt sh'], [7, 268, 1410, 'wt sh'], [8, 522, 1320, 'grad ice'], [9, 836, 1230, 'grad ice']]) tx(S, y, 112, [[LN.n3b[i][0], a('n3b', i), c.startsWith('grad') ? c : '']], { cls: 'x ' + (c.startsWith('grad') ? '' : c), css: `text-align:left;padding-left:${x}px`, out: oS, dy: .9, z: .7 });
+const oS = a('n3b', 10) - .22; for (const [i, x, y, c] of [[6, 54, 1500, 'wt sh'], [7, 254, 1412, 'wt sh'], [8, 484, 1324, 'grad ice'], [9, 767, 1236, 'grad ice']]) tx(S, y, 106, [[LN.n3b[i][0], a('n3b', i), c.startsWith('grad') ? c : '']], { cls: 'x ' + (c.startsWith('grad') ? '' : c), css: `text-align:left;padding-left:${x}px`, out: oS, dy: .9, z: .7 });
 const oH = a('n3b', 12) - .2; tx(S, 1200, 88, say('n3b', 10, 10), { cls: 'm wt sh', out: oH }); tx(S, 1290, 212, [['esperança', a('n3b', 11), 'grad ice']], { cls: 'x', letters: .02, out: oH, blur: 26 });
 const oF = a('f3', 0) - .42; tx(S, 1130, 88, say('n3b', 12, 15), { cls: 'm wt sh', out: oF }); tx(S, 1216, 176, [['um ', a('n3b', 16), 'grad ice'], ['futuro', a('n3b', 17), 'grad ice']], { cls: 'x', out: oF }); tx(S, 1390, 176, [['melhor.', a('n3b', 18), 'grad ice']], { cls: 'x', letters: .02, out: oF });
 
