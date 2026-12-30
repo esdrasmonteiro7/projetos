@@ -19,7 +19,7 @@ async function img(u) {
 }
 function trim() { let px = 0; for (const e of cache.values()) px += e.b ? e.b.width * e.b.height : 0; if (px < 9e7) return; for (const [k, e] of [...cache].sort((a, b) => a[1].u - b[1].u)) { if (px < 6e7) break; if (e.u > use - 90 || !e.b) continue; px -= e.b.width * e.b.height; e.b.close(); cache.delete(k); } }
 const pad = (n, k) => String(n).padStart(k, '0');
-function draw(cv, u, w, h) { if (cv._u === u) return; cv._u = u; jobs.push(img(u).then(b => { if (cv._u !== u) return; if (cv.width !== (w || b.width) || cv.height !== (h || b.height)) { cv.width = w || b.width; cv.height = h || b.height; } const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high'; c.clearRect(0, 0, cv.width, cv.height); c.drawImage(b, 0, 0, cv.width, cv.height); })); }
+function draw(cv, u, w, h) { if (cv._u === u) return; cv._u = u; jobs.push(img(u).then(b => { if (cv._u !== u) return; if (cv.width !== (w || b.width) || cv.height !== (h || b.height)) { cv.width = w || b.width; cv.height = h || b.height; } const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high'; c.clearRect(0, 0, cv.width, cv.height); const k = /\/d_/.test(u) ? .026 : 0; c.drawImage(b, b.width * k / 2, 0, b.width * (1 - k), b.height * (1 - k), 0, 0, cv.width, cv.height); })); }
 const tri = (x, n) => { const m = 2 * n; x = ((x % m) + m) % m; return x < n ? x : m - x; };
 function shot(cv, id, sec, size = 'f') { if (!N[id]) return; const n = N[id], f = cl(Math.floor(tri(sec * 60 + 1e-3, n - 1)), 0, n - 1); draw(cv, size === 'f' ? `f/${id}/${pad(f + 1, 5)}.jpg` : `s/${id}/${pad(Math.min(f >> 1, (n >> 1) - 1) + 1, 4)}.jpg`); }
 // ---------------------------------------------------------------- dom
