@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CD Manaus — Princesinha &amp; Bom Gosto</title>
+<meta name="claude:search" content="Controle de estoque diário de um centro de distribuição, em caixas, para as marcas Bom Gosto e Princesinha. Três botões grandes: adicionar entrada, registrar retirada por vendedor e fechar o dia com conferência. Tem relatórios com filtros, CSV, PDF e backup. Cabeçalho vinho, botões verde, vermelho e azul.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4f2f0; --card:#fff; --ink:#231815; --mut:#675b57; --lin:#ddd6d2;
+  --vinho:#570a01; --vinho2:#7e0002; --ouro:#fec200;
+  --verde:#0b7a3b; --verde-c:#e2f4e8; --verm:#c8102e; --verm-c:#fde7ea; --azul:#1257c4; --azul-c:#e4edfb; --amar-c:#fff3cc; --amar:#6b4b00;
+  --cor:var(--vinho);
+  --tit:Montserrat,"Helvetica Neue",Arial,sans-serif; --txt:Barlow,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.45 var(--txt);overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1{font:800 28px/1.1 var(--tit)} h2{font:700 20px/1.2 var(--tit)} h3{font:700 17px/1.25 var(--tit)}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.bt{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+h1:focus{outline:0}
+svg{flex:none;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.larg{width:100%;max-width:1160px;margin-inline:auto;padding-inline:16px}
+
+/* topo */
+.topo{background:var(--vinho);color:#fff;padding-block:18px 20px}
+.topo .larg{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px}
+.topo p{font-weight:600;color:var(--ouro)}
+.topo .dia{color:#fff;font-size:18px;text-align:start}
+.topo .dia b{font-variant-numeric:tabular-nums}
+.barra{background:var(--cor);color:#fff;padding-block:12px;position:sticky;top:0;z-index:3}
+.barra .larg{display:flex;align-items:center;gap:12px}
+.barra h1{font-size:22px}
+.voltar{display:flex;align-items:center;gap:4px;min-height:48px;padding:0 14px 0 8px;border:2px solid #ffffff80;border-radius:10px;background:none;color:#fff;font-weight:700}
+
+/* miolo */
+main{padding-block:16px 110px}
+.pilha{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.cx{background:var(--card);border:1px solid var(--lin);border-radius:14px;padding:16px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-content:start}
+.cx.semp{padding:0;overflow:hidden}
+.mut{color:var(--mut)} .peq{font-size:15px}
+.verde{--cor:var(--verde);--cl:var(--verde-c)} .verm{--cor:var(--verm);--cl:var(--verm-c)} .azul{--cor:var(--azul);--cl:var(--azul-c)}
+
+/* botões */
+.acoes{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.acao{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:112px;padding:14px 10px;border:0;border-radius:16px;background:var(--cor);color:#fff;font:700 18px/1.15 var(--tit);text-align:center}
+.acao svg{width:38px;height:38px}
+.acao:last-child{grid-column:1/-1;flex-direction:row;min-height:72px}
+.acao small{display:block;font:600 14px/1.3 var(--txt)}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 18px;border:2px solid var(--lin);border-radius:12px;background:#fff;font-weight:700;text-align:center;text-decoration:none;color:var(--ink)}
+.bt.f{background:var(--cor);border-color:var(--cor);color:#fff}
+.bt.g{min-height:60px;font:700 19px/1.2 var(--tit)}
+.bt.p{min-height:44px;padding:6px 14px;font-size:15px}
+.bt.zap{background:#0b6b45;border-color:#0b6b45;color:#fff}
+.lin{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lin.cheia>*{flex:1 1 200px}
+
+/* avisos */
+.aviso{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--amar-c);color:var(--amar);border-radius:14px;padding:14px 16px;font-weight:600}
+.aviso>p{flex:1 1 240px}
+.aviso.verm{background:var(--verm);color:#fff} .aviso.azul{background:var(--azul-c);color:#0b3a86}
+
+/* tabelas */
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 6px;text-align:right;border-bottom:1px solid var(--lin)}
+th:first-child,td:first-child{text-align:left;padding-left:14px} th:last-child,td:last-child{padding-right:14px}
+thead th{font-size:13px;line-height:1.15;font-weight:600;color:var(--mut);vertical-align:bottom}
+tbody tr:last-child td{border-bottom:0}
+.est td{font-size:17px} .est td:first-child{font-weight:700} .est td small{display:block;font-weight:600;font-size:13px;color:var(--amar)}
+.est td:last-child{font-size:21px;font-weight:700}
+.est{table-layout:fixed} .est th:nth-child(1){width:31%} .est th:nth-child(2){width:16%} .est th:nth-child(3){width:17%} .est .marca th{width:auto}
+.est .z{color:#8b807c;font-weight:400}
+.est .ent{color:var(--verde);font-weight:700} .est .ret{color:var(--verm);font-weight:700}
+.marca th{padding:8px 14px;border:0;font:800 16px/1.2 var(--tit)}
+.marca div{display:flex;justify-content:space-between;gap:10px} .marca span+span{font:700 15px/1.3 var(--txt)}
+.bg .marca th,.faixa.bg{background:var(--ouro);color:var(--vinho)} .pr .marca th,.faixa.pr{background:var(--vinho2);color:#fff}
+.rol{overflow-x:auto}
+.rel th,.rel td{text-align:left;vertical-align:top;font-size:16px} .rel thead th{font-size:14px;background:#faf8f7}
+.rel .n{text-align:right;white-space:nowrap} .rel td small{display:block;color:var(--mut);font-size:14px}
+.rel .sub td{background:#f7f3f0;font-weight:700} .rel tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+.rel .canc td{color:var(--mut)} .rel .canc td>span{text-decoration:line-through}
+.rel .mal{color:var(--verm);font-weight:700}
+.lk{border:0;background:none;padding:0;min-height:32px;color:var(--azul);font-weight:700;text-decoration:underline;text-align:left}
+
+/* lista de lançamentos */
+.movs{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.movs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--lin)}
+.movs li:first-child{border-top:0}
+.movs b{color:var(--cor)} .movs .q{grid-column:1/-1;font-size:16px}
+.movs .canc{color:var(--mut)} .movs .canc .q{text-decoration:line-through}
+
+/* formulário */
+label.r{font-weight:700;font-size:18px}
+input[type=text],input[type=date],select,textarea{width:100%;min-height:54px;padding:10px 12px;border:2px solid #a89d98;border-radius:12px;background:#fff;font-size:18px}
+select{font-size:17px;padding-inline:8px}
+textarea{min-height:110px;font-size:15px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:6px 16px;border:2px solid var(--lin);border-radius:99px;background:#fff;font-weight:600}
+.chip[aria-pressed=true]{background:var(--cor);border-color:var(--cor);color:#fff}
+.faixa{padding:10px 16px;font:800 17px/1.2 var(--tit)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:12px 16px;border-top:1px solid var(--lin)}
+.faixa+.it{border-top:0}
+.it.on{background:var(--cl)} .verm .it.on{background:#f1ebe7} .azul .it.on{background:var(--verde-c)} .it.mau,.azul .it.mau,.verm .it.mau{background:var(--verm-c)} .it.mau input{border-color:var(--verm)}
+.it label b{display:block;font-size:19px;line-height:1.2} .it label span{color:var(--mut);font-size:16px}
+.pas{display:grid;grid-template-columns:52px 84px 52px;gap:6px}
+.pas button{height:54px;border:0;border-radius:12px;background:#ebe5e2;font:700 28px/1 var(--tit)}
+.pas input,.conta input{min-height:54px;padding:4px;text-align:center;font:700 22px/1 var(--tit)}
+.it input:disabled,.it button:disabled{opacity:.4;cursor:default}
+.conta{display:grid;grid-template-columns:96px 104px;gap:6px}
+.conta .bt{min-height:54px;padding:4px 8px;font-size:16px}
+.ok-m{color:var(--verde);font-weight:700} .er-m{color:var(--verm);font-weight:700}
+.it .larga{grid-column:1/-1;display:grid;gap:8px}
+.pe{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--lin);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));z-index:4}
+.pe .larg{display:grid;gap:8px}
+.pe .bt{width:100%}
+.pe p{font-weight:600;text-align:center}
+
+/* pronto */
+.feito{display:grid;justify-items:center;gap:8px;text-align:center;background:var(--cor);color:#fff;border-radius:18px;padding:28px 16px}
+.feito svg{width:72px;height:72px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.nums div{background:var(--bg);border-radius:12px;padding:10px 4px} .nums b{display:block;font:800 24px/1.2 var(--tit);color:var(--cor)}
+
+/* navegação */
+nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--lin);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom,0px);z-index:4}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;padding:8px 4px;border:0;border-top:4px solid transparent;background:none;font-weight:600;font-size:15px;color:var(--mut)}
+nav [aria-current]{color:var(--vinho2);border-color:var(--vinho2);font-weight:700}
+.tipos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tipos button{min-height:56px;padding:8px 10px;border:2px solid var(--lin);border-radius:12px;background:#fff;font-weight:700;line-height:1.15}
+.tipos [aria-pressed=true]{background:var(--vinho2);border-color:var(--vinho2);color:#fff}
+.filt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.filt label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.folhas{display:grid;gap:16px} .folhas img{width:100%;height:auto;display:block;border:1px solid var(--lin);background:#fff}
+
+@media(max-width:600px){
+  .larg{padding-inline:12px}
+  .est th,.est td{padding-inline:3px} .est th:first-child,.est td:first-child{padding-left:10px;font-size:16px} .est thead th:first-child{font-size:13px} .est th:last-child,.est td:last-child{padding-right:10px} .est td small{font-size:13px}
+  /* relatório com muitas colunas: cada linha vira um bloco com os números rotulados */
+  .larga6 thead{display:none} .larga6,.larga6 tbody,.larga6 tfoot{display:block}
+  .larga6 tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;padding:14px;border-bottom:1px solid var(--lin)} .larga6 tfoot tr{border-top:2px solid var(--ink);border-bottom:0}
+  .larga6 td,.larga6 td:first-child,.larga6 td:last-child{border:0!important;padding:0;text-align:left;font-size:18px;font-weight:600} .rel.larga6 .n{text-align:left} .larga6 td::before{content:attr(data-l);display:block;color:var(--mut);font-size:14px;font-weight:500}
+  .larga6 td:first-child,.larga6 td:not(.n){grid-column:1/-1} .larga6 td:first-child::before,.larga6 td.vz{display:none}
+  .larga6 td:first-child small{display:inline;font-size:16px;margin-left:8px} .larga6 td:not(.n):not(:first-child){font-size:16px}
+}
+@media(max-width:400px){.est td:last-child{font-size:19px;padding-right:7px!important}.est thead th:last-child{padding-right:7px!important}}
+@media(max-width:345px){.est td:first-child,.est th:first-child{font-size:14px!important;padding-left:8px!important}.est thead th{font-size:12px}.est td:last-child{font-size:18px}}
+
+dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100% - 32px);border:0;border-radius:18px;padding:22px;color:var(--ink);background:#fff}
+dialog::backdrop{background:#23181599}
+dialog .pilha{gap:14px}
+#toast{position:fixed;left:50%;top:82px;box-shadow:0 6px 24px #0004;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;font-weight:600;z-index:9;text-align:center}
+#toast.verm{background:var(--verm)}
+
+@media(min-width:760px){
+  .acoes{grid-template-columns:repeat(3,1fr)} .acao,.acao:last-child{grid-column:auto;flex-direction:row;min-height:96px;gap:14px;font-size:20px;text-align:left}
+  .topo .dia{text-align:end} h1{font-size:34px}
+  .tipos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .est td{padding-block:9px} thead th{font-size:14px}
+  .estreita{max-width:760px}
+  nav{justify-content:center;grid-template-columns:repeat(3,200px)}
+}
+@media(min-width:1000px){.duas{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}}
+@media print{
+  @page{margin:0} body{background:#fff} nav,.pe,.barra,#toast,.nao-imp{display:none!important}
+  main,.larg,.cx{padding:0;border:0;max-width:none} .folhas{gap:0} .folhas img{border:0;break-after:page}
+}
+</style>
+</head>
+<body>
+<div id="app"><noscript>Este sistema precisa do JavaScript ligado no navegador.</noscript></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script id="nucleo">
+/* ===== Regras do estoque (sem tela). Tudo em caixas. ===== */
+const MARCAS = [
+  { id: 'bg', nome: 'Bom Gosto', produtos: [['bg400', '400g'], ['bg300', '300g'], ['bgcrak', 'Crakinha'], ['bgpal', 'Palito BG'], ['bgros', 'Rosca BG'], ['bgama', 'R. Amanteigado'], ['bgdoce', 'R. Doce']] },
+  { id: 'pr', nome: 'Princesinha', produtos: [['pr400', '400g'], ['pr300', '300g'], ['pr200', '200g'], ['prpal', 'Palito'], ['prros', 'Rosca']] }
+];
+const PRODUTOS = MARCAS.flatMap(m => m.produtos.map(([id, nome]) => ({ id, nome, marca: m.id, marcaNome: m.nome })));
+const PROD = Object.fromEntries(PRODUTOS.map(p => [p.id, p]));
+const nomeCompleto = p => p.marcaNome + ' ' + p.nome;
+const TIPOS = { inicial: 'Estoque inicial', entrada: 'Entrada', retirada: 'Retirada', ajuste: 'Ajuste' };
+const MAX = 99999;
+
+const fmtManaus = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Manaus', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+function agora(ts = Date.now()) {
+  const p = Object.fromEntries(fmtManaus.formatToParts(ts).map(x => [x.type, x.value]));
+  return { data: `${p.year}-${p.month}-${p.day}`, hora: `${p.hour}:${p.minute}` };
+}
+const dataBR = d => d.split('-').reverse().join('/');
+const somaDias = (d, n) => new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+const num = n => n.toLocaleString('pt-BR');
+const comSinal = n => n > 0 ? '+' + num(n) : n < 0 ? '−' + num(-n) : '0';
+const caixas = n => num(n) + (Math.abs(n) === 1 ? ' caixa' : ' caixas');
+const soma = o => Object.values(o).reduce((a, b) => a + b, 0);
+const chave = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+const qtdOk = q => /^\d+$/.test(String(q)) && Number(q) <= MAX;
+
+const novoEstado = () => ({ v: 1, movs: [], fechamentos: [], backupEm: 0 });
+const novoId = ts => ts.toString(36) + Math.random().toString(36).slice(2, 6);
+const ativos = e => e.movs.filter(m => !m.cancelado);
+const efeito = m => m.tipo === 'retirada' ? -1 : 1;
+const fechamentoDe = (e, data) => e.fechamentos.find(f => f.data === data && !f.reaberto);
+
+/* Movimento de um período. O inicial é sempre o saldo final do dia anterior. */
+function resumo(e, de, ate) {
+  const r = Object.fromEntries(PRODUTOS.map(p => [p.id, { inicial: 0, entradas: 0, retiradas: 0, ajustes: 0, atual: 0 }]));
+  for (const m of ativos(e)) {
+    if (m.data > ate) continue;
+    for (const id in m.itens) {
+      const q = m.itens[id], l = r[id];
+      l.atual += q * efeito(m);
+      if (m.data < de || m.tipo === 'inicial') l.inicial += q * efeito(m);
+      else l[{ entrada: 'entradas', retirada: 'retiradas', ajuste: 'ajustes' }[m.tipo]] += q;
+    }
+  }
+  return r;
+}
+const saldo = e => Object.fromEntries(Object.entries(resumo(e, '0000', '9999')).map(([id, l]) => [id, l.atual]));
+
+function vendedores(e) { // mais recentes primeiro, sem repetir
+  const v = new Map();
+  for (const m of [...ativos(e)].reverse()) if (m.vendedor && !v.has(chave(m.vendedor))) v.set(chave(m.vendedor), m.vendedor);
+  return [...v.values()];
+}
+function nomeVendedor(e, s) { // "joao" vira o "João" que já existe
+  s = String(s || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  return vendedores(e).find(v => chave(v) === chave(s)) || s;
+}
+function dataFutura(e, hoje) {
+  const d = [...ativos(e), ...e.fechamentos.filter(f => !f.reaberto)].map(x => x.data).sort().pop();
+  return d > hoje ? d : null;
+}
+function impedimento(e, data) {
+  const f = dataFutura(e, data);
+  if (f) return `A data deste aparelho está em ${dataBR(data)}, mas já existem registros em ${dataBR(f)}. Acerte a data do aparelho ou cancele o registro com data errada.`;
+  if (fechamentoDe(e, data)) return 'O dia já foi fechado. Reabra o dia para registrar.';
+  return '';
+}
+
+function registrar(e, { tipo, vendedor = '', itens }, ts = Date.now()) {
+  const { data } = agora(ts), imp = impedimento(e, data);
+  if (imp) return { erro: imp };
+  if (tipo === 'inicial' && ativos(e).length) return { erro: 'O estoque inicial já foi informado. Use “Adicionar entrada”.' };
+  const limpos = {}, s = saldo(e);
+  if (tipo === 'retirada') {
+    vendedor = nomeVendedor(e, vendedor);
+    if (!vendedor) return { erro: 'Escreva o nome do vendedor.', campo: 'vend' };
+  }
+  for (const p of PRODUTOS) {
+    const q = itens[p.id];
+    if (q === undefined || q === null || q === '' || Number(q) === 0) continue;
+    if (!qtdOk(q)) return { erro: `Confira a quantidade de ${nomeCompleto(p)}.`, campo: 'q-' + p.id };
+    if (tipo === 'retirada' && Number(q) > s[p.id]) return { erro: `${nomeCompleto(p)}: só tem ${caixas(s[p.id])} no estoque.`, campo: 'q-' + p.id };
+    limpos[p.id] = Number(q);
+  }
+  if (!Object.keys(limpos).length) return { erro: 'Coloque a quantidade de pelo menos um produto.' };
+  const mov = { id: novoId(ts), tipo, data, ts, itens: limpos };
+  if (tipo === 'retirada') mov.vendedor = vendedor;
+  e.movs.push(mov);
+  return { mov };
+}
+const podeCancelar = (e, m, hoje) => !m.cancelado && m.tipo !== 'ajuste' && m.data >= hoje && !fechamentoDe(e, m.data);
+function cancelar(e, id, ts = Date.now()) {
+  const m = e.movs.find(x => x.id === id);
+  if (!m || !podeCancelar(e, m, agora(ts).data)) return { erro: 'Este registro não pode mais ser cancelado.' };
+  const s = saldo(e);
+  for (const p in m.itens) if (s[p] - m.itens[p] * efeito(m) < 0) return { erro: `Não dá para cancelar: parte das caixas de ${nomeCompleto(PROD[p])} já saiu do estoque. Cancele a retirada primeiro.` };
+  m.cancelado = ts;
+  return { mov: m };
+}
+
+/* Último dia com movimento que ficou sem fechar (só enquanto hoje ainda não tem nada). */
+function diaPendente(e, hoje) {
+  const a = ativos(e);
+  if (a.some(m => m.data >= hoje) || e.fechamentos.some(f => !f.reaberto && f.data >= hoje)) return null;
+  const d = a.map(m => m.data).sort().pop();
+  return d && !fechamentoDe(e, d) ? d : null;
+}
+function fechar(e, data, contagem, justs, ts = Date.now()) {
+  const hoje = agora(ts).data, imp = impedimento(e, data);
+  if (imp) return { erro: imp };
+  if (data !== hoje && data !== diaPendente(e, hoje)) return { erro: 'Este dia não pode mais ser fechado.' };
+  const r = resumo(e, data, data), linhas = {}, ajuste = {};
+  for (const p of PRODUTOS) {
+    const l = r[p.id], c = contagem[p.id];
+    const x = { i: l.inicial, e: l.entradas, r: l.retiradas, s: l.atual, c: null };
+    if (c !== undefined && c !== null && c !== '') {
+      if (!qtdOk(c)) return { erro: `Confira a contagem de ${nomeCompleto(p)}.`, campo: 'c-' + p.id };
+      x.c = Number(c);
+      if (x.c !== x.s) {
+        x.j = String(justs[p.id] || '').trim().slice(0, 200);
+        if (!x.j) return { erro: `Escreva o motivo da diferença de ${nomeCompleto(p)}.`, campo: 'j-' + p.id };
+        ajuste[p.id] = x.c - x.s;
+      }
+    }
+    linhas[p.id] = x;
+  }
+  const f = { id: novoId(ts), data, ts, linhas };
+  e.fechamentos.push(f);
+  if (Object.keys(ajuste).length) e.movs.push({ id: novoId(ts), tipo: 'ajuste', data, ts, itens: ajuste, fech: f.id });
+  return { fech: f };
+}
+function reabrir(e, id, ts = Date.now()) {
+  const f = e.fechamentos.find(x => x.id === id);
+  if (!f || f.reaberto || f.data < agora(ts).data) return { erro: 'Este dia não pode mais ser reaberto.' };
+  f.reaberto = ts;
+  for (const m of e.movs) if (m.fech === id) m.cancelado = ts;
+  return { fech: f };
+}
+const divergencias = f => PRODUTOS.filter(p => f.linhas[p.id].c !== null && f.linhas[p.id].c !== f.linhas[p.id].s);
+const finalDe = l => l.c === null ? l.s : l.c;
+
+/* Lê dados gravados ou um backup e devolve só o que é válido. */
+function normalizar(o) {
+  if (!o || o.v !== 1 || !Array.isArray(o.movs) || !Array.isArray(o.fechamentos)) throw Error('formato');
+  const dia = d => { if (!/^\d{4}-\d\d-\d\d$/.test(d)) throw Error('data'); return d; };
+  const int = n => { if (!Number.isSafeInteger(n)) throw Error('número'); return n; };
+  const id = s => { if (!/^[a-z0-9]{1,40}$/.test(s)) throw Error('id'); return s; };
+  const e = novoEstado();
+  e.backupEm = int(o.backupEm || 0);
+  e.movs = o.movs.map(m => {
+    if (!Object.hasOwn(TIPOS, m.tipo)) throw Error('tipo');
+    const n = { id: id(m.id), tipo: m.tipo, data: dia(m.data), ts: int(m.ts), itens: {} };
+    for (const p in m.itens) { if (!Object.hasOwn(PROD, p) || (m.tipo !== 'ajuste' && m.itens[p] < 0)) throw Error('produto'); n.itens[p] = int(m.itens[p]); }
+    if (m.tipo === 'retirada') n.vendedor = String(m.vendedor || 'Sem nome').slice(0, 60);
+    if (m.fech) n.fech = id(m.fech);
+    if (m.cancelado) n.cancelado = int(m.cancelado);
+    return n;
+  });
+  e.fechamentos = o.fechamentos.map(f => {
+    const n = { id: id(f.id), data: dia(f.data), ts: int(f.ts), linhas: {} };
+    for (const p of PRODUTOS) {
+      const l = f.linhas[p.id];
+      n.linhas[p.id] = { i: int(l.i), e: int(l.e), r: int(l.r), s: int(l.s), c: l.c === null ? null : int(l.c) };
+      if (l.j) n.linhas[p.id].j = String(l.j).slice(0, 200);
+    }
+    if (f.reaberto) n.reaberto = int(f.reaberto);
+    return n;
+  });
+  if (Object.values(saldo(e)).some(q => q < 0)) throw Error('saldo negativo');
+  return e;
+}
+
+/* ===== Relatórios: uma descrição só, usada na tela, no CSV e no PDF. =====
+   coluna: k campo, t título, n número, s campo pequeno abaixo (vira coluna própria no CSV/PDF), x só no CSV/PDF */
+const C = {
+  data: { k: 'data', t: 'Data', s: 'hora', st: 'Hora' }, prod: { k: 'produto', t: 'Produto', s: 'marca', st: 'Marca' },
+  vend: { k: 'vendedor', t: 'Vendedor' }, cx: { k: 'caixas', t: 'Caixas', n: 1 }, sit: { k: 'situacao', t: 'Situação', x: 1 }
+};
+const RELS = [['entradas', 'Entradas'], ['retiradas', 'Retiradas'], ['vendedor', 'Retiradas por vendedor'], ['produto', 'Movimento por produto'], ['fechamentos', 'Fechamentos diários'], ['divergencias', 'Divergências']];
+function relatorio(tipo, e, f, hoje) {
+  const ps = PRODUTOS.filter(p => (!f.marca || p.marca === f.marca) && (!f.prod || tipo !== 'produto' || p.id === f.prod));
+  const noPer = x => x.data >= f.de && x.data <= f.ate;
+  const base = p => ({ produto: p.nome, marca: p.marcaNome });
+  const quando = x => ({ data: dataBR(x.data), hora: agora(x.ts).hora });
+  const ordem = (a, b) => a.data < b.data ? 1 : a.data > b.data ? -1 : b.ts - a.ts;
+  const vk = f.vend && chave(f.vend);
+  const r = { titulo: RELS.find(x => x[0] === tipo)[1], linhas: [], cols: [] };
+
+  if (tipo === 'entradas' || tipo === 'retiradas') {
+    const t = tipo.slice(0, -1);
+    r.titulo = 'Histórico de ' + tipo;
+    r.cols = t === 'entrada' ? [C.data, C.prod, C.cx, C.sit] : [C.data, C.vend, C.prod, C.cx, C.sit];
+    let tot = 0;
+    for (const m of e.movs.filter(m => m.tipo === t && noPer(m) && (!vk || t === 'entrada' || chave(m.vendedor) === vk)).sort(ordem))
+      for (const p of ps) if (m.itens[p.id]) {
+        if (!m.cancelado) tot += m.itens[p.id];
+        r.linhas.push({ ...quando(m), ...base(p), vendedor: m.vendedor, caixas: m.itens[p.id], canc: m.cancelado ? 1 : 0, situacao: m.cancelado ? 'Cancelado' : 'Válido' });
+      }
+    r.total = { data: 'Total', caixas: tot };
+  }
+  if (tipo === 'vendedor') {
+    r.cols = [C.vend, C.prod, { k: 'vezes', t: 'Retiradas', n: 1 }, C.cx];
+    const g = new Map();
+    for (const m of ativos(e)) if (m.tipo === 'retirada' && noPer(m) && (!vk || chave(m.vendedor) === vk)) for (const p of ps) if (m.itens[p.id]) {
+      const k = chave(m.vendedor), v = g.get(k) || g.set(k, { nome: m.vendedor, total: 0, movs: new Set(), prods: {} }).get(k);
+      const l = v.prods[p.id] ||= { vezes: 0, caixas: 0 };
+      l.vezes++; l.caixas += m.itens[p.id]; v.total += m.itens[p.id]; v.movs.add(m.id);
+    }
+    let tot = 0, vezes = 0;
+    for (const v of [...g.values()].sort((a, b) => b.total - a.total)) {
+      tot += v.total; vezes += v.movs.size;
+      r.linhas.push({ sub: 1, vendedor: v.nome, produto: 'Total', marca: '', vezes: v.movs.size, caixas: v.total });
+      for (const p of ps) if (v.prods[p.id]) r.linhas.push({ vendedor: v.nome, ...base(p), ...v.prods[p.id] });
+    }
+    r.total = { vendedor: 'Total geral', vezes, caixas: tot };
+  }
+  if (tipo === 'produto' && !f.prod) {
+    const s = resumo(e, f.de, f.ate), ks = ['inicial', 'entradas', 'retiradas', 'ajustes', 'atual'];
+    r.titulo = 'Movimentações por produto';
+    r.cols = [C.prod, ...['Estoque inicial', 'Entradas', 'Retiradas', 'Ajustes', 'Estoque final'].map((t, i) => ({ k: ks[i], t, n: 1, sinal: i === 3 }))];
+    if (ativos(e).some(m => m.data <= f.ate)) for (const p of ps) r.linhas.push({ ...base(p), ...s[p.id] });
+    r.total = { produto: 'Total', ...Object.fromEntries(ks.map(k => [k, ps.reduce((a, p) => a + s[p.id][k], 0)])) };
+  }
+  if (tipo === 'produto' && f.prod && ps.length) {
+    const p = ps[0], s = resumo(e, f.de, f.ate)[p.id];
+    r.titulo = 'Movimentações de ' + nomeCompleto(p);
+    r.cols = [C.data, { k: 'tipo', t: 'Movimento', s: 'quem', st: 'Vendedor ou motivo' }, { k: 'q', t: 'Caixas', n: 1, sinal: 1 }, { k: 'saldo', t: 'Saldo', n: 1 }];
+    let sd = s.atual;
+    for (const m of ativos(e).filter(m => noPer(m) && m.itens[p.id]).sort(ordem)) {
+      const q = m.itens[p.id] * efeito(m), fe = m.fech && e.fechamentos.find(x => x.id === m.fech);
+      r.linhas.push({ ...quando(m), tipo: TIPOS[m.tipo], quem: m.vendedor || (fe && fe.linhas[p.id].j) || '', q, saldo: sd });
+      sd -= q;
+    }
+    r.total = { data: 'Saldo final', saldo: s.atual };
+  }
+  if (tipo === 'fechamentos') {
+    r.cols = [{ ...C.data, link: 1 }, { k: 'e', t: 'Entradas', n: 1 }, { k: 'r', t: 'Retiradas', n: 1 }, { k: 'a', t: 'Ajustes', n: 1, sinal: 1 }, { k: 'f', t: 'Estoque final', n: 1 }, { k: 'situacao', t: 'Situação' }];
+    const T = fn => ps.reduce((a, p) => a + fn(p.id), 0);
+    const ls = e.fechamentos.filter(noPer).map(x => {
+      const l = x.linhas, d = divergencias(x).filter(p => ps.includes(p)).length, nc = ps.filter(p => l[p.id].c === null).length;
+      return { o: x, id: x.id, ...quando(x), canc: x.reaberto ? 1 : 0, e: T(i => l[i].e), r: T(i => l[i].r), a: T(i => finalDe(l[i]) - l[i].s), f: T(i => finalDe(l[i])), mal: d ? 1 : 0,
+        situacao: x.reaberto ? 'Reaberto às ' + agora(x.reaberto).hora : (d ? d + (d > 1 ? ' divergências' : ' divergência') : 'Sem divergência') + (nc ? `, ${nc} sem contar` : '') };
+    });
+    for (const d of new Set(ativos(e).filter(noPer).map(m => m.data))) if (!fechamentoDe(e, d)) {
+      const s = resumo(e, d, d);
+      ls.push({ o: { data: d, ts: 0 }, data: dataBR(d), hora: '', e: T(i => s[i].entradas), r: T(i => s[i].retiradas), a: T(i => s[i].ajustes), f: T(i => s[i].atual), situacao: d === hoje ? 'Em aberto' : 'Não foi fechado' });
+    }
+    r.linhas = ls.sort((a, b) => ordem(a.o, b.o));
+  }
+  if (tipo === 'divergencias') {
+    r.titulo = 'Divergências de estoque';
+    r.cols = [C.data, C.prod, { k: 's', t: 'Sistema', n: 1 }, { k: 'c', t: 'Contado', n: 1 }, { k: 'd', t: 'Diferença', n: 1, sinal: 1 }, { k: 'j', t: 'Justificativa' }];
+    for (const x of e.fechamentos.filter(x => !x.reaberto && noPer(x)).sort(ordem)) for (const p of divergencias(x)) if (ps.includes(p)) {
+      const l = x.linhas[p.id]; r.linhas.push({ ...quando(x), ...base(p), s: l.s, c: l.c, d: l.c - l.s, j: l.j });
+    }
+    r.total = { data: 'Total', d: r.linhas.reduce((a, l) => a + l.d, 0) };
+  }
+  return r;
+}
+function relFechamento(f) {
+  const cols = [C.prod, ...[['i', 'Estoque inicial'], ['e', 'Entradas'], ['r', 'Retiradas'], ['s', 'Sistema'], ['c', 'Contado'], ['d', 'Diferença']].map(([k, t]) => ({ k, t, n: 1, sinal: k === 'd' })), { k: 'j', t: 'Justificativa' }];
+  const linhas = PRODUTOS.map(p => { const l = f.linhas[p.id]; return { produto: p.nome, marca: p.marcaNome, ...l, c: l.c === null ? 'não contado' : l.c, d: l.c === null ? '' : l.c - l.s, j: l.j || '' }; });
+  const t = k => PRODUTOS.reduce((a, p) => a + f.linhas[p.id][k], 0);
+  return { titulo: 'Fechamento de ' + dataBR(f.data), cols, linhas, total: { produto: 'Total', i: t('i'), e: t('e'), r: t('r'), s: t('s'), d: PRODUTOS.reduce((a, p) => a + finalDe(f.linhas[p.id]) - f.linhas[p.id].s, 0) } };
+}
+const colsPlanas = r => r.cols.flatMap(c => c.s ? [{ ...c, s: 0 }, { k: c.s, t: c.st }] : [c]);
+function tabelaTexto(r, sep) {
+  const cel = v => {
+    v = v === undefined || v === null ? '' : v;
+    if (typeof v === 'number') return String(v);
+    v = String(v); if (/^[=+\-@\t]/.test(v)) v = "'" + v; // não deixa a planilha ler nome como fórmula
+    return sep === '\t' ? v.replace(/[\t\r\n]+/g, ' ') : /[";\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  };
+  const cs = colsPlanas(r);
+  return [cs.map(c => cel(c.t)), ...r.linhas.filter(l => !l.sub).map(l => cs.map(c => cel(l[c.k])))].map(l => l.join(sep)).join('\r\n');
+}
+function textoFechamento(f) {
+  let t = `*CD Manaus: fechamento de ${dataBR(f.data)}*\nFechado às ${agora(f.ts).hora}. Quantidades em caixas.\n`;
+  for (const m of MARCAS) {
+    const ps = PRODUTOS.filter(p => p.marca === m.id);
+    t += `\n*${m.nome}: ${num(ps.reduce((a, p) => a + finalDe(f.linhas[p.id]), 0))}*\n`;
+    for (const p of ps) { const l = f.linhas[p.id]; t += `${p.nome}: ${num(finalDe(l))}${l.e || l.r ? ` (entrou ${num(l.e)}, saiu ${num(l.r)})` : ''}\n`; }
+  }
+  const d = divergencias(f);
+  t += d.length ? '\n*Divergências*\n' + d.map(p => { const l = f.linhas[p.id]; return `${nomeCompleto(p)}: sistema ${num(l.s)}, contado ${num(l.c)} (${comSinal(l.c - l.s)}). ${l.j}`; }).join('\n') : '\nSem divergências.';
+  return t;
+}
+</script>
+<script id="tela">
+{
+/* ===== Gravação no aparelho ===== */
+const K = 'cdmanaus:v1', KA = 'cdmanaus:antes', KR = 'cdmanaus:rascunho';
+const ls = {
+  ler(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  gravar(k, v) { try { localStorage.setItem(k, v); return localStorage.getItem(k) === v; } catch { return false; } },
+  tirar(k) { try { localStorage.removeItem(k); } catch { } }
+};
+const grava = ls.gravar(K + ':teste', '1'); ls.tirar(K + ':teste');
+let danificado = false;
+function carregar() {
+  const raw = ls.ler(K);
+  danificado = false;
+  if (!raw) return novoEstado();
+  try { return normalizar(JSON.parse(raw)); } catch { danificado = true; return novoEstado(); }
+}
+let E = carregar();
+/* Toda mudança relê o que está gravado, aplica e grava. Se não gravar, não vale. */
+function mutar(fn) {
+  if (!grava) return { erro: 'Este navegador não está deixando guardar os dados. Abra o link no Chrome ou no Safari, fora da janela anônima.' };
+  const e = carregar();
+  if (danificado) return { erro: 'Os dados guardados estão danificados. Abra Backup e restaure uma cópia.' };
+  const r = fn(e) || {};
+  if (r.erro) { E = e; return r; }
+  if (!ls.gravar(K, JSON.stringify(e))) return { erro: 'Não foi possível guardar: a memória do navegador encheu. Faça um backup.' };
+  E = e;
+  return r;
+}
+
+/* ===== Apoio ===== */
+const $ = id => document.getElementById(id), app = $('app'), dlg = $('dlg');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const naMoldura = window.top !== window;
+let dl = null;
+window.claude?.use?.('downloads').then(d => { dl = d; if (dl && $('bkarq')) $('bkarq').hidden = false; }).catch(() => { });
+const IC = {
+  entrada: '<path d="M12 3v11m-5-5 5 5 5-5"/><path d="M3 15v5h18v-5"/>', retirada: '<path d="M12 14V3M7 8l5-5 5 5"/><path d="M3 15v5h18v-5"/>',
+  fechar: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 13l2.5 2.5 4.5-5"/>', volta: '<path d="m15 5-7 7 7 7"/>', ok: '<circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/>',
+  estoque: '<path d="m3 8 9-5 9 5v9l-9 5-9-5z"/><path d="m3 8 9 5 9-5M12 13v9"/>', relatorios: '<path d="M4 20V10m6 10V4m6 16v-7m5 7H2"/>', backup: '<path d="M5 3h11l4 4v14H5z"/><path d="M8 3v6h7V3M8 21v-7h8v7"/>'
+};
+const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+let tT;
+function toast(msg, mau) { const t = $('toast'); t.textContent = msg; t.className = mau ? 'verm' : ''; t.hidden = false; clearTimeout(tT); tT = setTimeout(() => { t.hidden = true; }, mau ? 6000 : 3500); }
+function perguntar(titulo, texto, botoes) { // devolve o valor do botão tocado
+  dlg.innerHTML = `<form method="dialog" class="pilha"><h2>${esc(titulo)}</h2>${texto ? `<p>${esc(texto)}</p>` : ''}${botoes.map(([v, t, c]) => `<button type="button" class="bt g ${c || ''}" data-v="${v}">${esc(t)}</button>`).join('')}</form>`;
+  dlg.showModal();
+  return new Promise(ok => { dlg.onclick = ev => { const b = ev.target.closest('[data-v]'); if (b) { dlg.onclose = null; dlg.close(); ok(b.dataset.v); } }; dlg.onclose = () => ok(''); });
+}
+async function copiar(txt, aviso = 'Copiado. Agora é só colar.') {
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch {
+    const t = document.createElement('textarea'); t.value = txt; (dlg.open ? dlg : document.body).append(t); t.select();
+    try { ok = document.execCommand('copy'); } catch { } t.remove();
+  }
+  toast(ok ? aviso : 'Não copiou sozinho. Segure o dedo no texto e toque em Copiar.', !ok);
+  return ok;
+}
+/* true: salvou ou a pessoa recusou; false: aqui não dá para salvar arquivo */
+async function salvarArquivo(filename, data, mime) {
+  if (dl) try { await dl.save({ filename, data }); toast('Arquivo salvo.'); return 'salvo'; } catch (e) { if (e?.code === 'declined') return 'recusado'; if (e?.code === 'rate_limited') { toast('Espere um pouco e tente de novo.', 1); return 'recusado'; } }
+  if (naMoldura) return '';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: mime })); a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000); toast('Arquivo salvo.');
+  return 'salvo';
+}
+const extenso = d => { const s = new Date(d + 'T12:00:00Z').toLocaleDateString('pt-BR', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); return s[0].toUpperCase() + s.slice(1); };
+const carimbo = () => { const a = agora(); return a.data + '-' + a.hora.replace(':', 'h'); };
+const itensTxt = m => PRODUTOS.filter(p => m.itens[p.id]).map(p => `${p.nome}${p.marca === 'pr' ? ' (Princesinha)' : ' (Bom Gosto)'}: ${m.tipo === 'ajuste' ? comSinal(m.itens[p.id]) : num(m.itens[p.id])}`).join(' · ');
+
+/* ===== Navegação ===== */
+const ABAS = ['estoque', 'relatorios', 'backup'], LANC = ['entrada', 'retirada', 'inicial'];
+let V = '', hoje = agora().data, feito = null, folhas = null;
+/* rascunho: o que foi digitado e ainda não gravado (lançamento e contagem são separados) */
+let R = { lanc: null, fech: null };
+try { const r = JSON.parse(ls.ler(KR)); if (r) R = { lanc: r.lanc?.data === hoje ? r.lanc : null, fech: r.fech || null }; } catch { }
+const guardaR = () => ls.gravar(KR, JSON.stringify(R));
+const temLanc = () => R.lanc && (R.lanc.vend || Object.values(R.lanc.itens).some(q => Number(q)));
+const F = { tipo: 'retiradas', per: '7', de: '', ate: '', vend: '', marca: '', prod: '' };
+let mais = 300;
+
+function ir(v, troca) {
+  if (LANC.includes(v)) {
+    const imp = impedimento(E, hoje);
+    if (fechamentoDe(E, hoje)) return diaFechado();
+    if (imp) return perguntar('Confira a data', imp, [['x', 'Entendi']]);
+    if (v === 'inicial' && ativos(E).length) v = 'entrada';
+    if (R.lanc?.view !== v) R.lanc = { view: v, data: hoje, vend: '', itens: {} };
+  }
+  if (v === 'fechar') {
+    if (fechamentoDe(E, hoje)) return diaFechado();
+    const imp = impedimento(E, hoje); if (imp) return perguntar('Confira a data', imp, [['x', 'Entendi']]);
+    const dia = diaPendente(E, hoje) && diaAlvo === 'pendente' ? diaPendente(E, hoje) : hoje;
+    if (R.fech?.dia !== dia) R.fech = { dia, cont: {}, just: {} };
+  }
+  /* só as abas entram no histórico; formulários e avisos são trocados, para o "voltar" do celular não ficar em círculo */
+  try { if (location.hash.slice(1) !== v) { if (troca || !ABAS.includes(V)) location.replace('#' + v); else location.hash = v; } } catch { }
+  const abrindo = !V; if ($('toast').className) $('toast').hidden = true; // erro antigo não segue para a próxima tela
+  V = v;
+  if (v === 'pronto') { trava = true; setTimeout(() => { trava = false; }, 500); } // o 2º toque de um toque duplo não fecha a confirmação
+  pinta(); scrollTo(0, 0);
+  if (!abrindo) app.querySelector('h1')?.focus({ preventScroll: true });
+}
+let diaAlvo = 'hoje';
+async function sair(v = 'estoque') { // sai de um formulário sem perder nada por engano
+  if (LANC.includes(V) && temLanc()) {
+    const nome = V === 'retirada' ? 'retirada' : 'entrada';
+    if (await perguntar(`A ${nome} ainda não foi registrada`, 'Se sair agora, as quantidades digitadas serão apagadas.', [['', 'Continuar preenchendo', 'f azul'], ['s', 'Sair sem registrar']]) !== 's') return;
+  }
+  if (LANC.includes(V)) { R.lanc = null; guardaR(); }
+  ir(v);
+}
+async function diaFechado() {
+  const f = fechamentoDe(E, hoje);
+  const r = await perguntar(`O dia já foi fechado às ${agora(f.ts).hora}`, 'Para registrar mais alguma coisa hoje, reabra o dia e depois feche de novo. A contagem e os ajustes deste fechamento serão desfeitos.', [['', 'Deixar fechado', 'f azul'], ['ver', 'Ver o fechamento'], ['re', 'Reabrir o dia']]);
+  if (r === 'ver') { feito = { f: f.id }; ir('pronto'); }
+  if (r === 're') { const x = mutar(e => reabrir(e, f.id)); toast(x.erro || 'Dia reaberto.', x.erro); ir('estoque'); }
+}
+
+/* ===== Telas ===== */
+const cab = (cor, titulo) => `<header class="barra ${cor}"><div class="larg"><button class="voltar" data-a="sair">${ic('volta')}Voltar</button><h1 tabindex="-1">${titulo}</h1></div></header>`;
+const nav = () => `<nav aria-label="Telas">${[['estoque', 'Estoque'], ['relatorios', 'Relatórios'], ['backup', 'Backup']].map(([v, t]) => `<button data-a="ir" data-v="${v}" ${V === v ? 'aria-current="page"' : ''}>${ic(v)}${t}</button>`).join('')}</nav>`;
+const topo = (t, p, extra = '') => `<header class="topo"><div class="larg"><div><h1 tabindex="-1">${t}</h1><p>${p}</p></div>${extra}</div></header>`;
+
+function avisos() {
+  let h = '';
+  if (!grava) h += `<div class="aviso verm" role="alert"><p>Atenção: este navegador não guarda os dados. Abra o link no Chrome ou no Safari, fora da janela anônima.</p></div>`;
+  if (danificado) h += `<div class="aviso verm" role="alert"><p>Os dados guardados neste aparelho estão danificados. Restaure o último backup.</p><button class="bt" data-a="ir" data-v="backup">Abrir backup</button></div>`;
+  const fut = dataFutura(E, hoje);
+  if (fut) h += `<div class="aviso verm" role="alert"><p>${esc(impedimento(E, hoje))}</p></div>`;
+  const pen = diaPendente(E, hoje);
+  if (pen) h += `<div class="aviso azul"><p>O dia ${dataBR(pen)} não foi fechado. Se ainda não mexeu no estoque hoje, conte as caixas e feche agora.</p><button class="bt f azul" data-a="fecharpend">Fechar o dia ${dataBR(pen).slice(0, 5)}</button></div>`;
+  const a = ativos(E), ref = E.backupEm || a[0]?.ts;
+  if (ref && Date.now() - ref > 7 * 864e5) h += `<div class="aviso"><p>${E.backupEm ? `O último backup foi em ${dataBR(agora(E.backupEm).data)}.` : 'Ainda não foi feito nenhum backup.'} Faça um para não perder os dados.</p><button class="bt" data-a="ir" data-v="backup">Fazer backup</button></div>`;
+  return h;
+}
+function tabelaEstoque(de = hoje, sistema) {
+  const s = resumo(E, de, de), z = (n, c = '') => `<td class="${n ? c : 'z'}">${num(n)}</td>`;
+  return `<table class="est"><thead><tr><th scope="col">Produto</th><th scope="col">Estoque inicial</th><th scope="col">Entradas</th><th scope="col">Retiradas</th><th scope="col">${sistema ? 'Saldo do dia' : 'Estoque atual'}</th></tr></thead>` + MARCAS.map(m => {
+    const ps = PRODUTOS.filter(p => p.marca === m.id);
+    return `<tbody class="${m.id}"><tr class="marca"><th colspan="5" scope="rowgroup"><div><span>${m.nome}</span><span>${caixas(ps.reduce((a, p) => a + s[p.id].atual, 0))}</span></div></th></tr>` +
+      ps.map(p => { const l = s[p.id]; return `<tr><td>${p.nome}${l.ajustes ? `<small>Ajuste ${comSinal(l.ajustes)}</small>` : ''}</td>${z(l.inicial)}${z(l.entradas, 'ent')}${z(l.retiradas, 'ret')}<td>${num(l.atual)}</td></tr>`; }).join('') + '</tbody>';
+  }).join('') + '</table>';
+}
+function listaMovs(movs, comBotao) {
+  if (!movs.length) return '<p class="mut">Nenhum registro ainda.</p>';
+  const cor = { retirada: 'verm', ajuste: 'azul' };
+  return `<ul class="movs">${movs.map(m => `<li class="${cor[m.tipo] || 'verde'} ${m.cancelado ? 'canc' : ''}"><span>${m.data !== hoje ? dataBR(m.data) + ' ' : ''}${agora(m.ts).hora} <b>${m.cancelado ? 'Cancelado: ' + TIPOS[m.tipo].toLowerCase() : TIPOS[m.tipo]}</b>${m.vendedor ? ' de ' + esc(m.vendedor) : ''}</span>${comBotao && podeCancelar(E, m, hoje) ? `<button class="bt p" data-a="cancelar" data-id="${m.id}">Cancelar</button>` : '<span></span>'}<span class="q">${esc(itensTxt(m))}</span></li>`).join('')}</ul>`;
+}
+const relogio = () => { const a = agora(); return `${extenso(a.data)}<br>Manaus, <b>${a.hora}</b>`; };
+
+const TELA = {
+  estoque() {
+    const f = fechamentoDe(E, hoje), zero = !ativos(E).length && !danificado;
+    const doDia = E.movs.filter(m => m.data >= hoje).reverse();
+    return topo('CD Manaus', 'Princesinha &amp; Bom Gosto', `<p class="dia" id="relogio">${relogio()}</p>`) + `<main class="larg pilha">${avisos()}
+      <div class="acoes"><button class="acao verde" data-a="ir" data-v="entrada">${ic('entrada')}<span>Adicionar entrada</span></button><button class="acao verm" data-a="ir" data-v="retirada">${ic('retirada')}<span>Registrar retirada</span></button><button class="acao azul" data-a="fecharhoje">${ic('fechar')}<span>${f ? `Dia fechado<small>às ${agora(f.ts).hora}. Toque para ver.</small>` : 'Fechar o dia'}</span></button></div>
+      ${zero ? `<div class="aviso"><p>O estoque está zerado. Comece informando quantas caixas já existem no depósito.</p><button class="bt" data-a="ir" data-v="inicial">Informar estoque inicial</button></div>` : ''}
+      <div class="pilha duas"><section class="cx semp" aria-label="Estoque de hoje, em caixas">${tabelaEstoque()}</section>
+      <section class="cx"><h2>Registros de hoje</h2>${listaMovs(doDia, true)}</section></div></main>` + nav();
+  },
+  form() {
+    const ret = V === 'retirada', r = R.lanc, s = saldo(E), vs = ret ? vendedores(E).slice(0, 12) : [];
+    const [cor, tit, bot] = { entrada: ['verde', 'Adicionar entrada', 'Registrar entrada'], retirada: ['verm', 'Registrar retirada', 'Registrar retirada'], inicial: ['verde', 'Estoque inicial', 'Salvar estoque inicial'] }[V];
+    return cab(cor, tit) + `<main class="larg estreita pilha ${cor}">
+      ${ret ? `<section class="cx"><label class="r" for="vend">Nome do vendedor</label><input type="text" id="vend" autocomplete="off" autocapitalize="words" maxlength="60" value="${esc(r.vend)}" placeholder="Quem está levando as caixas?">${vs.length ? `<div class="chips">${vs.map(v => `<button type="button" class="chip" data-a="vend" data-v="${esc(v)}" aria-pressed="${chave(v) === chave(r.vend)}">${esc(v)}</button>`).join('')}</div>` : ''}</section>` : ''}
+      <p class="mut">${{ entrada: 'Coloque quantas caixas chegaram de cada produto. Deixe em branco o que não chegou.', retirada: 'Coloque quantas caixas estão saindo de cada produto.', inicial: 'Conte e coloque quantas caixas de cada produto já existem no depósito hoje.' }[V]}</p>
+      ${MARCAS.map(m => `<section class="cx semp" style="gap:0"><h2 class="faixa ${m.id}">${m.nome}</h2>${PRODUTOS.filter(p => p.marca === m.id).map(p => { const d = ret && !s[p.id] ? 'disabled' : ''; return `<div class="it" id="i-${p.id}"><label for="q-${p.id}"><b>${p.nome}</b><span>${d ? 'Sem estoque' : 'Tem ' + caixas(s[p.id])}</span></label><div class="pas"><button type="button" data-a="passo" data-p="${p.id}" data-n="-1" aria-label="Tirar uma caixa de ${esc(nomeCompleto(p))}" ${d}>−</button><input type="text" id="q-${p.id}" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" placeholder="0" value="${esc(r.itens[p.id])}" ${d}><button type="button" data-a="passo" data-p="${p.id}" data-n="1" aria-label="Somar uma caixa de ${esc(nomeCompleto(p))}" ${d}>+</button></div><p class="larga er-m" id="e-${p.id}" hidden></p></div>`; }).join('')}</section>`).join('')}
+      </main><div class="pe ${cor}"><div class="larg estreita"><p id="tot"></p><button class="bt f g" data-a="registrar">${bot}</button></div></div>`;
+  },
+  fechar() {
+    const d = R.fech.dia, s = resumo(E, d, d), T = k => PRODUTOS.reduce((a, p) => a + s[p.id][k], 0);
+    const movs = E.movs.filter(m => m.data === d && !m.cancelado).reverse();
+    return cab('azul', 'Fechar o dia') + `<main class="larg estreita pilha azul">
+      <section class="cx"><h2>${extenso(d)}</h2><div class="nums"><div class="verde"><b>${num(T('entradas'))}</b>entraram</div><div class="verm"><b>${num(T('retiradas'))}</b>saíram</div><div class="azul"><b>${num(T('atual'))}</b>no estoque</div></div></section>
+      <section class="cx semp" aria-label="Resumo do dia, em caixas">${tabelaEstoque(d, 1)}</section>
+      <section class="cx"><h2>Entradas e retiradas do dia</h2>${listaMovs(movs)}</section>
+      <section class="cx"><h2>Conte as caixas</h2><p>Conte cada produto no depósito. Se a quantidade for igual à do sistema, toque em <b>Está certo</b>. Se for diferente, escreva quantas você contou.</p></section>
+      ${MARCAS.map(m => `<section class="cx semp" style="gap:0"><h2 class="faixa ${m.id}">${m.nome}</h2>${PRODUTOS.filter(p => p.marca === m.id).map(p => `<div class="it" id="i-${p.id}"><label for="c-${p.id}"><b>${p.nome}</b><span>Sistema: ${num(s[p.id].atual)}</span></label><div class="conta"><input type="text" id="c-${p.id}" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" placeholder="Contei" value="${esc(R.fech.cont[p.id])}"><button type="button" class="bt" data-a="certo" data-p="${p.id}" aria-label="${esc(nomeCompleto(p))} está certo">Está certo</button></div>
+        <p class="larga" id="e-${p.id}" hidden></p><div class="larga" id="w-${p.id}" hidden><label for="j-${p.id}">Por que está diferente?</label><input type="text" id="j-${p.id}" maxlength="200" autocomplete="off" value="${esc(R.fech.just[p.id])}" placeholder="Escreva ou toque em um motivo"><div class="chips">${['Avaria', 'Vencido', 'Erro de contagem', 'Faltou registrar'].map(j => `<button type="button" class="chip" data-a="just" data-p="${p.id}" data-v="${j}">${j}</button>`).join('')}</div></div></div>`).join('')}</section>`).join('')}
+      </main><div class="pe azul"><div class="larg estreita"><p id="tot"></p><button class="bt f g" data-a="fechardia">Salvar fechamento</button></div></div>`;
+  },
+  pronto() {
+    if (feito.f) {
+      const f = E.fechamentos.find(x => x.id === feito.f), d = divergencias(f), txt = textoFechamento(f);
+      return cab('azul', 'Fechamento') + `<main class="larg estreita pilha azul"><div class="feito">${ic('ok')}<h2>${extenso(f.data)}</h2><p>Fechado às ${agora(f.ts).hora}. ${d.length ? d.length + (d.length > 1 ? ' divergências ajustadas.' : ' divergência ajustada.') : 'Sem divergências.'}</p><p>O próximo dia começa com <b>${caixas(PRODUTOS.reduce((a, p) => a + finalDe(f.linhas[p.id]), 0))}</b>.</p></div>
+        <a class="bt zap g" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">Enviar resumo pelo WhatsApp</a>
+        <div class="lin cheia"><button class="bt" data-a="copiaresumo">Copiar resumo</button><button class="bt" data-a="ir" data-v="backup">Fazer backup</button><button class="bt" data-a="pdf">Imprimir ou PDF</button></div>
+        <section class="cx semp">${tabelaRel(relFechamento(f))}</section></main><div class="pe azul"><div class="larg estreita"><button class="bt f g" data-a="ir" data-v="estoque">Pronto</button></div></div>`;
+    }
+    const m = E.movs.find(x => x.id === feito.m), cor = m.tipo === 'retirada' ? 'verm' : 'verde';
+    return cab(cor, TIPOS[m.tipo]) + `<main class="larg estreita pilha ${cor}"><div class="feito">${ic('ok')}<h2>${{ entrada: 'Entrada registrada', retirada: 'Retirada registrada', inicial: 'Estoque inicial salvo' }[m.tipo]}</h2><p>${dataBR(m.data)} às ${agora(m.ts).hora}${m.vendedor ? ', ' + esc(m.vendedor) : ''}</p></div>
+      <section class="cx semp">${tabelaRel({ cols: [C.prod, C.cx], linhas: PRODUTOS.filter(p => m.itens[p.id]).map(p => ({ produto: p.nome, marca: p.marcaNome, caixas: m.itens[p.id] })), total: { produto: 'Total', caixas: soma(m.itens) } })}</section>
+      <button class="bt" data-a="cancelar" data-id="${m.id}">Errei, cancelar este registro</button></main><div class="pe ${cor}"><div class="larg estreita"><button class="bt f g" data-a="ir" data-v="estoque">Pronto</button></div></div>`;
+  },
+  relatorios() {
+    const op = (v, t, s) => `<option value="${esc(v)}" ${v === s ? 'selected' : ''}>${esc(t)}</option>`;
+    return topo('Relatórios', 'Quantidades em caixas') + `<main class="larg pilha">
+      <div class="tipos nao-imp" role="group" aria-label="Tipo de relatório">${RELS.map(([k, t]) => `<button data-a="rel" data-v="${k}" aria-pressed="${F.tipo === k}">${t}</button>`).join('')}</div>
+      <section class="cx nao-imp"><div class="filt">
+        <label>Período<select id="f-per">${[['hoje', 'Hoje'], ['ontem', 'Ontem'], ['7', 'Últimos 7 dias'], ['mes', 'Este mês'], ['tudo', 'Desde o começo'], ['datas', 'Escolher datas']].map(([v, t]) => op(v, t, F.per)).join('')}</select></label>
+        <label id="l-de" ${F.per === 'datas' ? '' : 'hidden'}>De<input type="date" id="f-de" value="${F.de}"></label><label id="l-ate" ${F.per === 'datas' ? '' : 'hidden'}>Até<input type="date" id="f-ate" value="${F.ate}"></label>
+        <label>Marca<select id="f-marca">${op('', 'Todas', F.marca)}${MARCAS.map(m => op(m.id, m.nome, F.marca)).join('')}</select></label>
+        ${['retiradas', 'vendedor'].includes(F.tipo) ? `<label>Vendedor<select id="f-vend">${op('', 'Todos', F.vend)}${vendedores(E).sort((a, b) => a.localeCompare(b, 'pt-BR')).map(v => op(v, v, F.vend)).join('')}</select></label>` : ''}
+        ${F.tipo === 'produto' ? `<label>Produto<select id="f-prod">${op('', 'Todos', F.prod)}${PRODUTOS.map(p => op(p.id, nomeCompleto(p), F.prod)).join('')}</select></label>` : ''}
+      </div></section>
+      <div class="lin cheia nao-imp"><button class="bt" data-a="csv">Exportar CSV</button><button class="bt" data-a="pdf">Imprimir ou PDF</button></div>
+      <section class="cx semp" id="res"></section></main>` + nav();
+  },
+  folhas() {
+    return cab('', 'Imprimir ou PDF') + `<main class="larg estreita pilha azul"><section class="cx nao-imp">${dl || !naMoldura ? `<div class="lin cheia"><button class="bt f" data-a="salvapdf">Salvar PDF</button>${naMoldura ? '' : '<button class="bt" data-a="imprimir">Imprimir</button>'}</div>` : ''}
+      <p>${dl || !naMoldura ? 'Também dá para enviar como foto: ' : 'Para enviar ou guardar: '}segure o dedo na folha abaixo e toque em <b>Compartilhar</b> ou <b>Salvar imagem</b>. No computador, clique com o botão direito.</p></section>
+      <div class="folhas">${folhas.pgs.map((p, i) => `<img src="${p.url}" alt="${esc(folhas.titulo)}, página ${i + 1} de ${folhas.pgs.length}">`).join('')}</div></main>`;
+  },
+  backup() {
+    const n = ativos(E).length;
+    return topo('Backup', 'Cópia de segurança dos dados') + `<main class="larg estreita pilha azul">${avisos()}
+      <section class="cx"><h2>Fazer backup</h2><p>Os dados ficam guardados <b>só neste aparelho e neste navegador</b>. Se o histórico do navegador for apagado ou o aparelho for trocado, só o backup traz tudo de volta.</p>
+        <p class="mut">${E.backupEm ? 'Último backup: ' + dataBR(agora(E.backupEm).data) + ' às ' + agora(E.backupEm).hora : 'Nenhum backup feito ainda.'}</p>
+        <button class="bt f g" data-a="bkarq" ${naMoldura && !dl ? 'hidden' : ''} id="bkarq">Salvar arquivo de backup</button>
+        <button class="bt ${naMoldura && !dl ? 'f g' : ''}" data-a="bkcop" id="bkcop">Copiar backup</button><p class="peq mut">Depois de copiar, cole em uma conversa do WhatsApp ou em um e-mail e envie para você mesmo.</p>
+        <label class="peq" for="bktxt">Texto do backup</label><textarea id="bktxt" readonly rows="3"></textarea></section>
+      <section class="cx"><h2>Restaurar backup</h2><p>Use para recuperar os dados neste aparelho ou passar para outro.</p>
+        <label class="bt" for="bkfile">Escolher arquivo de backup</label><input type="file" id="bkfile" accept=".json,.txt,application/json,text/plain" style="position:absolute;opacity:0;width:1px;height:1px">
+        <label for="bkcola">Ou cole aqui o texto do backup</label><textarea id="bkcola" rows="3" spellcheck="false"></textarea><button class="bt" data-a="bkcola">Restaurar texto colado</button>
+        ${ls.ler(KA) ? '<button class="bt" data-a="desfaz">Voltar aos dados de antes da última troca</button>' : ''}</section>
+      <section class="cx"><h2>Começar do zero</h2><p>Apaga todos os registros deste aparelho. Use depois de treinar no sistema.</p><label for="zera">Para confirmar, escreva ZERAR</label><input type="text" id="zera" autocomplete="off" autocapitalize="characters"><button class="bt" data-a="zerar" ${n || danificado ? '' : 'disabled'}>Apagar tudo</button></section></main>` + nav();
+  }
+};
+function celula(c, l) {
+  let v = l[c.k];
+  if (typeof v === 'number') v = c.sinal ? comSinal(v) : num(v);
+  v = `<span>${esc(v)}</span>`;
+  if (c.link && l.id) v = `<button class="lk" data-a="verfech" data-id="${l.id}">${v}</button>`;
+  const mau = (c.sinal && l[c.k] < 0 && c.k !== 'q') || (c.k === 'situacao' && l.mal);
+  return `<td data-l="${c.t}" class="${c.n ? 'n' : ''} ${mau ? 'mal' : ''} ${(l[c.k] ?? '') === '' ? 'vz' : ''}">${v}${c.s && l[c.s] ? `<small>${esc(l[c.s])}${l.canc && c.k === 'data' && !l.id ? ', cancelado' : ''}</small>` : ''}</td>`;
+}
+function tabelaRel(r) {
+  const cs = r.cols.filter(c => !c.x);
+  if (!r.linhas.length) return '<p style="padding:24px 16px" class="mut">Nada encontrado neste período.</p>';
+  return `<div class="rol"><table class="rel ${cs.length > 4 ? 'larga6' : ''}"><thead><tr>${cs.map(c => `<th scope="col" class="${c.n ? 'n' : ''}">${c.t}</th>`).join('')}</tr></thead><tbody>${r.linhas.slice(0, mais).map(l => `<tr class="${l.sub ? 'sub' : ''} ${l.canc ? 'canc' : ''}">${cs.map(c => celula(c, l)).join('')}</tr>`).join('')}</tbody>${r.total ? `<tfoot><tr>${cs.map(c => celula(c, r.total)).join('')}</tr></tfoot>` : ''}</table></div>` +
+    (r.linhas.length > mais ? `<div style="padding:12px 16px"><button class="bt" data-a="mais">Mostrar mais (${num(r.linhas.length - mais)})</button></div>` : '');
+}
+function filtro() {
+  const p = { hoje: [hoje, hoje], ontem: [somaDias(hoje, -1), somaDias(hoje, -1)], 7: [somaDias(hoje, -6), hoje], mes: [hoje.slice(0, 8) + '01', hoje], tudo: ['0000-01-01', '9999-12-31'], datas: [F.de || '0000-01-01', F.ate || '9999-12-31'] }[F.per];
+  return { de: p[0], ate: p[1], marca: F.marca, vend: ['retiradas', 'vendedor'].includes(F.tipo) ? F.vend : '', prod: F.tipo === 'produto' ? F.prod : '' };
+}
+function relAtual() {
+  if (V === 'pronto') { const f = E.fechamentos.find(x => x.id === feito.f), r = relFechamento(f); r.info = `Fechado às ${agora(f.ts).hora}`; return r; }
+  const f = filtro(), r = relatorio(F.tipo, E, f, hoje);
+  const per = F.per === 'tudo' || (F.per === 'datas' && !F.de && !F.ate) ? 'Desde o começo' : f.de === f.ate ? dataBR(f.de) : `${F.per === 'datas' && !F.de ? 'Até' : dataBR(f.de) + (F.per === 'datas' && !F.ate ? ' em diante' : ' a')} ${F.per === 'datas' && !F.ate ? '' : dataBR(f.ate)}`.trim();
+  r.info = [per, f.marca && !f.prod && 'Marca: ' + MARCAS.find(m => m.id === f.marca).nome, f.vend && 'Vendedor: ' + f.vend].filter(Boolean).join('  |  ');
+  return r;
+}
+
+function pinta() {
+  app.innerHTML = TELA[LANC.includes(V) ? 'form' : V]();
+  document.body.dataset.v = V;
+  if (LANC.includes(V)) atualizaForm();
+  if (V === 'fechar') atualizaFech();
+  if (V === 'relatorios') $('res').innerHTML = tabelaRel(relAtual());
+  if (V === 'backup') textoBackup(E).then(t => { if ($('bktxt')) $('bktxt').value = t; });
+}
+function atualizaForm() { // só ajusta o que mudou; não mexe no campo em uso
+  const s = saldo(E), r = R.lanc; let tot = 0, n = 0;
+  for (const p of PRODUTOS) {
+    const q = Number(r.itens[p.id] || 0), mau = V === 'retirada' && q > s[p.id], e = $('e-' + p.id);
+    tot += q; if (q) n++;
+    $('i-' + p.id).classList.toggle('on', q > 0 && !mau); $('i-' + p.id).classList.toggle('mau', mau);
+    e.hidden = !mau; e.textContent = mau ? `Só tem ${caixas(s[p.id])} no estoque.` : '';
+  }
+  $('tot').textContent = n ? `Total: ${caixas(tot)} em ${n} ${n > 1 ? 'produtos' : 'produto'}` : 'Nenhuma quantidade colocada ainda';
+  for (const c of document.querySelectorAll('.chip[data-a=vend]')) c.setAttribute('aria-pressed', !!r.vend && chave(c.dataset.v) === chave(r.vend));
+}
+function atualizaFech() {
+  const s = resumo(E, R.fech.dia, R.fech.dia); let n = 0, dv = 0;
+  for (const p of PRODUTOS) {
+    const c = R.fech.cont[p.id], tem = c !== undefined && c !== '', d = tem ? Number(c) - s[p.id].atual : 0, e = $('e-' + p.id);
+    if (tem) n++; if (d) dv++;
+    $('i-' + p.id).classList.toggle('on', tem && !d); $('i-' + p.id).classList.toggle('mau', !!d);
+    e.hidden = !tem; e.className = 'larga ' + (d ? 'er-m' : 'ok-m');
+    e.textContent = !d ? 'Conferido' : d < 0 ? `${d === -1 ? 'Falta' : 'Faltam'} ${caixas(-d)}` : `${d === 1 ? 'Sobra' : 'Sobram'} ${caixas(d)}`;
+    $('w-' + p.id).hidden = !d;
+    for (const b of $('w-' + p.id).querySelectorAll('.chip')) b.setAttribute('aria-pressed', b.dataset.v === R.fech.just[p.id]);
+  }
+  $('tot').textContent = `${n} de ${PRODUTOS.length} produtos contados` + (dv ? `, ${dv} com diferença` : '');
+}
+function apontar(r) { toast(r.erro, 1); const c = r.campo && $(r.campo); if (c) { c.focus({ preventScroll: true }); c.scrollIntoView({ block: 'center' }); } }
+
+/* ===== Backup em texto ===== */
+const PRE = 'CDMANAUS1:';
+async function textoBackup(e) {
+  const j = JSON.stringify(e);
+  if (!window.CompressionStream) return j;
+  try {
+    const b = new Uint8Array(await new Response(new Blob([j]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+    let s = ''; for (const x of b) s += String.fromCharCode(x);
+    return PRE + btoa(s);
+  } catch { return j; }
+}
+async function lerBackup(t) {
+  t = t.replace(/^\uFEFF/, '').trim();
+  const i = t.indexOf(PRE);
+  if (i >= 0) {
+    const b = Uint8Array.from(atob(t.slice(i + PRE.length).replace(/\s+/g, '')), c => c.charCodeAt(0));
+    t = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  }
+  return normalizar(JSON.parse(t));
+}
+async function restaurar(t) {
+  let n;
+  try { n = await lerBackup(t); } catch { return toast('Isto não é um backup válido. Confira se copiou o texto inteiro.', 1); }
+  const ult = n.movs.map(m => m.ts).sort((a, b) => a - b).pop(), q = e => { const k = ativos(e).length; return k + (k === 1 ? ' registro' : ' registros'); };
+  const r = await perguntar('Trocar os dados deste aparelho?', `O backup tem ${q(n)}${ult ? `, o último em ${dataBR(agora(ult).data)} às ${agora(ult).hora}` : ''}. Os dados atuais (${q(E)}) serão substituídos.`, [['', 'Cancelar', 'f azul'], ['s', 'Sim, restaurar o backup']]);
+  if (r === 's') trocar(JSON.stringify(n), 'Backup restaurado.');
+}
+function trocar(novo, msg) {
+  const antes = ls.ler(K);
+  if (!grava) return toast('Este navegador não está deixando guardar os dados.', 1);
+  ls.tirar(KA); if (antes) ls.gravar(KA, antes);
+  if (!ls.gravar(K, novo)) return toast('Não coube na memória do navegador. Nada foi trocado.', 1);
+  E = carregar(); R = { lanc: null, fech: null }; guardaR(); toast(msg); ir('estoque');
+}
+const marcaBackup = () => { mutar(e => { e.backupEm = Date.now(); }); if (V === 'backup') pinta(); };
+
+/* ===== Folhas A4 (servem para foto, PDF e impressão) ===== */
+async function fazerFolhas(r) {
+  try { await Promise.all([document.fonts.load('500 20px Barlow'), document.fonts.load('600 20px Barlow'), document.fonts.load('700 20px Barlow'), document.fonts.load('800 30px Montserrat')]); } catch { }
+  const cs = colsPlanas(r), deitada = cs.length > 7, W = deitada ? 1754 : 1240, H = deitada ? 1240 : 1754, M = 64, util = W - 2 * M, X = 1.4;
+  const FN = '500 20px Barlow, Arial, sans-serif', FB = '700 20px Barlow, Arial, sans-serif';
+  const txt = (c, l) => { const v = l[c.k]; return v === undefined || v === null ? '' : typeof v === 'number' ? (c.sinal ? comSinal(v) : num(v)) : String(v); };
+  const med = document.createElement('canvas').getContext('2d');
+  const lg = cs.map(c => { med.font = FB; let w = med.measureText(c.t).width; med.font = FB; for (const l of [...r.linhas, r.total || {}]) w = Math.max(w, med.measureText(txt(c, l)).width); return w + 24; });
+  let sobra = util - lg.reduce((a, b) => a + b, 0);
+  while (sobra < 0) { const i = lg.indexOf(Math.max(...lg.filter((_, i) => !cs[i].n))); if (i < 0 || lg[i] <= 120) break; const t = Math.min(20, -sobra); lg[i] -= t; sobra += t; }
+  if (sobra > 0) { const t = lg.reduce((a, b) => a + b, 0); lg.forEach((w, i) => { lg[i] = w + sobra * w / t; }); }
+  const quebra = (s, w) => { const o = []; let a = ''; for (const p of s.split(' ')) { const t = a ? a + ' ' + p : p; if (a && med.measureText(t).width > w) { o.push(a); a = p; } else a = t; } o.push(a); return o; };
+  const pgs = []; let c, y;
+  const linha = (l, bold, fundo) => {
+    med.font = bold ? FB : FN;
+    const cel = cs.map((k, i) => quebra(typeof l === 'function' ? l(k) : txt(k, l), lg[i] - 20)), h = Math.max(...cel.map(x => x.length)) * 25 + 13;
+    if (y + h > H - 90) nova();
+    if (fundo) { c.fillStyle = fundo; c.fillRect(M, y, util, h); }
+    c.font = bold ? FB : FN; c.fillStyle = l.canc ? '#8b807c' : '#231815';
+    let x = M; cel.forEach((ls, i) => { const n = cs[i].n; c.textAlign = n ? 'right' : 'left'; ls.forEach((s, j) => c.fillText(s, n ? x + lg[i] - 10 : x + 10, y + 26 + j * 25)); x += lg[i]; });
+    y += h; c.fillStyle = '#ddd6d2'; c.fillRect(M, y - 1, util, 1);
+  };
+  const nova = () => {
+    const cv = document.createElement('canvas'); cv.width = W * X; cv.height = H * X; c = cv.getContext('2d'); c.scale(X, X); pgs.push({ cv, c });
+    c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.fillStyle = '#570a01'; c.fillRect(0, 0, W, 86);
+    c.fillStyle = '#fff'; c.font = '800 28px Montserrat, Arial, sans-serif'; c.textAlign = 'left'; c.fillText('CD Manaus', M, 54);
+    c.fillStyle = '#fec200'; c.font = '600 20px Barlow, Arial, sans-serif'; c.textAlign = 'right'; c.fillText('Princesinha & Bom Gosto', W - M, 52);
+    y = 140;
+    if (pgs.length === 1) { c.fillStyle = '#231815'; c.textAlign = 'left'; c.font = '800 32px Montserrat, Arial, sans-serif'; c.fillText(r.titulo, M, y); y += 34; c.font = '500 20px Barlow, Arial, sans-serif'; c.fillText(r.info + '  |  Quantidades em caixas', M, y); y += 26; } else y = 112;
+    linha(k => k.t, 1, '#f1ebe7');
+  };
+  nova();
+  if (!r.linhas.length) { c.font = FN; c.fillStyle = '#231815'; c.textAlign = 'left'; c.fillText('Nada encontrado neste período.', M + 10, y + 36); }
+  for (const l of r.linhas) linha(l, l.sub, l.sub && '#f7f3f0');
+  if (r.total && r.linhas.length) linha(r.total, 1, '#f1ebe7');
+  const a = agora(), em = `Emitido em ${dataBR(a.data)} às ${a.hora} (Manaus)`;
+  pgs.forEach((p, i) => { p.c.font = '500 17px Barlow, Arial, sans-serif'; p.c.fillStyle = '#675b57'; p.c.textAlign = 'left'; p.c.fillText(em, M, H - 40); p.c.textAlign = 'right'; p.c.fillText(`Página ${i + 1} de ${pgs.length}`, W - M, H - 40); });
+  return { titulo: r.titulo, deitada, pgs: pgs.map(p => ({ url: p.cv.toDataURL('image/jpeg', .88), w: p.cv.width, h: p.cv.height })) };
+}
+function pdfDasFolhas(f) {
+  const te = new TextEncoder(), partes = [], pos = []; let tam = 0;
+  const poe = x => { const b = typeof x === 'string' ? te.encode(x) : x; partes.push(b); tam += b.length; };
+  const obj = (n, corpo) => { pos[n] = tam; poe(`${n} 0 obj\n`); corpo.forEach(poe); poe('\nendobj\n'); };
+  const [w, h] = f.deitada ? [842, 595] : [595, 842], n = f.pgs.length;
+  poe('%PDF-1.4\n');
+  obj(1, ['<</Type/Catalog/Pages 2 0 R>>']);
+  obj(2, [`<</Type/Pages/Count ${n}/Kids[${f.pgs.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}]>>`]);
+  f.pgs.forEach((p, i) => {
+    const k = 3 + i * 3, jpg = Uint8Array.from(atob(p.url.split(',')[1]), c => c.charCodeAt(0)), s = `q ${w} 0 0 ${h} 0 0 cm /I Do Q`;
+    obj(k, [`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${w} ${h}]/Resources<</XObject<</I ${k + 2} 0 R>>>>/Contents ${k + 1} 0 R>>`]);
+    obj(k + 1, [`<</Length ${s.length}>>stream\n${s}\nendstream`]);
+    obj(k + 2, [`<</Type/XObject/Subtype/Image/Width ${p.w}/Height ${p.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>stream\n`, jpg, '\nendstream']);
+  });
+  const x = tam, t = 3 + n * 3;
+  poe(`xref\n0 ${t}\n0000000000 65535 f \n` + pos.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') + `trailer<</Size ${t}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+  return new Blob(partes, { type: 'application/pdf' });
+}
+const nomeArq = t => chave(t).replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
+
+/* ===== Ações ===== */
+let ocupado = false, trava = false, deOnde = 'relatorios';
+const A = {
+  ir: b => ir(b.dataset.v),
+  sair: () => V === 'folhas' ? ir(deOnde) : V === 'pronto' && feito.rel ? ir('relatorios') : sair(),
+  fecharhoje() { diaAlvo = 'hoje'; ir('fechar'); },
+  fecharpend() { diaAlvo = 'pendente'; ir('fechar'); },
+  vend(b) { R.lanc.vend = $('vend').value = b.dataset.v; guardaR(); atualizaForm(); },
+  passo(b) { const p = b.dataset.p, i = $('q-' + p); const n = Math.min(MAX, Math.max(0, Number(i.value || 0) + Number(b.dataset.n))); R.lanc.itens[p] = i.value = n ? String(n) : ''; guardaR(); atualizaForm(); },
+  registrar() {
+    hoje = agora().data;
+    const r = mutar(e => registrar(e, { tipo: V, vendedor: R.lanc.vend, itens: R.lanc.itens }));
+    if (r.erro) { atualizaForm(); return apontar(r); }
+    R.lanc = null; guardaR(); feito = { m: r.mov.id }; ir('pronto');
+    try { navigator.storage?.persist?.().catch(() => { }); } catch { }
+  },
+  async cancelar(b) {
+    const m = E.movs.find(x => x.id === b.dataset.id);
+    if (await perguntar(`Cancelar esta ${m.tipo === 'retirada' ? 'retirada' : 'entrada'}?`, `${agora(m.ts).hora}${m.vendedor ? ', ' + m.vendedor : ''}. ${itensTxt(m)}. O estoque volta a ser como era antes.`, [['', 'Não, deixar como está', 'f azul'], ['s', 'Sim, cancelar']]) !== 's') return;
+    const r = mutar(e => cancelar(e, m.id)); toast(r.erro || 'Registro cancelado. O estoque foi corrigido.', r.erro); if (!r.erro) ir('estoque');
+  },
+  certo(b) { const p = b.dataset.p; R.fech.cont[p] = $('c-' + p).value = String(resumo(E, R.fech.dia, R.fech.dia)[p].atual); guardaR(); atualizaFech(); },
+  just(b) { R.fech.just[b.dataset.p] = $('j-' + b.dataset.p).value = b.dataset.v; guardaR(); atualizaFech(); },
+  async fechardia() {
+    hoje = agora().data;
+    const { dia, cont, just } = R.fech, falta = PRODUTOS.filter(p => cont[p.id] === undefined || cont[p.id] === '');
+    const teste = fechar(normalizar(JSON.parse(JSON.stringify(E))), dia, cont, just);
+    if (teste.erro) return apontar(teste);
+    if (falta.length && await perguntar(falta.length === PRODUTOS.length ? 'Nenhum produto foi contado' : `${falta.length} ${falta.length > 1 ? 'produtos não foram contados' : 'produto não foi contado'}`, 'Se fechar assim, vale a quantidade do sistema para o que não foi contado.', [['', 'Voltar e contar', 'f azul'], ['s', 'Fechar assim mesmo']]) !== 's') return;
+    const r = mutar(e => fechar(e, dia, cont, just));
+    if (r.erro) return apontar(r);
+    R.fech = null; guardaR(); diaAlvo = 'hoje'; feito = { f: r.fech.id }; ir('pronto');
+  },
+  copiaresumo: () => copiar(textoFechamento(E.fechamentos.find(x => x.id === feito.f)), 'Resumo copiado.'),
+  rel(b) { F.tipo = b.dataset.v; mais = 300; const y = scrollY; pinta(); scrollTo(0, y); },
+  mais() { mais += 300; $('res').innerHTML = tabelaRel(relAtual()); },
+  verfech(b) { feito = { f: b.dataset.id, rel: 1 }; ir('pronto'); },
+  async csv() {
+    const r = relAtual(); if (!r.linhas.length) return toast('Nada para exportar neste período.', 1);
+    if (await salvarArquivo(`cd-manaus-${nomeArq(r.titulo)}-${carimbo()}.csv`, '\uFEFF' + tabelaTexto(r, ';'), 'text/csv')) return;
+    dlg.innerHTML = `<div class="pilha azul"><h2>Exportar CSV</h2><p>Pelo link, sem conta, o navegador não deixa baixar arquivos. Copie a tabela e cole no Excel, no Google Planilhas ou no WhatsApp.</p><textarea readonly rows="6" id="csvtxt" aria-label="Tabela em CSV"></textarea><button class="bt f g" id="cp1">Copiar para planilha</button><button class="bt" id="cp2">Copiar em formato CSV</button><button class="bt" id="cp0">Fechar</button></div>`;
+    $('csvtxt').value = tabelaTexto(r, ';'); dlg.onclick = dlg.onclose = null; dlg.showModal();
+    $('cp1').onclick = () => copiar(tabelaTexto(r, '\t'), 'Tabela copiada. Cole na planilha.'); $('cp2').onclick = () => copiar($('csvtxt').value, 'CSV copiado.'); $('cp0').onclick = () => dlg.close();
+  },
+  async pdf() {
+    const r = relAtual(); if (!r.linhas.length) return toast('Nada para imprimir neste período.', 1);
+    if (V !== 'folhas') deOnde = V; toast('Preparando as folhas…'); folhas = await fazerFolhas(r); $('toast').hidden = true; ir('folhas');
+  },
+  async salvapdf() { if (!await salvarArquivo(`cd-manaus-${nomeArq(folhas.titulo)}-${carimbo()}.pdf`, pdfDasFolhas(folhas), 'application/pdf')) toast('Aqui não dá para salvar arquivo. Segure o dedo na folha para salvar como imagem.', 1); },
+  imprimir: () => print(),
+  async bkarq() { const s = await salvarArquivo(`cd-manaus-backup-${carimbo()}.json`, JSON.stringify(E), 'application/json'); if (s === 'salvo') marcaBackup(); if (!s) toast('Aqui não dá para salvar arquivo. Use “Copiar backup”.', 1); },
+  async bkcop() { const t = $('bktxt').value; if (t && await copiar(t, 'Backup copiado. Cole no WhatsApp e envie.')) marcaBackup(); },
+  bkcola() { const t = $('bkcola').value; if (!t.trim()) return toast('Cole o texto do backup primeiro.', 1); return restaurar(t); },
+  async desfaz() { if (await perguntar('Voltar aos dados anteriores?', 'Os dados atuais serão trocados pelos que estavam aqui antes da última troca.', [['', 'Cancelar', 'f azul'], ['s', 'Sim, voltar']]) === 's') trocar(ls.ler(KA), 'Dados anteriores recuperados.'); },
+  zerar() { if (chave($('zera').value) !== 'zerar') return apontar({ erro: 'Para apagar tudo, escreva ZERAR no campo.', campo: 'zera' }); trocar(JSON.stringify(novoEstado()), 'Tudo zerado. Pode começar.'); }
+};
+app.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-a]'); if (!b || ocupado || trava) return;
+  ocupado = true; // evita registro em dobro no toque duplo
+  try { await A[b.dataset.a](b); } finally { ocupado = false; }
+});
+app.addEventListener('input', ev => {
+  const t = ev.target, [k, p] = t.id.split('-');
+  if (['q', 'c'].includes(k) && p) { const v = t.value.replace(/\D/g, ''); if (v !== t.value) t.value = v; }
+  if (k === 'q') R.lanc.itens[p] = t.value; else if (t.id === 'vend') R.lanc.vend = t.value;
+  else if (k === 'c') R.fech.cont[p] = t.value; else if (k === 'j') R.fech.just[p] = t.value; else return;
+  guardaR(); (V === 'fechar' ? atualizaFech : atualizaForm)();
+});
+app.addEventListener('focusin', ev => { if (/^[qc]-/.test(ev.target.id)) ev.target.select(); });
+app.addEventListener('change', async ev => {
+  const t = ev.target;
+  if (t.id === 'bkfile' && t.files[0]) { const s = await t.files[0].text(); t.value = ''; return restaurar(s); }
+  if (!t.id.startsWith('f-')) return;
+  F[t.id.slice(2)] = t.value; mais = 300;
+  if (t.id === 'f-per') { if (t.value === 'datas' && !F.de) { F.de = $('f-de').value = hoje; F.ate = $('f-ate').value = hoje; } $('l-de').hidden = $('l-ate').hidden = t.value !== 'datas'; }
+  if (t.id === 'f-marca' && F.prod && F.marca && PROD[F.prod].marca !== F.marca) { F.prod = ''; if ($('f-prod')) $('f-prod').value = ''; }
+  if (t.id === 'f-prod' && F.prod && F.marca && PROD[F.prod].marca !== F.marca) { F.marca = ''; $('f-marca').value = ''; }
+  $('res').innerHTML = tabelaRel(relAtual());
+});
+/* botão "voltar" do celular */
+addEventListener('hashchange', async () => {
+  const h = location.hash.slice(1);
+  if (h === V || (!h && V === 'estoque')) return;
+  if (dlg.open) dlg.close();
+  if (LANC.includes(V) && temLanc()) { location.hash = V; return sair(); }
+  if (LANC.includes(V)) R.lanc = null;
+  ir(ABAS.includes(h) ? h : 'estoque', true);
+});
+/* outra aba do mesmo aparelho gravou */
+addEventListener('storage', ev => { if (ev.key !== K) return; E = carregar(); if (ABAS.includes(V)) pinta(); else if (LANC.includes(V)) atualizaForm(); });
+/* relógio e virada do dia */
+function tique() {
+  const h = agora().data;
+  if (h !== hoje) { hoje = h; E = carregar(); if (V === 'estoque') pinta(); }
+  if ($('relogio')) $('relogio').innerHTML = relogio();
+}
+setInterval(tique, 10000); document.addEventListener('visibilitychange', () => { if (!document.hidden) tique(); });
+
+function comecar(d) {
+  if (d?.R) R = d.R;
+  const h = location.hash.slice(1);
+  if (temLanc()) return ir(R.lanc.view, true); // volta para o que estava sendo preenchido
+  if (R.fech && (R.fech.dia === hoje || R.fech.dia === diaPendente(E, hoje))) { diaAlvo = R.fech.dia === hoje ? 'hoje' : 'pendente'; if (h === 'fechar') return ir('fechar'); }
+  ir(ABAS.includes(h) ? h : 'estoque', true); // formulário vazio nunca abre sozinho
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ R }));
+if (hot?.ready) hot.ready(comecar); else comecar(hot?.data);
+}
+</script>
+</body>
+</html>
