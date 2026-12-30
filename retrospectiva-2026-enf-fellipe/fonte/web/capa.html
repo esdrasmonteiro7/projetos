@@ -1,0 +1,14 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+.f{position:absolute;inset:0;width:1080px;height:1920px;transform:translate(96px,150px) scale(1.02);transform-origin:50% 40%}
+.w{position:absolute;white-space:nowrap;text-align:center;left:0;width:1080px}
+</style><body><div id="stage" style="background:#041233">
+<img class="f" src="img/capa_f.jpg" style="filter:brightness(.62) saturate(.7) blur(3px);transform:translateY(60px) scale(1.12)">
+<div style="position:absolute;inset:0;background:linear-gradient(#0b2f86e0 0,#0a2a78b8 26%,#0a246655 48%,#0000 60%);mix-blend-mode:normal"></div>
+<div class="w" style="top:236px;font-size:70px;font-weight:600;color:#fff;letter-spacing:-.02em">Retrospectiva</div>
+<div class="w" style="top:276px;font-size:438px;font-weight:800;letter-spacing:-.065em;line-height:1.05;left:-10px"><span style="background:linear-gradient(#fff 30%,#a9cbff);-webkit-background-clip:text;color:transparent;padding:0 20px">2026</span></div>
+<img class="f" src="img/capa_p.png">
+<div style="position:absolute;inset:0;background:linear-gradient(#0000 52%,#041233d9 76%,#041233 92%)"></div>
+<img src="img/w_nome.png" style="display:none">
+<div style="position:absolute;left:200px;top:1300px;width:680px;height:335px" id="lg"></div>
+</div><script type="module">
+const g=await (await fetch('img/logo.json')).json(),L=document.getElementById('lg');for(const k of['rib','nome','ste','ver']){const q=(k=='rib'?'c_':'w_')+k,[x,y,w,h]=g[q],i=new Image;i.src=`img/${q}.png`;i.style.cssText=`position:absolute;left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%`;L.append(i);await i.decode()}window.__ready=1</script></body></html>
