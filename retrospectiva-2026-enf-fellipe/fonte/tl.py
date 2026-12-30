@@ -1,7 +1,7 @@
 # tl.py : chosen takes -> mus/voz.wav (clean, mastered, dry) + web/words.json (absolute word times)
 import json,numpy as np,soundfile as sf,scipy.signal as ss,subprocess,sys,os
-SR=48000; R=float(os.environ.get('TEMPO','1.13')); T=json.load(open('tts/lines.json'))
-TAKE=json.load(open('tts/take.json')) if os.path.exists('tts/take.json') else {}
+SR=48000; ND=os.environ.get('NARR','tts/n'); R=float(os.environ.get('TEMPO','1.13')); T=json.load(open('tts/lines.json'))
+TAKE=json.load(open(ND+'/../take.json')) if ND=='tts/n' and os.path.exists('tts/take.json') else {}
 SEQ=[('n1a',1.0),('n1b',.60),('f1',.62),('n2a',.60),('n2b',.92),('n2c',.40),('f2',.62),('n3a',.62),('n3b',.50),('f3',.72),('n4a',.70),('n4b',.60)]; TAIL=4.6
 def peq(x,f,g,q=.9):
     A=10**(g/40); w=2*np.pi*f/SR; al=np.sin(w)/(2*q); c=np.cos(w); b=np.array([1+al*A,-2*c,1-al*A]); a=np.array([1+al/A,-2*c,1-al/A]); return ss.lfilter(b/a[0],a/a[0],x)
@@ -23,11 +23,21 @@ def squeeze(x,sr,mx=.36,keep=.14):
             i=j
         else: i+=1
     P.append(x[p:]); c+=len(P[-1])/sr; K.append((len(x)/sr,c)); K=np.array(K); return np.concatenate(P),lambda t:float(np.interp(t,K[:,0],K[:,1]))
+EQ=[(1.6,.8),(-2.2,.9),(2.2,.8),(2.6,.7)] if ND=='tts/n' else [(-.6,.8),(-3.2,.9),(2.8,.8),(6.0,.6)]
+PACE={'n3a':([(11,.12),(13,.30),(18,.16)],(13,18,.86))} if ND!='tts/n' else {}   # breaths added before a word, and a stretch of words read a little slower
+def pace(y,sr,mp,k,w,a):
+    if k not in PACE: return y,mp
+    ins,(i0,i1,r)=PACE[k]; mid=lambda i:(mp(w[i-1][2]-a)+mp(w[i][1]-a))/2; cut=sorted({i for i,_ in ins}|{i0,i1}); E=[0]+[mid(i) for i in cut]+[len(y)/sr]; P=[]; K=[]; c=0.; f=int(.008*sr)
+    for n,(p,q) in enumerate(zip(E,E[1:])):
+        g=dict(ins).get(cut[n-1],0) if n else 0; P.append(np.zeros(int(g*sr))); c+=int(g*sr)/sr; s=y[int(p*sr):int(q*sr)].copy(); s[:f]*=np.linspace(0,1,f); s[-f:]*=np.linspace(1,0,f)
+        if n and cut[n-1]==i0: sf.write('mus/_p.wav',s,sr); subprocess.run(['ffmpeg','-v','error','-y','-i','mus/_p.wav','-af',f'atempo={r}','mus/_q.wav'],check=True); s=sf.read('mus/_q.wav')[0]
+        K+=[(p+1e-6,c),(q,c+len(s)/sr)]; c+=len(s)/sr; P.append(s)
+    K=np.array(K); return np.concatenate(P),lambda t:float(np.interp(mp(t),K[:,0],K[:,1]))
 out=[]; W={}; t=0.
 for k,gap in SEQ:
-    f=f"tts/n/{k}_{TAKE.get(k,1)}"; J=json.load(open(f+'.json')); x,sr=sf.read(f+'.wav'); x=x.mean(1) if x.ndim>1 else x
-    w=[q for q in J['w']]; bk=int(.01*sr); en=np.array([np.sqrt((x[i:i+bk]**2).mean()) for i in range(0,len(x)-bk,bk)]); vv=np.where(en>np.percentile(en,90)*10**(-36/20))[0]; a=max(0,min(w[0][1]-.05,vv[0]*.01)-.06); b=min(len(x)/sr,max(w[-1][2],vv[-1]*.01)+.18); w[0][1]=max(a+.05,min(w[0][1],vv[0]*.01+.02)); w[-1][2]=max(w[-1][2],vv[-1]*.01); y=x[int(a*sr):int(b*sr)]; y,mp=squeeze(y,sr); sf.write('mus/_a.wav',y,sr); subprocess.run(['ffmpeg','-v','error','-y','-i','mus/_a.wav','-af',f'atempo={R},aresample=48000:resampler=swr:filter_size=64','mus/_b.wav'],check=True); y=sf.read('mus/_b.wav')[0]
-    y=ss.sosfiltfilt(ss.butter(2,62,'highpass',fs=SR,output='sos'),y); y=peq(peq(peq(peq(y,120,1.6,.8),300,-2.2,.9),3400,2.2,.8),10500,2.6,.7)
+    f=f"{ND}/{k}_{TAKE.get(k,1)}"; J=json.load(open(f+'.json')); x,sr=sf.read(f+'.wav'); x=x.mean(1) if x.ndim>1 else x
+    w=[q for q in J['w']]; bk=int(.01*sr); en=np.array([np.sqrt((x[i:i+bk]**2).mean()) for i in range(0,len(x)-bk,bk)]); vv=np.where(en>np.percentile(en,90)*10**(-36/20))[0]; a=max(0,min(w[0][1]-.05,vv[0]*.01)-.06); b=min(len(x)/sr,max(w[-1][2],vv[-1]*.01)+.18); w[0][1]=max(a+.05,min(w[0][1],vv[0]*.01+.02)); w[-1][2]=max(w[-1][2],vv[-1]*.01); y=x[int(a*sr):int(b*sr)]; y,mp=squeeze(y,sr); y,mp=pace(y,sr,mp,k,w,a); sf.write('mus/_a.wav',y,sr); subprocess.run(['ffmpeg','-v','error','-y','-i','mus/_a.wav','-af',f'atempo={R},aresample=48000:resampler=swr:filter_size=64','mus/_b.wav'],check=True); y=sf.read('mus/_b.wav')[0]
+    y=ss.sosfiltfilt(ss.butter(2,62,'highpass',fs=SR,output='sos'),y); y=peq(peq(peq(peq(y,120,*EQ[0]),300,*EQ[1]),3400,*EQ[2]),10500,*EQ[3])
     s=ss.sosfilt(ss.butter(2,[5200,10500],'bandpass',fs=SR,output='sos'),y); e=np.sqrt(ss.sosfilt(ss.butter(1,45,'lowpass',fs=SR,output='sos'),s**2).clip(0)); y=y*10**((-20-act(y))/20) if 0 else y
     y=y*10**((-19-act(y))/20); s=s*0+ss.sosfilt(ss.butter(2,[5200,10500],'bandpass',fs=SR,output='sos'),y); e=np.sqrt(ss.sosfilt(ss.butter(1,45,'lowpass',fs=SR,output='sos'),s**2).clip(0)); y=y-s*(1-np.minimum(1,.028/(e+1e-6)))*.6
     y=comp(comp(y,-20,1.7,.010,.18),-12,2.0,.003,.09); y*=10**((-17-act(y))/20); n=int(.02*SR); y[:n]*=np.linspace(0,1,n); n=int(.12*SR); y[-n:]*=np.linspace(1,0,n)

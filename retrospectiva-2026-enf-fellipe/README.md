@@ -1,6 +1,6 @@
 # Retrospectiva 2026, Vereador Enfermeiro Fellipe (Manacapuru)
 
-Código da edição do vídeo vertical (1080x1920, 60 fps, 2 min 2 s), no estilo Apple, em azul-marinho. O vídeo, os quadros, a narração, a trilha e a logo não estão aqui de propósito: este repositório é público.
+Código da edição do vídeo vertical (1080x1920, 60 fps, 1 min 57 s), no estilo Apple, em azul-marinho. O vídeo, os quadros, a narração, a trilha e a logo não estão aqui de propósito: este repositório é público.
 
 ## Como funciona
 
@@ -24,4 +24,11 @@ Os scripts usam uma pasta de trabalho com os vídeos originais em `raw/`.
 
 ## Para trocar a narração
 
-Basta trocar os áudios de `n/`, rodar os passos 1, 4 e 5. As cenas se ajustam ao novo tempo.
+Com um arquivo único de narração (a versão 2 usa uma voz gerada pelo cliente no ElevenLabs):
+
+1. `python3 tts/split.py` dá o tempo aproximado de cada palavra. Com ele, corte o áudio em 12 falas (`tts/e/n1a_1.wav`, `n1b_1.wav`...), sempre no meio de uma pausa.
+2. `python3 align.py e/*.wav`, dentro de `tts/`, alinha palavra por palavra.
+3. `NARR=tts/e TEMPO=1.0 python3 tl.py` monta a voz e grava `web/words.json`. `PACE`, em `tl.py`, acrescenta respiros quando uma frase sai rápida demais para as imagens.
+4. Repita os passos 4 e 5 acima. Em `scan.py`, passe o número de quadros (`python3 scan.py 7051`).
+
+As cenas, os textos, a trilha e os efeitos se ajustam sozinhos ao novo tempo.
