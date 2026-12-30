@@ -9,7 +9,7 @@ S={ # id: clip, in, dur, options
 'men1':('c587',3.9,3.4,A60),'sor1':('c587',9.6,3.0,A60),'agac':('c587',30.4,4.2,A60),'men2':('c587',41.0,6.2,A60),'sor2':('c587',48.4,3.2,A60),
 'casa':('c563',0.0,3.2,A60),'bez':('c563',4.6,6.2,A60),'esc':('c563',14.6,4.6,dict(st=1)),'conv':('c563',26.6,7.4,A60),'var':('c563',22.4,3.0,A60),
 'cheg':('c567',0.0,5.6,A60),'comu':('c445',0.0,6.7,A60),'barco':('c552',0.0,5.6,A60),'trib':('c714',0.0,6.3,dict(st=0)),'self':('c743',0.0,4.4,A60),
-'d_apt':('m8d',7.55,1.6,dict(wm=1)),'d_abr':('m8d',9.3,3.05,dict(wm=1)),'d_ent':('m8d',15.2,2.15,dict(wm=1)),'d_jan':('m8d',22.55,2.6,dict(wm=1)),'d_and':('m8d',25.3,2.5,dict(wm=1)),'d_men':('m8d',29.75,1.9,dict(wm=1)),'d_rua':('m8d',33.42,2.25,dict(wm=1)),'d_bai':('m8d',31.75,1.6,dict(wm=1)),'d_flam':('m8d',41.15,2.05,dict(wm=1)),'d_sac':('m8d',43.3,1.55,dict(wm=1)),'d_ces':('m8d',35.8,1.25,dict(wm=1)),
+'d_apt':('m8d',7.55,1.6,dict(wm=1)),'d_abr':('m8d',9.3,3.05,dict(wm=1)),'d_mae':('m8d',9.215,2.2,dict(wm=1,cx=240,gm=1.16)),'d_ent':('m8d',15.2,2.15,dict(wm=1)),'d_jan':('m8d',22.55,2.6,dict(wm=1)),'d_and':('m8d',25.3,2.5,dict(wm=1)),'d_men':('m8d',29.75,1.9,dict(wm=1)),'d_rua':('m8d',33.42,2.25,dict(wm=1)),'d_bai':('m8d',31.75,1.6,dict(wm=1)),'d_flam':('m8d',41.15,2.05,dict(wm=1)),'d_sac':('m8d',43.3,1.55,dict(wm=1)),'d_ces':('m8d',35.8,1.25,dict(wm=1)),
 }
 W={'w_sau':('w1628',0.5,12.0),'w_mul':('w1628',25.5,8.5),'w_ala':('w3757',0.2,6.4),'w_ban':('w1114',0.0,9.2),'w_tur':('w3274',0.5,10),'w_mus':('w7291',0.0,4.1),'w_gin':('w8747',0.2,5.2),'w_ev1':('w1923',8.4,5.6),'w_ev2':('w2213',14.6,10.4),'w_ev3':('w2213',5.0,6.5)}
 GR='eq=contrast={con}:saturation={sat}:gamma=1.02,colorbalance=rs=-.035:gs=-.005:bs=.045:rm=-.01:bm=.012:rh=.015:bh=-.02,curves=all=\'0/0.012 0.25/0.235 0.5/0.505 0.75/0.77 1/0.985\''
@@ -19,7 +19,8 @@ def cam(i):
     if os.path.exists(D+'.ok'): return
     os.makedirs(D,exist_ok=True); ext='mp4' if c=='dji' else 'mov'; src=f'-ss {a} -t {d+.05} -i {B}/raw/{c}.{ext}'
     g=GR.format(con=o.get('con',1.05),sat=o.get('sat',.96)); T=f'{B}/tmp/{i}.trf'; pre='scale=1296:2304:flags=bicubic'
-    if c=='m8d': pre="zscale=t=linear:npl=203,format=gbrpf32le,tonemap=hable:desat=0,zscale=p=bt709:t=bt709:m=bt709:r=tv,crop=1125:2000:157:20,scale=1296:2304"
+    if c=='m8d': pre="zscale=t=linear:npl=203,format=gbrpf32le,tonemap=hable:desat=0,zscale=p=bt709:t=bt709:m=bt709:r=tv,crop=1125:2000:%d:20,scale=1296:2304"%o.get('cx',157)
+    if o.get('gm'): g+=f",eq=gamma={o['gm']}"
     if o.get('haze'): g='curves=all=\'0/0 0.3/0.2 0.6/0.6 0.85/0.92 1/1\','+g
     if o.get('st'): return stab(i,src,g,D)
     if c in('m55','dji'): return flow60(i,src,g,D,o)

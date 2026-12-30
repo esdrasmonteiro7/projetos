@@ -144,7 +144,7 @@ def fx():
     # near
     W(C['tN']+.2,.8,.22,180,3400,1); F(pop(520),C['tN']+.36,.14); W(C['tZ']+.12,1.1,.30,150,5600,1,.42); F(boom(2.4,44,46,.4),C['tZ']+.35,.34)
     [F(pop(f),A('n3a',i)+.04,.10) for i,f in((9,587),(11,659),(13,740),(16,880))]
-    for i in range(4): F(st(bp(noise(.16),120,900)*np.exp(-t_(.16)*34)+np.sin(2*np.pi*92*t_(.16))*np.exp(-t_(.16)*30)*.8),A('n3b',6+i)+.02,.22)      # footsteps
+    for i,h in enumerate((440.,493.88,587.33,739.99)): e=t_(1.1); F(st((np.sin(2*np.pi*h*e)+.22*np.sin(4*np.pi*h*e)*np.exp(-e*7))*np.exp(-e*4.6)*np.minimum(1,e/.006)),A('n3b',6+i)+.02,.055)      # four soft notes going up, one per step
     F(shimmer(2.4,1174.7,11,12),A('n3b',11),.08)
     # thank you: the pen follows the writing
     W(C['tT']+.15,.8,.24,180,3600,-1); t0,t1=A('f3',0)-.05,A('f3',5)+.1; d=t1-t0; tq=t_(d); sp=np.clip(np.gradient(io(np.clip(tq/d,0,1))**.95)*SR*d/1.9,0,1.3); F(st(bp(noise(d,.2),1500,6800)*sp*(.55+.45*np.abs(np.sin(2*np.pi*3.1*tq)+.4*np.sin(2*np.pi*5.7*tq))),np.linspace(-.5,.5,len(tq))),t0,.050)
