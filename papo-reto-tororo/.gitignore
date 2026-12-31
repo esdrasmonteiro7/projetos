@@ -12,3 +12,8 @@ work/solo/
 *.png
 *.json
 *.onnx
+ep2/stage/a/
+ep2/stage/f/
+ep2/work/out/
+ep2/work/sub/
+*.npy
