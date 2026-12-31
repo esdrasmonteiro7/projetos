@@ -1,0 +1,8 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+#f{position:absolute;left:-196px;top:120px;width:1500px;height:2000px;background:url(img/0505.jpg);background-size:cover}
+#s{position:absolute;inset:0;background:linear-gradient(180deg,#080605 0,#080605 7%,rgba(8,6,5,.55) 18%,rgba(8,6,5,0) 30%),linear-gradient(0deg,rgba(8,5,3,.96) 0,rgba(8,5,3,.86) 20%,rgba(8,5,3,0) 44%)}
+#l{position:absolute;left:340px;top:226px;width:400px}</style><body><div id="stage"><div id="f"></div><div id="s"></div><canvas id="c" class="cv" width="1080" height="1920"></canvas><img id="l" src="img/logo.png">
+<div class="tx sh" style="top:1318px;font-size:104px">2026 teve um</div><div class="tx big" style="top:1430px;font-size:140px"><span class="gold">sabor especial.</span></div><div class="tx sh" style="top:1604px;font-size:66px;font-weight:600">E foi por sua causa.</div></div>
+<script>const c=document.getElementById('c').getContext('2d');c.globalCompositeOperation='lighter';c.lineCap='round';let q=7;const r=()=>(q=(q*16807)%2147483647)/2147483647;
+for(const[X,Y,R,h]of[[130,270,175,'#ffb733'],[955,240,185,'#ffd36b'],[1000,520,105,'#ff9f1a'],[62,545,100,'#ffe1a0']])for(let i=0;i<110;i++){const a=i/110*44+r()*.3,s=R*(i%3?.82+.2*r():.5+.2*r()),e=.62+.12*r();c.globalAlpha=.5+.45*r();c.strokeStyle=i%3?h:'#fff3d0';c.lineWidth=2.6;c.beginPath();c.moveTo(X+Math.cos(a)*s*e,Y+Math.sin(a)*s*e+10);c.lineTo(X+Math.cos(a)*s,Y+Math.sin(a)*s+22);c.stroke()}
+Promise.all([document.fonts.ready,document.getElementById('l').decode(),fetch('img/0505.jpg').then(r=>r.blob()).then(createImageBitmap)]).then(()=>{window.__seek=async()=>{};setTimeout(()=>window.__ready=true,500)})</script></body></html>
