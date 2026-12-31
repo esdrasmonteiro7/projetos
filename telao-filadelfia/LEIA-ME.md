@@ -12,4 +12,4 @@ Duas páginas para o telão: o relógio de Manaus e os slides que passam sozinho
 | `montar.sh` | junta tudo na pasta do site |
 | `foto.mjs`, `folha.mjs`, `teste_*.mjs` | conferência no navegador |
 
-O slide `cultos` está desligado até a igreja confirmar dias, horário e endereço. Fotos e vídeos não ficam neste repositório.
+Dias, horário e endereço do slide `cultos` vêm da descrição do Instagram da igreja. Os vídeos da retrospectiva saem de `triptico.py`, que usa o `grade.py` do vídeo de Natal. Fotos e vídeos não ficam neste repositório.

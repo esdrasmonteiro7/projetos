@@ -1,19 +1,23 @@
 // Slides do telão.  Cada item: dur (segundos), classe do fundo, html e, se quiser, quando aparece (antes ou depois da meia-noite).
 // Entradas:  data-e="tipo início duração"  (sobe, surge, zoom, abre)   e   data-pal="início passo"  (palavra por palavra).
 const arq = n => (window.ARQ || {})[n] || n;
+// slide de vídeo da retrospectiva: três cenas em pé e uma frase embaixo
+const filme = (id, frase, extra = '') => ({ id, dur: 9.2, html: `<video class="fundo" src="${arq(id + '.mp4')}" muted playsinline preload="auto"></video><div class="veu"></div>${extra}<h2 class="frase" data-pal=".7 .13">${frase}</h2>` });
 const SLIDES = [
   { id: 'boas-vindas', dur: 10, html: `<video class="fundo" id="vt" src="${arq('templo.mp4')}" muted playsinline preload="auto" style="object-fit:cover"></video>
     <img src="${arq('filadelfia.webp')}" alt="" style="left:110px;top:318px;width:600px" data-e="sobe .5 1.1">
     <h2 style="left:110px;top:476px;width:660px;font-size:84px" data-pal="1.5 .13">Seja bem-vindo à casa do Senhor</h2>` , limpo: 1 },
-  { id: 'ano', dur: 9, html: `<img class="fundo" src="${arq('culto.webp')}" alt="" data-e="zoom 0 9">
-    <div style="inset:0;background:linear-gradient(90deg,#04331bf2 0,#04331bc9 34%,#04331b26 64%,#04331b00)"></div>
-    <div style="left:110px;top:250px;font-size:250px;line-height:.9;font-weight:800;letter-spacing:-.05em;color:#fef011" data-e="sobe .5 1">2026</div>
-    <h2 style="left:110px;top:520px;width:850px" data-pal="1 .12">Um ano inteiro na presença de Deus</h2>` },
+  filme('casa', 'Um ano inteiro na presença de Deus', '<div class="ano" data-e="sobe .4 1">2026</div>'),
+  filme('louvor', 'O louvor encheu esta casa'),
+  filme('palavra', 'A Palavra foi anunciada'),
   { id: 'ebenezer', dur: 9, cor: 'amarelo', html: `<h2 style="left:110px;top:230px;width:1500px;font-size:196px;line-height:.98" data-pal=".5 .16">Até aqui nos ajudou o Senhor</h2>
     <p class="ref" style="left:116px;top:690px" data-e="sobe 1.9 .8">1 Samuel 7.12</p>` },
   { id: 'natal', dur: 9, html: `<img class="fundo" src="${arq('natal.webp')}" alt="JESUS, a Profecia da Salvação" data-e="zoom 0 9">
     <div style="inset:0;background:linear-gradient(#0000 62%,#020a1cdd)"></div>
     <p style="left:0;right:0;top:852px;text-align:center;font-size:46px;font-weight:600" data-e="sobe .9 .9">Nossa peça de Natal, 25 de dezembro de 2026</p>` },
+  filme('profetas', 'Os profetas anunciaram'),
+  filme('nasceu', 'O Salvador nasceu'),
+  filme('adorar', 'E todos vieram adorar'),
   { id: 'hora', dur: 11, cor: 'verde', html: `<div class="mostrador" id="mostrador" style="left:70px;top:75px;width:930px" data-e="surge .1 1"></div>
     <div class="hora-lado"><div class="hm" id="hm" data-e="sobe .4 .9"></div><p id="dia" style="white-space:nowrap;font-size:39px;font-weight:600" data-e="sobe .55 .9"></p><p class="faixa" id="falta" style="font-size:34px;padding:20px 28px" data-e="sobe .8 .9"></p></div>`, limpo: 1 },
   { id: 'gratidao', dur: 10, cor: 'verde', html: `<img src="${arq('pomba.webp')}" alt="" style="left:1010px;top:150px;width:860px" data-e="voa 0 10">
@@ -27,7 +31,7 @@ const SLIDES = [
   { id: 'area', dur: 8, cor: 'branco', html: `<img src="${arq('ieadtem.webp')}" alt="IEADTEM" style="right:150px;top:150px;height:760px" data-e="surge .2 1">
     <p style="left:114px;top:196px;font-size:46px;font-weight:600;color:#0a6b39" data-e="sobe .4 .8">Área II, um só povo</p>
     <h2 style="left:110px;top:286px;font-size:164px;line-height:1.08"><span class="w" data-e="sobe .6 .9">Ebenezer</span><br><span class="w" data-e="sobe .8 .9">Filadélfia</span><br><span class="w" data-e="sobe 1 .9">Betel</span></h2>` },
-  { id: 'cultos', dur: 10, desligado: true /* confirmar dias, horário e endereço antes de ligar */, cor: 'verde', html: `<h2 style="left:110px;top:150px;width:1500px;font-size:112px" data-pal=".4 .1">Venha cultuar com a gente</h2>
+  { id: 'cultos', dur: 10, cor: 'verde', html: `<h2 style="left:110px;top:150px;width:1500px;font-size:112px" data-pal=".4 .1">Venha cultuar com a gente</h2>
     <div style="left:114px;right:114px;top:372px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px">${['Quarta', 'Sexta', 'Domingo'].map((d, i) => `<div data-e="sobe ${.8 + i * .18} .9" style="border-top:6px solid #fef011;padding-top:30px"><p style="font-size:58px;font-weight:600">${d}</p><p style="font-size:190px;font-weight:800;line-height:1;letter-spacing:-.05em">19h</p></div>`).join('')}</div>
     <p style="left:114px;top:780px;font-size:42px;font-weight:600" data-e="sobe 1.6 .9">Av. Barão do Rio Branco, 615, Centro<br><span style="color:#fef011">@ieadtemfiladelfia</span></p>` },
   { id: 'mesmo', dur: 9, cor: 'amarelo', html: `<h2 style="left:110px;top:230px;white-space:nowrap;font-size:158px;line-height:1.04" data-pal=".5 .15">Jesus Cristo é o mesmo<br>ontem, e hoje,<br>e eternamente.</h2>
@@ -35,8 +39,8 @@ const SLIDES = [
   { id: 'lema', dur: 9, cor: 'verde', html: `<img src="${arq('ieadtem.webp')}" alt="IEADTEM" style="left:150px;top:150px;height:760px;border-radius:4px" data-e="surge .2 1">
     <h2 style="left:830px;top:300px;width:980px;font-size:138px;line-height:1.02" data-pal=".6 .14">Presença Eterna do Espírito Santo</h2>
     <p style="left:836px;top:780px;font-size:46px;font-weight:600;color:#fef011" data-e="sobe 1.8 .9">@ieadtemfiladelfia no Instagram</p>` },
-  { id: 'hoje', dur: 9, quando: 'antes', html: `<img class="fundo" src="${arq('culto.webp')}" alt="" data-e="zoomfora 0 9" style="object-position:70% 50%">
-    <div style="inset:0;background:#054a28d9"></div>
+  { id: 'hoje', dur: 9, quando: 'antes', html: `<img class="fundo" src="${arq('igreja.webp')}" alt="" data-e="zoomfora 0 9">
+    <div style="inset:0;background:#054a28d4"></div>
     <h2 style="left:110px;top:236px;width:1600px;font-size:168px;line-height:1" data-pal=".5 .13">Hoje, a virada é na presença de Deus</h2>
     <p class="faixa" id="falta2" style="left:114px;top:712px;font-size:52px" data-e="sobe 1.7 .9"></p>` },
   { id: 'feliz', dur: 9, quando: 'depois', html: `<img class="fundo" src="${arq('ano2027.webp')}" alt="2027" data-e="zoom 0 9"><h2 style="left:0;right:0;top:790px;text-align:center;font-size:112px" data-pal=".6 .14">Feliz Ano Novo, Filadélfia!</h2>`, limpo: 1 },
@@ -50,7 +54,7 @@ const SLIDES = [
   const telas = $('telas'), palco = $('palco'), PASSA = 1.15, render = /[?&]render/.test(location.search);
   const sai = u => 1 - (1 - u) ** 4, vai = u => u < .5 ? 8 * u ** 4 : 1 - (-2 * u + 2) ** 4 / 2, lim = u => Math.min(1, Math.max(0, u));
   function monta(s) {
-    const e = s.el = document.createElement('section'); e.className = 's ' + (s.cor || ''); e.innerHTML = s.html; e.dataset.id = s.id; telas.append(e);
+    const e = s.el = document.createElement('section'); e.className = 's ' + (s.cor || ''); e.innerHTML = s.html; e.dataset.id = s.id; telas.append(e); s.v = e.querySelector('video');
     for (const h of e.querySelectorAll('[data-pal]')) {                    // separa em palavras, guardando a cor de cada trecho
       const [a, d] = h.dataset.pal.split(' ').map(Number); let k = 0;
       const parte = n => { if (n.nodeType === 3) { const f = document.createDocumentFragment(); for (const w of n.data.split(/([ \n]+)/)) { if (!w.trim()) { if (w) f.append(' '); continue; } const c = document.createElement('span'); c.className = 'w'; c.dataset.e = `sobe ${(a + k++ * d).toFixed(2)} .85`; c.textContent = w; f.append(c); } n.replaceWith(f); } else [...n.childNodes].forEach(parte); };
@@ -76,14 +80,15 @@ const SLIDES = [
   }
   alinha(); document.fonts.ready.then(alinha); document.fonts.addEventListener('loadingdone', alinha);
   const vale = s => !s.desligado && (!s.quando || (s.quando === 'antes') === (falta() > 0));
-  let i = 0, ini = 0, ant = null, relogio = () => performance.now() / 1000; const vt = $('vt');
+  let i = 0, ini = 0, ant = null, relogio = () => performance.now() / 1000;
+  const toca = s => { if (s.v && !render) { try { s.v.currentTime = 0; s.v.play().catch(() => { }); } catch { } } };
   function troca(n, passo = 1) {
     ant = SLIDES[i]; do { n = (n + SLIDES.length) % SLIDES.length; if (vale(SLIDES[n])) break; n += passo; } while (true); i = n; ini = relogio();
-    if (SLIDES[i].id === 'boas-vindas' && !render) { try { vt.currentTime = 0; vt.play().catch(() => { }); } catch { } }
+    toca(SLIDES[i]);
   }
   function quadro(t) {
     const s = SLIDES[i], u = ant && ant !== s ? lim(t / PASSA) : 1, k = vai(u), abre = 50 * (1 - k);
-    for (const q of SLIDES) { const on = q === s || (q === ant && u < 1); q.el.style.visibility = on ? 'visible' : 'hidden'; if (on) q.el.style.zIndex = q === s ? 2 : 1; }
+    for (const q of SLIDES) { const on = q === s || (q === ant && u < 1); q.el.style.visibility = on ? 'visible' : 'hidden'; if (!on && q.v && !q.v.paused) q.v.pause(); if (on) q.el.style.zIndex = q === s ? 2 : 1; }
     pinta(s, t); s.el.style.clipPath = u < 1 ? `inset(0 ${abre}% 0 ${abre}%)` : 'none'; s.el.style.transform = 'none'; s.el.style.filter = '';
     if (u < 1) { ant.el.style.clipPath = 'none'; ant.el.style.transform = `scale(${1 + .05 * k})`; }
     for (const [f, x] of [['f1', abre], ['f2', 100 - abre]]) { const z = $(f).style; z.visibility = u < 1 ? 'visible' : 'hidden'; z.left = `calc(${x}% - 2px)`; z.opacity = lim((1 - u) * 5); }
@@ -132,6 +137,6 @@ const SLIDES = [
   if (!render) banco(s => s.getAll()).then(L => { if (L && L.length) { L.forEach(poeFoto); espalha(); } }).catch(() => { });
   $('antes').onclick = () => { troca(i - 1, -1); }; $('depois').onclick = () => { troca(i + 1); };
   addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'PageDown') troca(i + 1); if (e.key === 'ArrowLeft' || e.key === 'PageUp') troca(i - 1, -1); });
-  if (!render) { ini = relogio(); vt.play().catch(() => { }); anda(); }
-  window.Slides = { ir: (id, t) => { i = SLIDES.findIndex(s => s.id === id); ant = null; relogio = () => 0; ini = -t; quadro(t); }, quadro, troca };
+  if (!render) { ini = relogio(); toca(SLIDES[0]); anda(); }
+  window.Slides = { ir: (id, t) => { i = SLIDES.findIndex(s => s.id === id); ant = null; relogio = () => 0; ini = -t; quadro(t); const v = SLIDES[i].v; return v ? new Promise(f => { v.onseeked = () => f(); v.currentTime = Math.min(t, (v.duration || 1) - .05); setTimeout(f, 3000); }) : null; }, quadro, troca };
 }
