@@ -149,8 +149,8 @@ add(line('Filadélfia', 'archivo_xblack', 236, 640), 22.0, 27.7)
 add(line('congregação abençoada por Deus', 'archivo_xmed', 74, 782), 22.7, 27.7, .13)
 V = dict(size=126); 
 for i, s in enumerate(('Eis que diante de ti', 'pus uma porta aberta,', 'e ninguém a pode fechar.')):
-    add(line(s, 'news_v', 134, 372 + i * 158, marks={'porta': OURO, 'aberta,': OURO}), 28.3 + i * 1.15, 37.55, .13)
-add(line('Apocalipse 3.8, à igreja em Filadélfia', 'archivo_xmed', 52, 876), 32.3, 37.55, .07)
+    add(line(s, 'news_v', 134, 372 + i * 158, marks={'porta': OURO, 'aberta,': OURO}), 28.3 + i * 1.15, 37.30, .13)
+add(line('Apocalipse 3.8, à igreja em Filadélfia', 'archivo_xmed', 52, 876), 32.3, 37.30, .07)
 add(line('Feliz Ano Novo, Filadélfia', 'archivo_xbold', 92, 872), 39.0, 99, .16)
 def draw_text(img, t):
     for words, a, b, stg in TXT:
@@ -168,7 +168,7 @@ def draw_text(img, t):
             img[y0:y1, x0:x1] = img[y0:y1, x0:x1] * (1 - m) + m * w.col * (1.12 + 1.9 * swp + 1.6 * (1 - e))
 
 # ---------------------------------------------------------------- posicao do 2027: (tempo, escala, y, opacidade)
-KEYS = [(10, 1, 540, 1), (15.7, 1, 540, 1), (16.7, .86, 610, 1), (21.6, .86, 610, 1), (22.6, .36, 262, 1), (27.6, .36, 262, 1), (28.4, .22, 190, 0), (37.95, .22, 190, 0), (38.0, .55, 455, 1), (38.75, .97, 455, 1), (60, .97, 455, 1)]
+KEYS = [(10, 1, 540, 1), (15.7, 1, 540, 1), (16.7, .86, 610, 1), (21.6, .86, 610, 1), (22.6, .36, 262, 1), (27.6, .36, 262, 1), (28.4, .22, 190, 0), (37.99, .22, 190, 0), (38.0, .55, 455, 1), (38.75, .97, 455, 1), (60, .97, 455, 1)]
 def place27(t):
     for (a, s0, y0, o0), (b, s1, y1, o1) in zip(KEYS, KEYS[1:]):
         if a <= t <= b: u = io((t - a) / (b - a)) if a != 38. else eo((t - a) / (b - a), 5); return s0 + (s1 - s0) * u, y0 + (y1 - y0) * u, o0 + (o1 - o0) * u
