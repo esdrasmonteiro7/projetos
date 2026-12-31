@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relógio da Filadélfia</title>
+<meta name="claude:search" content="Relógio de telão da Congregação Filadélfia, com mostrador 3D verde, dourado e branco e a fachada do templo em relevo. Mostra a hora real de Manaus, a data e quanto falta para 2027. Às 23:59:50 do dia 31 de dezembro toca sozinho o vídeo da contagem regressiva. Tem tela cheia e um teste da virada.">
+<link rel="stylesheet" href="comum.css">
+<style>
+body{background:radial-gradient(90vh 90vh at 29vw 46vh,#16a05b 0,#0b7440 38%,#0000 74%),linear-gradient(115deg,#075a31,#04331b 62%,#02210f)}
+#po{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;height:100%;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4.5vw;padding:4vh 5vw 4vh 4vw}
+#mostrador{width:min(90vh,48vw)}
+#lado{display:flex;flex-direction:column;align-items:flex-start;gap:2.6vh}
+#marca{display:flex;align-items:center;gap:1.5vw}#marca img{display:block;height:15.5vh;border-radius:2px}#marca img+img{height:auto;width:min(28vw,52vh)}
+#digital{display:flex;align-items:baseline;font-weight:700;font-size:min(9.9vw,20vh);line-height:.92;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin:1.4vh 0 0 -.05em;white-space:nowrap}
+#digital small{font-size:.38em;font-weight:600;letter-spacing:-.01em;color:#fef011;margin-left:.28em;width:1.3em}
+#data{font-size:min(2vw,3.8vh);font-weight:600;line-height:1.25;margin:0}
+#data span{display:block;font-weight:500;font-size:.78em;color:#cdeed9}
+#falta{margin:1vh 0 0;font-size:min(1.72vw,3.3vh);font-weight:600;color:#06301a;background:#fef011;padding:.62em 1em;border-radius:.35em;line-height:1.2}
+#falta b{font-weight:800}
+.perto #falta{font-size:min(2.6vw,4.6vh)}
+.perto #falta b{display:block;font-size:3.1em;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.perto #digital{font-size:min(7vw,13vh)}
+@media(max-aspect-ratio:13/10){
+ body{overflow:auto;background:radial-gradient(90vw 90vw at 50% 30%,#16a05b 0,#0b7440 40%,#0000 76%),linear-gradient(#075a31,#04331b 60%,#02210f)}
+ main{height:auto;min-height:calc(100% - 100px);grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:2.6vh;padding:20px 16px 18px}
+ #mostrador{width:min(92vw,43vh)}#lado{align-items:center;text-align:center;gap:14px}#marca{gap:14px}#marca img{height:76px}#marca img+img{width:min(58vw,320px)}
+ #digital,.perto #digital{font-size:min(23vw,150px)}#data{font-size:max(17px,2.6vw)}#falta,.perto #falta{font-size:max(16px,2.4vw)}
+ #controles{position:static;justify-content:center;max-width:none;padding:0 16px 24px}#aviso{width:100%;text-align:center;margin:0}
+}
+</style></head><body>
+<canvas id="po" aria-hidden="true"></canvas>
+<main>
+ <div class="mostrador" id="mostrador"></div>
+ <div id="lado">
+  <div id="marca"><img src="ieadtem.webp" alt="IEADTEM, Presença Eterna do Espírito Santo"><img src="filadelfia.webp" alt="AD Tradicional, Congregação Filadélfia"></div>
+  <div id="digital"><span id="hm">00:00</span><small id="seg">00</small></div>
+  <p id="data"><i id="dia" style="font-style:normal"></i><span>Horário de Manaus, Amazonas</span></p>
+  <p id="falta"></p>
+ </div>
+</main>
+<div id="cena-virada"><div id="numero"></div><video id="virada" data-src="virada.mp4" playsinline preload="none"></video></div>
+<button id="som" hidden>Ligar o som</button>
+<div id="controles"><span id="aviso">Hora deste computador</span><button id="testar">Testar a virada</button><button id="cheia">Tela cheia</button></div>
+<script src="comum.js"></script>
+<script>
+{
+  const diaFmt = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  Mostrador($('mostrador'));
+  aCadaSegundo((t, p) => {
+    $('hm').textContent = d2(p.hour) + ':' + d2(p.minute); $('seg').textContent = d2(p.second);
+    const dia = diaFmt.format(t), f = Math.ceil((VIRADA - t) / 1000), q = $('falta'); $('dia').textContent = dia[0].toUpperCase() + dia.slice(1);
+    document.body.classList.toggle('perto', f > 0 && f <= 600);
+    const h = f > 0 && f <= 600 ? `Faltam <b>${d2(Math.floor(f / 60))}:${d2(f % 60)}</b> para 2027` : f > 0 && f <= 86400 ? `${quanto(f)} para 2027`
+      : f <= 0 && f > -604800 ? '<b>Feliz 2027, Filadélfia!</b>' : 'Jesus Cristo é o mesmo ontem, e hoje, e eternamente. <b>Hebreus 13.8</b>';
+    if (q.dataset.h !== h) { q.dataset.h = h; q.innerHTML = h; }
+  });
+
+  Poeira($('po'));
+}
+</script></body></html>

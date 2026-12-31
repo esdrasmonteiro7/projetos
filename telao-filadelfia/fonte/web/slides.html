@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slides do telão Filadélfia</title>
+<meta name="claude:search" content="Slides de telão da Congregação Filadélfia que passam sozinhos e em loop: boas-vindas com a fachada do templo em 3D, retrospectiva de 2026, versículos, hora ao vivo de Manaus, cultos da semana e bênção para 2027. Verde, amarelo e branco. Perto da meia-noite de 31 de dezembro a contagem regressiva entra sozinha.">
+<link rel="stylesheet" href="comum.css">
+<style>
+@font-face{font-family:Newsreader;src:url(newsreader.woff2);font-weight:200 800}
+body{background:#02210f}
+#palco{position:fixed;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;overflow:hidden;background:#04331b;transform-origin:50% 50%}
+.s{position:absolute;inset:0;overflow:hidden;visibility:hidden;color:#fff;background:#0b6b3b}
+.s>*{position:absolute}
+.fundo{inset:0;width:100%;height:100%;object-fit:cover}
+h2,p{margin:0}
+h2{font:600 104px/1.06 Newsreader,Georgia,serif;letter-spacing:-.018em;text-wrap:balance}
+p{font-size:38px;line-height:1.35;font-weight:500}
+.ref{font-size:46px;font-weight:600}
+.verde{background:radial-gradient(1100px 900px at 72% 40%,#12904f,#0000),#07562f}
+.amarelo{background:#fef011;color:#06351c}
+.branco{background:#fff;color:#06351c}
+.fio{width:4px;top:0;bottom:0;background:#fef011;box-shadow:0 0 26px 5px #fef01188;z-index:5;visibility:hidden}
+.w{display:inline-block;white-space:pre}
+#rodape{position:absolute;z-index:6;left:70px;right:70px;bottom:44px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;transition:opacity .6s}
+#rodape img{height:52px}#rodape b{font-size:46px;line-height:.9;font-weight:700;font-variant-numeric:tabular-nums}
+#rodape .v,#rodape.escuro .b{display:none}#rodape.escuro{color:#06351c}#rodape.escuro .v{display:block}
+#progresso{position:absolute;z-index:6;left:0;bottom:0;height:8px;width:100%;background:#fef011;transform-origin:0 50%}
+.hora-lado{left:1080px;top:0;bottom:0;width:770px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.hm{font-size:250px;font-weight:700;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.foto{inset:0;width:100%;height:100%;object-fit:contain}.foto.tras{object-fit:cover;filter:blur(34px) brightness(.42) saturate(1.1);inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px)}
+.faixa{white-space:nowrap;align-self:flex-start;background:#fef011;color:#06351c;padding:22px 34px;border-radius:12px;font-size:40px;font-weight:600;line-height:1.2}
+.faixa b{font-weight:800}
+.lista{list-style:none;margin:0;padding:0}
+@media(max-aspect-ratio:1/1){#controles{left:16px;justify-content:center}#aviso{width:100%;text-align:center;margin:0}}
+</style></head><body>
+<div id="palco"><div id="telas"></div><i class="fio" id="f1"></i><i class="fio" id="f2"></i>
+ <div id="rodape"><div><img class="b" src="filadelfia.webp" alt="Congregação Filadélfia"><img class="v" src="filadelfia-verde.webp" alt=""></div><b id="relogio-rodape"></b></div><div id="progresso"></div></div>
+<div id="cena-virada"><div id="numero"></div><video id="virada" data-src="virada.mp4" playsinline preload="none"></video></div>
+<button id="som" hidden>Ligar o som</button>
+<div id="controles"><span id="aviso">Hora deste computador</span><button id="antes" aria-label="Slide anterior">Anterior</button><button id="depois" aria-label="Próximo slide">Próximo</button><button id="fotos">Colocar fotos</button><button id="tirar" hidden>Tirar as fotos</button><input type="file" id="escolhe" accept="image/*" multiple hidden><button id="testar">Testar a virada</button><button id="cheia">Tela cheia</button></div>
+<script src="comum.js"></script>
+<script src="slides.js"></script>
+</body></html>
