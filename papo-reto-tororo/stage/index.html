@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="body.css"><div id="body"></div><div id="vin"></div>
+<script src="lib.js"></script><script src="vin.js"></script><script src="body.js"></script><script>
+let SPEC,LVL;const J=async u=>(await fetch(u)).json();
+window.ready=(async()=>{const m=await J('a/meta.json');window.SOLO=location.search=='?solo';SPEC=await J(SOLO?'a/spec_solo.json':'a/spec.json');EDL=await J('a/edl.json');CAPS=await J('a/caps.json');FACE=await J('a/face.json');LVL=await J('a/lvl.json');
+B.lvl=t=>LVL[clamp(Math.floor((t-T0)*60),0,LVL.length-1)]||0;buildVin($('vin'),m);buildBody($('body'));B.rockImg=new Image();B.rockImg.src='a/i_rock.png';await B.rockImg.decode();
+await Promise.all([...document.images].map(i=>i.decode()));await Promise.all(['500','600','700','800','900'].map(w=>document.fonts.load(w+' 40px ID')));})();
+let cur=-1;
+window.seek=async t=>{const inB=t>=5.75&&t<T_SLAM;
+ if(inB){const f=clamp(Math.floor(src(Math.max(t,6))*30+1e-3),0,2799);if(f!==cur){const im=new Image();im.src='f/'+String(f).padStart(5,'0')+'.jpg';await im.decode();B.img=im;cur=f}}
+ const i=clamp(Math.floor(t*60),0,SPEC.length-1);
+ if(window.SOLO){show($('body'),false);seekVin(t,SPEC[i],99,1);return}
+ if(t<T_SLAM)seekVin(t,SPEC[i],6.35);else seekVin(t-81.6,SPEC[i],99,true);
+ seekBody(t);};
+</script>

@@ -1,0 +1,14 @@
+an/
+npm/
+venv/
+stage/a/
+stage/f/
+work/out/
+work/sub/
+work/solo/
+*.mp4
+*.wav
+*.jpg
+*.png
+*.json
+*.onnx
