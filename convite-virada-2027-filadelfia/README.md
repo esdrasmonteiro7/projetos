@@ -16,7 +16,7 @@ Cenas: notificação → pastor → lembretes → "especial" → roda de datas �
 
 Os scripts usam uma pasta de trabalho fixa com o vídeo do pastor, os vídeos da igreja e as ferramentas de cor do projeto `natal-jesus-profecia-video`, na raiz deste repositório.
 
-1. Pastor: extrair os quadros do vídeo em `src/p` e rodar `pj.sh`. Ele chama `md.py` (recorte com MODNet e profundidade), `cut.py` (borda limpa) e `c60.py` (quadros intermediários para 60 fps). Depois, `gap.py 0 1` tira o último resto da árvore entre a manga e o paletó (grava em `web/c2`, que substitui `web/c`). `gapt.py ok` compara com o recorte anterior (`web/c_antes`) e devolve os furos que durariam menos de 16 quadros, para nada piscar. `bgp.py` cria os fundos: a árvore de Natal que aparecia atrás dele não entra no vídeo.
+1. Pastor: `ffmpeg -i video.mp4 -vf "fps=30,scale=1080:1920:flags=lanczos:out_range=pc,unsharp=5:5:0.35:5:5:0" -q:v 2 web/o/%05d.jpg`. A gravação entra inteira, sem recorte nem troca de fundo (pedido do cliente: na primeira versão, o recorte comia o contorno da cabeça). Os títulos ficam no espaço livre acima da cabeça, e o zoom é preso na borda de cima para ela nunca encostar no texto. `bgp.py` cria o fundo azul da cena das famílias e da tela final.
 2. Igreja: `brq.py` corrige a cor, estabiliza a câmera e gera 60 fps. `tiles.py` monta o mosaico e `track.py` segue a cadeira vazia. Só entram imagens da igreja, sem a peça de Natal.
 3. Voz: `dfn.py` reduz o ruído (DeepFilterNet3). Depois, `sound.py` gera `mus/master.wav`.
 4. Render: `node shot.mjs range out 60 0 43.9 4 0` (e também `4 1`, `4 2` e `4 3`, em paralelo), `python3 scan.py 2634` para conferir e `final.sh` para fechar o vídeo.
