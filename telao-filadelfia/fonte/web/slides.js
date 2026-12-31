@@ -2,9 +2,9 @@
 // Entradas:  data-e="tipo início duração"  (sobe, surge, zoom, abre)   e   data-pal="início passo"  (palavra por palavra).
 const arq = n => (window.ARQ || {})[n] || n;
 // slide de vídeo da retrospectiva: três cenas em pé e uma frase embaixo
-const filme = (id, frase, extra = '') => ({ id, dur: 9.2, html: `<video class="fundo" src="${arq(id + '.mp4')}" muted playsinline preload="auto"></video><div class="veu"></div>${extra}<h2 class="frase" data-pal=".7 .13">${frase}</h2>` });
+const filme = (id, frase, extra = '') => ({ id, dur: 9.2, html: `<video class="fundo" data-src="${arq(id + '.mp4')}" muted playsinline></video><div class="veu"></div>${extra}<h2 class="frase" data-pal=".7 .13">${frase}</h2>` });
 const SLIDES = [
-  { id: 'boas-vindas', dur: 10, html: `<video class="fundo" id="vt" src="${arq('templo.mp4')}" muted playsinline preload="auto" style="object-fit:cover"></video>
+  { id: 'boas-vindas', dur: 10, html: `<video class="fundo" data-src="${arq('templo.mp4')}" muted playsinline></video>
     <img src="${arq('filadelfia.webp')}" alt="" style="left:110px;top:318px;width:600px" data-e="sobe .5 1.1">
     <h2 style="left:110px;top:476px;width:660px;font-size:84px" data-pal="1.5 .13">Seja bem-vindo à casa do Senhor</h2>` , limpo: 1 },
   filme('casa', 'Um ano inteiro na presença de Deus', '<div class="ano" data-e="sobe .4 1">2026</div>'),
@@ -51,6 +51,7 @@ const SLIDES = [
 ];
 
 {
+  let i = 0, ini = 0, ant = null, relogio;
   const telas = $('telas'), palco = $('palco'), PASSA = 1.15, render = /[?&]render/.test(location.search);
   const sai = u => 1 - (1 - u) ** 4, vai = u => u < .5 ? 8 * u ** 4 : 1 - (-2 * u + 2) ** 4 / 2, lim = u => Math.min(1, Math.max(0, u));
   function monta(s) {
@@ -75,13 +76,20 @@ const SLIDES = [
     }
   }
   SLIDES.forEach(monta);
+  // cada vídeo é baixado inteiro uma vez e fica na memória: não trava no meio, não gasta internet a cada volta e continua se a rede cair
+  const prontos = (async () => { for (const s of SLIDES) if (s.v) {
+    const u = s.v.dataset.src; s.v.preload = 'auto'; s.v.muted = true;
+    if (/^http/.test(location.protocol)) { for (let k = 0; k < 3 && !s.v.src; k++) try { const q = await fetch(u); if (!q.ok) throw 0; s.v.src = URL.createObjectURL(new Blob([await q.blob()], { type: 'video/mp4' })); } catch { await new Promise(f => setTimeout(f, 1500 * (k + 1))); } }
+    if (!s.v.src) s.v.src = u;
+    if (SLIDES[i] === s) toca(s);
+  } })();
   function alinha() {                                                       // versículo e referência centrados na altura, em qualquer tamanho de texto
     for (const s of SLIDES) { const r = s.el.querySelector('.ref'), h = r && s.el.querySelector('h2'); if (!r) continue; const alt = h.offsetHeight + 58 + r.offsetHeight, y = (1080 - alt) / 2 - 34; h.style.top = y + 'px'; r.style.top = y + h.offsetHeight + 58 + 'px'; }
   }
   alinha(); document.fonts.ready.then(alinha); document.fonts.addEventListener('loadingdone', alinha);
   const vale = s => !s.desligado && (!s.quando || (s.quando === 'antes') === (falta() > 0));
-  let i = 0, ini = 0, ant = null, relogio = () => performance.now() / 1000;
-  const toca = s => { if (s.v && !render) { try { s.v.currentTime = 0; s.v.play().catch(() => { }); } catch { } } };
+  ini = 0; ant = null; relogio = () => performance.now() / 1000;
+  function toca(s) { if (s.v && !render) { try { s.v.currentTime = 0; s.v.play().catch(() => { }); } catch { } } }
   function troca(n, passo = 1) {
     ant = SLIDES[i]; do { n = (n + SLIDES.length) % SLIDES.length; if (vale(SLIDES[n])) break; n += passo; } while (true); i = n; ini = relogio();
     toca(SLIDES[i]);
@@ -138,5 +146,5 @@ const SLIDES = [
   $('antes').onclick = () => { troca(i - 1, -1); }; $('depois').onclick = () => { troca(i + 1); };
   addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'PageDown') troca(i + 1); if (e.key === 'ArrowLeft' || e.key === 'PageUp') troca(i - 1, -1); });
   if (!render) { ini = relogio(); toca(SLIDES[0]); anda(); }
-  window.Slides = { ir: (id, t) => { i = SLIDES.findIndex(s => s.id === id); ant = null; relogio = () => 0; ini = -t; quadro(t); const v = SLIDES[i].v; return v ? new Promise(f => { v.onseeked = () => f(); v.currentTime = Math.min(t, (v.duration || 1) - .05); setTimeout(f, 3000); }) : null; }, quadro, troca };
+  window.Slides = { prontos, ir: (id, t) => { i = SLIDES.findIndex(s => s.id === id); ant = null; relogio = () => 0; ini = -t; quadro(t); const v = SLIDES[i].v; return v ? new Promise(f => { v.onseeked = () => f(); v.currentTime = Math.min(t, (v.duration || 1) - .05); setTimeout(f, 3000); }) : null; }, quadro, troca };
 }
