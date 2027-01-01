@@ -1,0 +1,60 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<style>
+@font-face{font-family:Arq;src:url(node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Num;src:url(node_modules/@fontsource-variable/league-gothic/files/league-gothic-latin-wdth-normal.woff2);font-stretch:75% 100%}
+*{margin:0;box-sizing:border-box}
+:root{--w:1080px;--h:1350px;--k:1.22;--topo:402px;--digtop:66px;--wd:88%;--m:72px}
+html.story{--h:1920px;--k:1.5;--topo:640px;--digtop:262px;--wd:84%}
+body{width:var(--w);height:var(--h);overflow:hidden;position:relative;font-family:Arq;color:#fff;background:#04164a}
+.fundo{position:absolute;inset:0;background:
+ radial-gradient(90% 62% at 60% 40%,#1f62e6 0%,#0f45bd 38%,rgba(8,38,125,0) 100%),linear-gradient(180deg,#0a3397 0%,#072878 55%,#03103a 100%)}
+/* colunas: ritmo de fachada publica, abstrato */
+.col{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.055) 0,rgba(255,255,255,0) 52px,rgba(2,14,60,.15) 107px,rgba(255,255,255,0) 108px);
+ -webkit-mask:linear-gradient(180deg,#000 0,#000 50%,transparent 82%)}
+.ano{position:absolute;left:0;right:0;top:var(--digtop);height:1100px}
+.ano svg{width:100%;height:100%;display:block}
+.pessoa{position:absolute;background:url(pessoa.png) 0 0/100% 100%;width:calc(800px*var(--k));height:calc(1000px*var(--k));
+ left:calc(1080px - 662px*var(--k));top:calc(var(--topo) - 88px*var(--k));filter:drop-shadow(0 6px 60px rgba(8,44,150,.55))}
+.base{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,rgba(3,15,56,0) 0%,rgba(3,15,56,0) 30%,rgba(3,15,56,.30) 42%,rgba(3,15,56,.86) 57%,#030f38 72%)}
+.txt{position:absolute;left:var(--m);right:var(--m);bottom:66px}
+h1{font-weight:780;font-stretch:104%;font-size:122px;line-height:.95;letter-spacing:-.035em;margin-left:-6px;white-space:nowrap}
+p{font-weight:440;font-size:33px;line-height:1.36;margin-top:26px;color:#dbe6ff;text-wrap:balance}
+.ass{display:flex;align-items:center;gap:11px;margin-top:40px;padding-top:30px;position:relative}
+.ass:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#ffc629 0 120px,rgba(255,255,255,.22) 120px)}
+.nome{font-weight:680;font-stretch:102%;font-size:42px;letter-spacing:-.012em;line-height:1}
+
+.selo{width:33px;height:33px;margin-top:1px}
+html.story .txt{bottom:196px} html.story h1{font-size:128px} html.story p{font-size:37px}
+html.story .base{height:58%}
+html.story .nome{font-size:43px} html.story .selo{width:35px;height:35px}
+.grao{position:absolute;inset:0;opacity:.05;mix-blend-mode:soft-light}
+</style>
+<body>
+<div class="fundo"></div><div class="col"></div>
+<div class="ano"><svg id="ano"></svg></div>
+<div class="pessoa"></div>
+<div class="base"></div>
+<svg class="grao"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+<div class="txt">
+<h1>Feliz ano novo</h1>
+<p>Que o novo ano comece com saúde em cada casa, trabalho para quem precisa e paz para todas as famílias.</p>
+<div class="ass"><span class="nome">Esdras Monteiro</span><svg class="selo" id="selo" viewBox="-50 -50 100 100"></svg></div>
+</div>
+<script>
+if(location.hash=='#story')document.documentElement.classList.add('story');
+// selo: roseta de 12 lobulos
+let d='';for(let i=0;i<=240;i++){const t=i/240*2*Math.PI,r=44.5+4.5*Math.cos(12*t);d+=(i?'L':'M')+(r*Math.sin(t)).toFixed(2)+' '+(-r*Math.cos(t)).toFixed(2)}
+selo.innerHTML=`<path d="${d}Z" fill="#1d8fff"/><path d="M-20 1.5 L-6 15.5 L21 -14" fill="none" stroke="#fff" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+// algarismos altos, sem distorcer: escala uniforme ate a largura util
+document.fonts.load('400 100px Num').then(()=>{
+ const wd=getComputedStyle(document.documentElement).getPropertyValue('--wd').trim();
+ ano.setAttribute('viewBox','0 0 1080 1100');
+ ano.innerHTML=`<defs><linearGradient id="gd" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#e9f0ff"/><stop offset="1" stop-color="#8fb2ff" stop-opacity=".5"/></linearGradient></defs><text id="t" font-family="Num" style="font-stretch:${wd}" font-size="500">2027</text>`;
+ const c=document.createElement('canvas').getContext('2d');c.font='500px Num';
+ const m=c.measureText('2027'),t=document.getElementById('t'),b=t.getBBox();
+ const s=(1080-2*66)/b.width,top=m.actualBoundingBoxAscent;
+ gd.setAttribute('y1',-top);gd.setAttribute('y2',m.actualBoundingBoxDescent);
+ t.setAttribute('fill','url(#gd)');t.setAttribute('transform',`translate(${66-b.x*s} ${top*s}) scale(${s})`);
+ document.body.dataset.ok='altura '+(top*s).toFixed(0);
+});
+</script></body></html>
