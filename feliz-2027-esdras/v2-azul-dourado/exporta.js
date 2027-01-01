@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const s=+process.argv[2]||1,fs=process.argv.slice(3);const b=await chromium.launch();
+for(const n of fs){const p=await b.newPage({viewport:{width:1080,height:n=='feed'?1350:1920},deviceScaleFactor:s});await p.goto('file://'+__dirname+'/flyer.html#'+n);await p.evaluate(()=>Promise.all([bg.decode(),document.fonts.ready]));await p.screenshot({path:'f_'+n+'.png'})}await b.close()})()

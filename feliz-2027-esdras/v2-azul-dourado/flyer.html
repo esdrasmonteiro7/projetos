@@ -1,0 +1,26 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><style>
+@font-face{font-family:Arq;src:url(node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2);font-weight:100 900;font-stretch:62% 125%}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Arq;color:#fff;background:#020a2d}
+html.story body{height:1920px}
+#bg{position:absolute;inset:0;width:100%;height:100%}
+.rod{position:absolute;left:64px;right:64px;bottom:46px;display:grid;grid-template-columns:auto 1fr;column-gap:38px;align-items:center}
+h1{font-weight:800;font-stretch:100%;font-size:88px;line-height:.92;letter-spacing:-.035em;white-space:nowrap}
+.au{background:linear-gradient(180deg,#fff0c2 8%,#f7c75c 42%,#c98a1e 62%,#ffe08c 92%);-webkit-background-clip:text;color:transparent;padding-right:.06em}
+.dir{border-left:2px solid #d9a23a;padding-left:36px}
+p{font-weight:440;font-size:28px;line-height:1.32;color:#dfe8ff}
+.ass{display:flex;align-items:center;gap:9px;margin-top:17px}
+.nome{font-weight:700;font-size:33px;letter-spacing:-.012em;line-height:1}
+svg{width:27px;height:27px}
+html.story .rod{display:block;bottom:158px;left:72px;right:72px;text-align:center}
+html.story h1{font-size:124px;line-height:1} html.story h1 br,html.story p br.f{display:none}
+html.story .dir{border:0;padding:0} html.story p{font-size:36px;margin-top:22px;text-wrap:balance}
+html.story .ass{justify-content:center;margin-top:34px;padding-top:32px;position:relative}
+html.story .ass:before{content:"";position:absolute;top:0;left:50%;width:150px;margin-left:-75px;height:2px;background:#d9a23a}
+html.story .nome{font-size:43px} html.story svg{width:34px;height:34px}
+</style><body><img id="bg"><div class="rod"><h1>Feliz<br> <span class="au">ano novo</span></h1><div class="dir">
+<p>Aos amigos, aos parceiros<br class="f"> e a cada família:<br> saúde, trabalho e paz.</p>
+<div class="ass"><span class="nome">Esdras Monteiro</span><svg id="selo" viewBox="-50 -50 100 100"></svg></div></div></div>
+<script>const s=location.hash=='#story';if(s)document.documentElement.classList.add('story');bg.src=(s?'c_story':'c_feed')+'.png';
+let d='';for(let i=0;i<=240;i++){const t=i/240*2*Math.PI,r=44.5+4.5*Math.cos(12*t);d+=(i?'L':'M')+(r*Math.sin(t)).toFixed(2)+' '+(-r*Math.cos(t)).toFixed(2)}
+selo.innerHTML=`<path d="${d}Z" fill="#1d8fff"/><path d="M-20 1.5 L-6 15.5 L21 -14" fill="none" stroke="#fff" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>`;</script></body></html>
